@@ -1,5 +1,5 @@
 // Monta o Sōkon FX num HTML único, que abre offline no PC e no celular:
-//   node sokonfx/build.mjs            -> sokonfx/dist/SokonFX.html
+//   node sokonfx/build.mjs            -> sokonfx/dist/SokonFX.html e sokonfx/dist/Arcadia.html (só o Arcadia)
 //   node sokonfx/build.mjs --conferir -> falha se o dist não for o que o src gera
 // src/pagina.html tem a marcação; src/estilo.css o estilo; src/js/*.js o código, juntado em
 // ordem de nome num <script> só (as funções de um arquivo enxergam as dos outros);
@@ -53,14 +53,16 @@ export function montar(){
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
- const saida=join(raiz,'dist','SokonFX.html');
- const html=montar();
- if(process.argv.includes('--conferir')){
-  let atual='';try{atual=readFileSync(saida,'utf8')}catch{}
-  if(atual!==html){console.error('dist/SokonFX.html está desatualizado: rode node sokonfx/build.mjs');process.exit(1)}
-  console.log('dist/SokonFX.html em dia');
- }else{
-  mkdirSync(dirname(saida),{recursive:true});writeFileSync(saida,html);
-  console.log('gerado',saida,(html.length/1024).toFixed(0)+' KB');
+ // O Sōkon FX e, à parte, só o editor de partículas Arcadia (com os modelos do jogo e o português).
+ for(const [nome,html] of [['SokonFX.html',montar()],['Arcadia.html',montarArcadia()]]){
+  const saida=join(raiz,'dist',nome);
+  if(process.argv.includes('--conferir')){
+   let atual='';try{atual=readFileSync(saida,'utf8')}catch{}
+   if(atual!==html){console.error('dist/'+nome+' está desatualizado: rode node sokonfx/build.mjs');process.exit(1)}
+   console.log('dist/'+nome+' em dia');
+  }else{
+   mkdirSync(dirname(saida),{recursive:true});writeFileSync(saida,html);
+   console.log('gerado',saida,(html.length/1024).toFixed(0)+' KB');
+  }
  }
 }

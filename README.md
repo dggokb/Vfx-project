@@ -12,6 +12,8 @@ celular.
 - **Usar:** abra [`sokonfx/dist/SokonFX.html`](sokonfx/dist/SokonFX.html) no navegador (ou o link do
   GitHub Pages, quando estiver ligado). Os tipos salvos ficam no navegador; use **Baixar todos os
   tipos** para guardar o JSON e importar em outro aparelho.
+- **Só o Arcadia:** [`sokonfx/dist/Arcadia.html`](sokonfx/dist/Arcadia.html) é o editor de partículas Arcadia
+  sozinho (sem o Sōkon FX), em português e com os modelos do jogo no catálogo; abre offline no navegador do PC.
 - **App Android (APK):** `sokonfx/android/build-apk.sh` monta o APK com o SDK do Android (sem Gradle): o
   mesmo HTML num WebView, com uma ponte para baixar (vai para **Download/SokonFX**) e escolher arquivos. O
   editor de partículas (Arcadia) foi feito para tela de computador: no celular fica apertado (melhor deitado).

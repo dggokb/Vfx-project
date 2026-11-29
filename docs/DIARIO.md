@@ -639,3 +639,7 @@ embaixo.
   dentro do editor do Arcadia (iframe). Escolher arquivo usa o seletor do Android. Testado no navegador com o app
   simulado: tipos, export para o jogo e efeito do Arcadia chegam à ponte. A chave de assinatura fica fora do
   repositório (`~/.sokonfx-apk.jks`): um APK montado em outra sessão sai com outra chave e pede desinstalar antes.
+- **Só o Arcadia (29/11; o dono: "faz um HTML só com o Arcadia, sem o Sōkon FX"):** o build grava também
+  `dist/Arcadia.html`, a mesma página que o Sōkon FX abre por cima (montarArcadia: CSS e scripts embutidos, o
+  português e os modelos do jogo), e o `--conferir` vale para os dois. Testado aberto direto: sem erros, em
+  português, 24 modelos do jogo no catálogo, toca o super pulo.

@@ -21,6 +21,6584 @@
   },
   "layers": [
    {
+    "id": "lr_ponta10_1",
+    "type": "sprite",
+    "name": "ponta 10",
+    "on": true,
+    "solo": false,
+    "start": 1.08,
+    "end": 1.2,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 56.43,
+     "x": 413.43916703588843,
+     "y": -96.67213840668785,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 112,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta10_0",
+    "type": "sprite",
+    "name": "ponta 10",
+    "on": true,
+    "solo": false,
+    "start": 1.08,
+    "end": 1.2,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 102.6,
+     "x": 413.43916703588843,
+     "y": -96.67213840668785,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 22,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta9_1",
+    "type": "sprite",
+    "name": "ponta 9",
+    "on": true,
+    "solo": false,
+    "start": 1.07,
+    "end": 1.19,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 52.800000000000004,
+     "x": 52.20060460602113,
+     "y": -57.640063964794194,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 62,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta9_0",
+    "type": "sprite",
+    "name": "ponta 9",
+    "on": true,
+    "solo": false,
+    "start": 1.07,
+    "end": 1.19,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 96,
+     "x": 52.20060460602113,
+     "y": -57.640063964794194,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": -28,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta8_1",
+    "type": "sprite",
+    "name": "ponta 8",
+    "on": true,
+    "solo": false,
+    "start": 1.04,
+    "end": 1.16,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 67.32000000000001,
+     "x": 170.71437711089482,
+     "y": -198.938293451871,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 80,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta8_0",
+    "type": "sprite",
+    "name": "ponta 8",
+    "on": true,
+    "solo": false,
+    "start": 1.04,
+    "end": 1.16,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 122.4,
+     "x": 170.71437711089482,
+     "y": -198.938293451871,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": -10,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta7_1",
+    "type": "sprite",
+    "name": "ponta 7",
+    "on": true,
+    "solo": false,
+    "start": 1.04,
+    "end": 1.16,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 54.88725300483744,
+     "x": 191.81356695307636,
+     "y": -107.02498139269073,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 87.18940789540736,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta7_0",
+    "type": "sprite",
+    "name": "ponta 7",
+    "on": true,
+    "solo": false,
+    "start": 1.04,
+    "end": 1.16,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 99.79500546334079,
+     "x": 191.81356695307636,
+     "y": -107.02498139269073,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": -2.8105921045926365,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta6_1",
+    "type": "sprite",
+    "name": "ponta 6",
+    "on": true,
+    "solo": false,
+    "start": 0.92,
+    "end": 1.04,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 50.977831667036014,
+     "x": 168.8476236466886,
+     "y": -76.28145200107423,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 93.16259317666413,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta6_0",
+    "type": "sprite",
+    "name": "ponta 6",
+    "on": true,
+    "solo": false,
+    "start": 0.92,
+    "end": 1.04,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 92.6869666673382,
+     "x": 168.8476236466886,
+     "y": -76.28145200107423,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 3.1625931766641298,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta5_1",
+    "type": "sprite",
+    "name": "ponta 5",
+    "on": true,
+    "solo": false,
+    "start": 0.8000000000000002,
+    "end": 0.9200000000000002,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 48.29803747822306,
+     "x": 65.01539942169819,
+     "y": -53.040595736325315,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 81.70240299995169,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta5_0",
+    "type": "sprite",
+    "name": "ponta 5",
+    "on": true,
+    "solo": false,
+    "start": 0.8000000000000002,
+    "end": 0.9200000000000002,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 87.81461359676919,
+     "x": 65.01539942169819,
+     "y": -53.040595736325315,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": -8.297597000048308,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta4_1",
+    "type": "sprite",
+    "name": "ponta 4",
+    "on": true,
+    "solo": false,
+    "start": 0.68,
+    "end": 0.8,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 42.45132519733954,
+     "x": 58.97340333272346,
+     "y": -9.242270019347274,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 94.04601021625382,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta4_0",
+    "type": "sprite",
+    "name": "ponta 4",
+    "on": true,
+    "solo": false,
+    "start": 0.68,
+    "end": 0.8,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 77.18422763152644,
+     "x": 58.97340333272346,
+     "y": -9.242270019347274,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 4.046010216253816,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta3_1",
+    "type": "sprite",
+    "name": "ponta 3",
+    "on": true,
+    "solo": false,
+    "start": 0.56,
+    "end": 0.68,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 40.022763042788505,
+     "x": -15.275627656615818,
+     "y": 9.532455800324982,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 87.23309179685688,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta3_0",
+    "type": "sprite",
+    "name": "ponta 3",
+    "on": true,
+    "solo": false,
+    "start": 0.56,
+    "end": 0.68,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 72.76866007779728,
+     "x": -15.275627656615818,
+     "y": 9.532455800324982,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": -2.766908203143118,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta2_1",
+    "type": "sprite",
+    "name": "ponta 2",
+    "on": true,
+    "solo": false,
+    "start": 0.44,
+    "end": 0.56,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 38.00340362871358,
+     "x": -48.25328404191791,
+     "y": 25.59516502893166,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 94.05931993343836,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta2_0",
+    "type": "sprite",
+    "name": "ponta 2",
+    "on": true,
+    "solo": false,
+    "start": 0.44,
+    "end": 0.56,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 69.09709750675195,
+     "x": -48.25328404191791,
+     "y": 25.59516502893166,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 4.059319933438356,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta1_1",
+    "type": "sprite",
+    "name": "ponta 1",
+    "on": true,
+    "solo": false,
+    "start": 0.32,
+    "end": 0.44000000000000006,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 34.85518149602535,
+     "x": -122.91110538494735,
+     "y": 50.19846778740083,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 86.24487089703086,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta1_0",
+    "type": "sprite",
+    "name": "ponta 1",
+    "on": true,
+    "solo": false,
+    "start": 0.32,
+    "end": 0.44000000000000006,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 63.373057265500634,
+     "x": -122.91110538494735,
+     "y": 50.19846778740083,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": -3.7551291029691365,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta0_1",
+    "type": "sprite",
+    "name": "ponta 0",
+    "on": true,
+    "solo": false,
+    "start": 0.2,
+    "end": 0.32,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 33.152375196717855,
+     "x": -188.5681299812549,
+     "y": 63.68610426211606,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 85.36321961803512,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ponta0_0",
+    "type": "sprite",
+    "name": "ponta 0",
+    "on": true,
+    "solo": false,
+    "start": 0.2,
+    "end": 0.32,
+    "blend": "add",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.12,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 60.27704581221428,
+     "x": -188.5681299812549,
+     "y": 63.68610426211606,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.4,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 1.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.12,
+        "v": 0.5,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": -4.636780381964883,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp0",
+    "type": "sprite",
+    "name": "espinho luz 0",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.58,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 0
+      }
+     },
+     "size": 5.504917420402596,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -170.99912344664295,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": -170.99912344664295,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": -174.11419905684437,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": -173.78044095575137,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": -173.78044095575137,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": 155.59169388778156,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": 159.7068695426621,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": 159.7068695426621,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -94.63678038196488,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp1",
+    "type": "sprite",
+    "name": "espinho luz 1",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.7,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 3
+      }
+     },
+     "size": 6.067828593727389,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -106.47292655269419,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": -106.47292655269419,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": -109.25470557693723,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": -108.95665782433976,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": -108.95665782433976,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": 151.61639050576025,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": 156.1574915230002,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": 156.1574915230002,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -93.75512910296914,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp2",
+    "type": "sprite",
+    "name": "espinho luz 2",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.8200000000000001,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 7.108563183045809,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -53.20451683201373,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": -53.20451683201373,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": -49.682048220196016,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": -50.0594555714622,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": -50.0594555714622,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": 144.36489074536934,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 149.68293816550835,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": 149.68293816550835,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -85.94068006656164,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp3",
+    "type": "sprite",
+    "name": "espinho luz 3",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.94,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 7.776120014144961,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.6395473360134947,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": 0.6395473360134947,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": -1.988083188129882,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": -1.7065513462573771,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": -1.7065513462573771,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": 139.63061855167473,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": 145.45590942113816,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": 145.45590942113816,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -92.76690820314312,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp4",
+    "type": "sprite",
+    "name": "espinho luz 4",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.06,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 8.578950478459353,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 51.59730244522255,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 51.59730244522255,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 55.83446902259124,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 55.380486889301736,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 55.380486889301736,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 134.09701515219237,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 140.51519210017176,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 140.51519210017176,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -85.95398978374618,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp5",
+    "type": "sprite",
+    "name": "espinho luz 5",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.1800000000000002,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 10.51174792668531,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 108.04414342498865,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 108.04414342498865,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 97.42514519243989,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 98.56289500307011,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 98.56289500307011,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 121.18803494087253,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 128.98931691149335,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 128.98931691149335,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -98.29759700004831,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp6",
+    "type": "sprite",
+    "name": "espinho luz 6",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.3,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 11.397630303152399,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 160.91354887981728,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 160.91354887981728,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 165.31517091636883,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 164.84356855530973,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 164.84356855530973,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 114.33809835757812,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 122.87330210498047,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 122.87330210498047,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -86.83740682333587,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp7",
+    "type": "sprite",
+    "name": "espinho luz 7",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.42,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 12.690000993334689,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 213.5919279673099,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 213.5919279673099,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 209.23620051048317,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 209.7028855951432,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 209.7028855951432,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 105.27684758952272,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 114.78289963350244,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 114.78289963350244,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -92.81059210459264,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp8",
+    "type": "sprite",
+    "name": "espinho luz 8",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.42,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 16.8,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 247,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 247,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 226.578974306369,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 228.7669413449723,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 228.7669413449723,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 78.18660824576432,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 90.59518593371816,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 90.59518593371816,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -100,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp9",
+    "type": "sprite",
+    "name": "espinho luz 9",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.45,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 12,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 193,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 193,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 153.56438872598517,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 157.78963279105818,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 157.78963279105818,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 119.83240219985012,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 127.77893053558047,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 127.77893053558047,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -118,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_luz_esp10",
+    "type": "sprite",
+    "name": "espinho luz 10",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.46,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 3
+      }
+     },
+     "size": 13.200000000000001,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 303,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 303,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 337.6136492316303,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 333.90504395681273,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 333.90504395681273,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 108.32821183802884,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 117.50733199824003,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 117.50733199824003,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 12.5,
+     "rot": -68,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp0",
+    "type": "sprite",
+    "name": "espinho fac 0",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.58,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 0
+      }
+     },
+     "size": 12.386064195905842,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -184.99912344664295,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": -184.99912344664295,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": -190.6062595450055,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": -190.0054949630381,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": -190.0054949630381,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": 124.86504899800684,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": 132.27236517679182,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": 132.27236517679182,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -94.63678038196488,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp1",
+    "type": "sprite",
+    "name": "espinho fac 1",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.7,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 3
+      }
+     },
+     "size": 13.652614335886625,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -120.47292655269419,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": -120.47292655269419,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": -125.48012879633166,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": -124.94364284165621,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": -124.94364284165621,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": 117.70950291036841,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": 125.88348474140038,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": 125.88348474140038,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -93.75512910296914,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp2",
+    "type": "sprite",
+    "name": "espinho fac 2",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.8200000000000001,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 15.994267161853072,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -67.20451683201372,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": -67.20451683201372,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": -60.86407333074183,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": -61.543406563020966,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": -61.543406563020966,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": 104.65680334166478,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 114.229288697915,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": 114.229288697915,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -85.94068006656164,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp3",
+    "type": "sprite",
+    "name": "espinho fac 3",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.94,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 17.496270031826164,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -13.360452663986505,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": -13.360452663986505,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": -18.090187607444584,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": -17.583430292074073,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": -17.583430292074073,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": 96.1351133930145,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": 106.62063695804868,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": 106.62063695804868,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -92.76690820314312,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp4",
+    "type": "sprite",
+    "name": "espinho fac 4",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.06,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 19.302638576533543,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 37.59730244522255,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 37.59730244522255,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 45.22420228448619,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 44.407034444565085,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 44.407034444565085,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 86.17462727394627,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 97.72734578030918,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 97.72734578030918,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -85.95398978374618,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp5",
+    "type": "sprite",
+    "name": "espinho fac 5",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.1800000000000002,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 23.65143283504195,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 94.04414342498865,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 94.04414342498865,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 74.92994660640086,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 76.97789626553526,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 76.97789626553526,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 62.938462893570545,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 76.98077044068799,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 76.98077044068799,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -98.29759700004831,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp6",
+    "type": "sprite",
+    "name": "espinho fac 6",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.3,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 25.6446681820929,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 146.91354887981728,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 146.91354887981728,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 154.83646854561007,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 153.9875842957037,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 153.9875842957037,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 50.608577043640594,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 65.97194378896484,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 65.97194378896484,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -86.83740682333587,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp7",
+    "type": "sprite",
+    "name": "espinho fac 7",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.42,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 28.55250223500305,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 199.5919279673099,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 199.5919279673099,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 191.75161854502178,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 192.59165169740982,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 192.59165169740982,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 34.29832566114089,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 51.40921934030439,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 51.40921934030439,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -92.81059210459264,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp8",
+    "type": "sprite",
+    "name": "espinho fac 8",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.42,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 37.800000000000004,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 233,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 233,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 196.24215375146417,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 200.18049442095017,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 200.18049442095017,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": -14.464105157624203,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 7.871334680692684,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 7.871334680692684,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -100,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp9",
+    "type": "sprite",
+    "name": "espinho fac 9",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.45,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 27,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 179,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 179,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 108.0158997067733,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 115.62133902390474,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 115.62133902390474,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 60.49832395973024,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 74.80207496404486,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 74.80207496404486,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -118,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_fac_esp10",
+    "type": "sprite",
+    "name": "espinho fac 10",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.46,
+    "blend": "normal",
+    "opacity": 0.75,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 3
+      }
+     },
+     "size": 29.700000000000003,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 289,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 289,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 351.3045686169345,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 344.62907912226297,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 344.62907912226297,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 39.7907813084519,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 56.313197596832055,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 56.313197596832055,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 10,
+     "rot": -68,
+     "color": [
+      236,
+      250,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
     "id": "lr_cla_esp0",
     "type": "sprite",
     "name": "espinho cla 0",
@@ -2267,7 +8845,7 @@
        "var": 0
       }
      },
-     "size": 100.9051363159796,
+     "size": 93.14320275321192,
      "x": {
       "keys": [
        {
@@ -2430,7 +9008,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -94.63678038196488,
      "color": [
       104,
@@ -2469,7 +9047,7 @@
        "var": 3
       }
      },
-     "size": 111.22329812302303,
+     "size": 102.6676598058674,
      "x": {
       "keys": [
        {
@@ -2632,7 +9210,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -93.75512910296914,
      "color": [
       104,
@@ -2671,7 +9249,7 @@
        "var": 2
       }
      },
-     "size": 130.29996314522967,
+     "size": 120.27688905713508,
      "x": {
       "keys": [
        {
@@ -2834,7 +9412,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -85.94068006656164,
      "color": [
       104,
@@ -2873,7 +9451,7 @@
        "var": 2
       }
      },
-     "size": 142.53627985927716,
+     "size": 131.57195063933273,
      "x": {
       "keys": [
        {
@@ -3036,7 +9614,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -92.76690820314312,
      "color": [
       104,
@@ -3075,7 +9653,7 @@
        "var": 1
       }
      },
-     "size": 157.25216227015991,
+     "size": 145.15584209553222,
      "x": {
       "keys": [
        {
@@ -3238,7 +9816,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -85.95398978374618,
      "color": [
       104,
@@ -3277,7 +9855,7 @@
        "var": 2
       }
      },
-     "size": 192.6803394961417,
+     "size": 177.8587749195154,
      "x": {
       "keys": [
        {
@@ -3440,7 +10018,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -98.29759700004831,
      "color": [
       104,
@@ -3479,7 +10057,7 @@
        "var": 2
       }
      },
-     "size": 208.91856345678346,
+     "size": 192.84790472933855,
      "x": {
       "keys": [
        {
@@ -3642,7 +10220,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -86.83740682333587,
      "color": [
       104,
@@ -3681,7 +10259,7 @@
        "var": 1
       }
      },
-     "size": 232.60771820782483,
+     "size": 214.7148168072229,
      "x": {
       "keys": [
        {
@@ -3844,7 +10422,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -92.81059210459264,
      "color": [
       104,
@@ -3883,7 +10461,7 @@
        "var": 1
       }
      },
-     "size": 307.94399999999996,
+     "size": 284.256,
      "x": {
       "keys": [
        {
@@ -4046,7 +10624,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -100,
      "color": [
       104,
@@ -4085,7 +10663,7 @@
        "var": 2
       }
      },
-     "size": 219.96,
+     "size": 203.04,
      "x": {
       "keys": [
        {
@@ -4248,7 +10826,7 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -118,
      "color": [
       104,
@@ -4287,7 +10865,7 @@
        "var": 3
       }
      },
-     "size": 241.956,
+     "size": 223.344,
      "x": {
       "keys": [
        {
@@ -4450,12 +11028,2234 @@
        }
       ]
      },
-     "aspect": 1.282051282051282,
+     "aspect": 1.3888888888888888,
      "rot": -68,
      "color": [
       104,
       176,
       238
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp0",
+    "type": "sprite",
+    "name": "espinho ban 0",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.58,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 0
+      }
+     },
+     "size": 123.86064195905841,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -179.99912344664295,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": -179.99912344664295,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": -186.2292746670458,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": -185.56175846485976,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": -185.56175846485976,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": 117.18338777556313,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": 125.41373908532424,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": 125.41373908532424,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.16,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.21,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.26,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.58,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -94.63678038196488,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp1",
+    "type": "sprite",
+    "name": "espinho ban 1",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.7,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 3
+      }
+     },
+     "size": 136.52614335886625,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -115.47292655269419,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": -115.47292655269419,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": -121.03648460118026,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": -120.44038909598532,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": -120.44038909598532,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": 109.23278101152047,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": 118.31498304600044,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": 118.31498304600044,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.28,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.33,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.38,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -93.75512910296914,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp2",
+    "type": "sprite",
+    "name": "espinho ban 2",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.8200000000000001,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 159.9426716185307,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -62.20451683201373,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": -62.20451683201373,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": -55.1595796083783,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": -55.914394310910666,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": -55.914394310910666,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": 94.72978149073866,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 105.36587633101666,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": 105.36587633101666,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.45,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.82,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -85.94068006656164,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp3",
+    "type": "sprite",
+    "name": "espinho ban 3",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.94,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 174.96270031826162,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -8.360452663986505,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": -8.360452663986505,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": -13.615713712273259,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": -13.052650028528248,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": -13.052650028528248,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": 85.26123710334944,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": 96.9118188422763,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": 96.9118188422763,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.52,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.57,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.62,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.94,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -92.76690820314312,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp4",
+    "type": "sprite",
+    "name": "espinho ban 4",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.06,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 193.02638576533542,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 42.59730244522255,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 42.59730244522255,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 51.071635599959926,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 50.163671333380925,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 50.163671333380925,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 74.19403030438474,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 87.03038420034353,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 87.03038420034353,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.64,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.69,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.74,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.06,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -85.95398978374618,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp5",
+    "type": "sprite",
+    "name": "espinho ban 5",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.1800000000000002,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 236.51432835041948,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 99.04414342498865,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 99.04414342498865,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 77.80614695989111,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 80.08164658115156,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 80.08164658115156,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 48.37606988174505,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 63.978633822986666,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 63.978633822986666,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.76,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.81,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.86,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.18,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -98.29759700004831,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp6",
+    "type": "sprite",
+    "name": "espinho ban 6",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.3,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 256.446681820929,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 151.91354887981728,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 151.91354887981728,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 160.71679295292037,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 159.77358823080218,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 159.77358823080218,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 34.67619671515624,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 51.746604209960935,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 51.746604209960935,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.88,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.93,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.98,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.3,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -86.83740682333587,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp7",
+    "type": "sprite",
+    "name": "espinho ban 7",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.42,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 285.5250223500305,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 204.5919279673099,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 204.5919279673099,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 195.88047305365643,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 196.81384322297646,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 196.81384322297646,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 16.553695179045434,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 35.56579926700488,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 35.56579926700488,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -92.81059210459264,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp8",
+    "type": "sprite",
+    "name": "espinho ban 8",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.42,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 1
+      }
+     },
+     "size": 378,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 238,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 238,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 197.15794861273798,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 201.53388268994462,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 201.53388268994462,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": -37.62678350847136,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": -12.809628132563688,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": -12.809628132563688,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.05,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.42,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -100,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp9",
+    "type": "sprite",
+    "name": "espinho ban 9",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.45,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 2
+      }
+     },
+     "size": 270,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 184,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 184,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 105.12877745197034,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 113.57926558211638,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 113.57926558211638,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 45.664804399700245,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 61.55786107116094,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 61.55786107116094,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.03,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.08,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.13,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.45,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -118,
+     "color": [
+      50,
+      100,
+      170
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_ban_esp10",
+    "type": "sprite",
+    "name": "espinho ban 10",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.46,
+    "blend": "normal",
+    "opacity": 0.9,
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {
+       "var": 3
+      }
+     },
+     "size": 297,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 294,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 294,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 363.2272984632605,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 355.81008791362547,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 355.81008791362547,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 194,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 22.65642367605767,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 41.01466399648007,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 41.01466399648007,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.04,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.09,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.14,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1.46,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1.1111111111111112,
+     "rot": -68,
+     "color": [
+      50,
+      100,
+      170
      ],
      "squash": 0,
      "glow": 0,
@@ -4494,7 +13294,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -177.99912344664295,
+        "v": -183.99912344664295,
         "i": {
          "m": "lin"
         },
@@ -4504,7 +13304,7 @@
        },
        {
         "t": 0.16,
-        "v": -177.99912344664295,
+        "v": -183.99912344664295,
         "i": {
          "m": "lin"
         },
@@ -4514,7 +13314,7 @@
        },
        {
         "t": 0.21,
-        "v": -184.72768676467803,
+        "v": -190.72768676467803,
         "i": {
          "m": "lin"
         },
@@ -4524,7 +13324,7 @@
        },
        {
         "t": 0.26,
-        "v": -184.00676926631712,
+        "v": -190.00676926631712,
         "i": {
          "m": "lin"
         },
@@ -4534,7 +13334,7 @@
        },
        {
         "t": 0.58,
-        "v": -184.00676926631712,
+        "v": -190.00676926631712,
         "i": {
          "m": "lin"
         },
@@ -4696,7 +13496,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -113.47292655269419,
+        "v": -119.47292655269419,
         "i": {
          "m": "lin"
         },
@@ -4706,7 +13506,7 @@
        },
        {
         "t": 0.28,
-        "v": -113.47292655269419,
+        "v": -119.47292655269419,
         "i": {
          "m": "lin"
         },
@@ -4716,7 +13516,7 @@
        },
        {
         "t": 0.33,
-        "v": -119.48156924505915,
+        "v": -125.48156924505915,
         "i": {
          "m": "lin"
         },
@@ -4726,7 +13526,7 @@
        },
        {
         "t": 0.38,
-        "v": -118.83778609944862,
+        "v": -124.83778609944862,
         "i": {
          "m": "lin"
         },
@@ -4736,7 +13536,7 @@
        },
        {
         "t": 0.7,
-        "v": -118.83778609944862,
+        "v": -124.83778609944862,
         "i": {
          "m": "lin"
         },
@@ -4898,7 +13698,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -60.20451683201373,
+        "v": -66.20451683201372,
         "i": {
          "m": "lin"
         },
@@ -4908,7 +13708,7 @@
        },
        {
         "t": 0.4,
-        "v": -60.20451683201373,
+        "v": -66.20451683201372,
         "i": {
          "m": "lin"
         },
@@ -4918,7 +13718,7 @@
        },
        {
         "t": 0.45,
-        "v": -52.595984630487465,
+        "v": -58.59598463048746,
         "i": {
          "m": "lin"
         },
@@ -4928,7 +13728,7 @@
        },
        {
         "t": 0.5,
-        "v": -53.41118450922242,
+        "v": -59.411184509222416,
         "i": {
          "m": "lin"
         },
@@ -4938,7 +13738,7 @@
        },
        {
         "t": 0.82,
-        "v": -53.41118450922242,
+        "v": -59.411184509222416,
         "i": {
          "m": "lin"
         },
@@ -5100,7 +13900,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -6.360452663986505,
+        "v": -12.360452663986505,
         "i": {
          "m": "lin"
         },
@@ -5110,7 +13910,7 @@
        },
        {
         "t": 0.52,
-        "v": -6.360452663986505,
+        "v": -12.360452663986505,
         "i": {
          "m": "lin"
         },
@@ -5120,7 +13920,7 @@
        },
        {
         "t": 0.57,
-        "v": -12.0361345961362,
+        "v": -18.0361345961362,
         "i": {
          "m": "lin"
         },
@@ -5130,7 +13930,7 @@
        },
        {
         "t": 0.62,
-        "v": -11.428025817691589,
+        "v": -17.42802581769159,
         "i": {
          "m": "lin"
         },
@@ -5140,7 +13940,7 @@
        },
        {
         "t": 0.94,
-        "v": -11.428025817691589,
+        "v": -17.42802581769159,
         "i": {
          "m": "lin"
         },
@@ -5302,7 +14102,7 @@
       "keys": [
        {
         "t": 0,
-        "v": 44.59730244522255,
+        "v": 38.59730244522255,
         "i": {
          "m": "lin"
         },
@@ -5312,7 +14112,7 @@
        },
        {
         "t": 0.64,
-        "v": 44.59730244522255,
+        "v": 38.59730244522255,
         "i": {
          "m": "lin"
         },
@@ -5322,7 +14122,7 @@
        },
        {
         "t": 0.69,
-        "v": 53.74958225233892,
+        "v": 47.74958225233892,
         "i": {
          "m": "lin"
         },
@@ -5332,7 +14132,7 @@
        },
        {
         "t": 0.74,
-        "v": 52.76898084443359,
+        "v": 46.76898084443359,
         "i": {
          "m": "lin"
         },
@@ -5342,7 +14142,7 @@
        },
        {
         "t": 1.06,
-        "v": 52.76898084443359,
+        "v": 46.76898084443359,
         "i": {
          "m": "lin"
         },
@@ -5504,7 +14304,7 @@
       "keys": [
        {
         "t": 0,
-        "v": 101.04414342498865,
+        "v": 95.04414342498865,
         "i": {
          "m": "lin"
         },
@@ -5514,7 +14314,7 @@
        },
        {
         "t": 0.76,
-        "v": 101.04414342498865,
+        "v": 95.04414342498865,
         "i": {
          "m": "lin"
         },
@@ -5524,7 +14324,7 @@
        },
        {
         "t": 0.81,
-        "v": 78.1071072426833,
+        "v": 72.1071072426833,
         "i": {
          "m": "lin"
         },
@@ -5534,7 +14334,7 @@
        },
        {
         "t": 0.86,
-        "v": 80.56464683364459,
+        "v": 74.56464683364459,
         "i": {
          "m": "lin"
         },
@@ -5544,7 +14344,7 @@
        },
        {
         "t": 1.18,
-        "v": 80.56464683364459,
+        "v": 74.56464683364459,
         "i": {
          "m": "lin"
         },
@@ -5706,7 +14506,7 @@
       "keys": [
        {
         "t": 0,
-        "v": 153.91354887981728,
+        "v": 147.91354887981728,
         "i": {
          "m": "lin"
         },
@@ -5716,7 +14516,7 @@
        },
        {
         "t": 0.88,
-        "v": 153.91354887981728,
+        "v": 147.91354887981728,
         "i": {
          "m": "lin"
         },
@@ -5726,7 +14526,7 @@
        },
        {
         "t": 0.93,
-        "v": 163.42105247876862,
+        "v": 157.42105247876862,
         "i": {
          "m": "lin"
         },
@@ -5736,7 +14536,7 @@
        },
        {
         "t": 0.98,
-        "v": 162.40239137888096,
+        "v": 156.40239137888096,
         "i": {
          "m": "lin"
         },
@@ -5746,7 +14546,7 @@
        },
        {
         "t": 1.3,
-        "v": 162.40239137888096,
+        "v": 156.40239137888096,
         "i": {
          "m": "lin"
         },
@@ -5908,7 +14708,7 @@
       "keys": [
        {
         "t": 0,
-        "v": 206.5919279673099,
+        "v": 200.5919279673099,
         "i": {
          "m": "lin"
         },
@@ -5918,7 +14718,7 @@
        },
        {
         "t": 1,
-        "v": 206.5919279673099,
+        "v": 200.5919279673099,
         "i": {
          "m": "lin"
         },
@@ -5928,7 +14728,7 @@
        },
        {
         "t": 1.05,
-        "v": 197.18355666056416,
+        "v": 191.18355666056416,
         "i": {
          "m": "lin"
         },
@@ -5938,7 +14738,7 @@
        },
        {
         "t": 1.1,
-        "v": 198.19159644342977,
+        "v": 192.19159644342977,
         "i": {
          "m": "lin"
         },
@@ -5948,7 +14748,7 @@
        },
        {
         "t": 1.42,
-        "v": 198.19159644342977,
+        "v": 192.19159644342977,
         "i": {
          "m": "lin"
         },
@@ -6110,7 +14910,7 @@
       "keys": [
        {
         "t": 0,
-        "v": 240,
+        "v": 234,
         "i": {
          "m": "lin"
         },
@@ -6120,7 +14920,7 @@
        },
        {
         "t": 1,
-        "v": 240,
+        "v": 234,
         "i": {
          "m": "lin"
         },
@@ -6130,7 +14930,7 @@
        },
        {
         "t": 1.05,
-        "v": 195.89058450175702,
+        "v": 189.89058450175702,
         "i": {
          "m": "lin"
         },
@@ -6140,7 +14940,7 @@
        },
        {
         "t": 1.1,
-        "v": 200.6165933051402,
+        "v": 194.6165933051402,
         "i": {
          "m": "lin"
         },
@@ -6150,7 +14950,7 @@
        },
        {
         "t": 1.42,
-        "v": 200.6165933051402,
+        "v": 194.6165933051402,
         "i": {
          "m": "lin"
         },
@@ -6312,7 +15112,7 @@
       "keys": [
        {
         "t": 0,
-        "v": 186,
+        "v": 180,
         "i": {
          "m": "lin"
         },
@@ -6322,7 +15122,7 @@
        },
        {
         "t": 1.03,
-        "v": 186,
+        "v": 180,
         "i": {
          "m": "lin"
         },
@@ -6332,7 +15132,7 @@
        },
        {
         "t": 1.08,
-        "v": 100.81907964812795,
+        "v": 94.81907964812795,
         "i": {
          "m": "lin"
         },
@@ -6342,7 +15142,7 @@
        },
        {
         "t": 1.13,
-        "v": 109.94560682868568,
+        "v": 103.94560682868568,
         "i": {
          "m": "lin"
         },
@@ -6352,7 +15152,7 @@
        },
        {
         "t": 1.45,
-        "v": 109.94560682868568,
+        "v": 103.94560682868568,
         "i": {
          "m": "lin"
         },
@@ -6514,7 +15314,7 @@
       "keys": [
        {
         "t": 0,
-        "v": 296,
+        "v": 290,
         "i": {
          "m": "lin"
         },
@@ -6524,7 +15324,7 @@
        },
        {
         "t": 1.04,
-        "v": 296,
+        "v": 290,
         "i": {
          "m": "lin"
         },
@@ -6534,7 +15334,7 @@
        },
        {
         "t": 1.09,
-        "v": 370.7654823403214,
+        "v": 364.7654823403214,
         "i": {
          "m": "lin"
         },
@@ -6544,7 +15344,7 @@
        },
        {
         "t": 1.14,
-        "v": 362.7548949467155,
+        "v": 356.7548949467155,
         "i": {
          "m": "lin"
         },
@@ -6554,7 +15354,7 @@
        },
        {
         "t": 1.46,
-        "v": 362.7548949467155,
+        "v": 356.7548949467155,
         "i": {
          "m": "lin"
         },

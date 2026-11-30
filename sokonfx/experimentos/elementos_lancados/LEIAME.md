@@ -59,3 +59,4 @@ Agora as cabeças usam as seis camadas do estilo aprovado: base escura, faixa de
 - **Fogo:** a traseira da cabeça se abre em lâminas de chama. Os recortes escuros ficam dentro da massa e o ponto de luz tem forma de chama.
 - **Água:** a bala virou um torpedo esticado, com rastros d'água finos saindo para trás.
 - **Raio:** o núcleo virou uma estrela de raios curtos.
+- **Gelo:** cada espinho ganhou faceta clara num lado, faixa de tom vizinho, base escura deslocada e um brilho fino em cruz na ponta quando brota.

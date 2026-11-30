@@ -103,7 +103,7 @@ if(el==='gelo'){
   for(let i=0;i<N;i++){const f=i/(N-1);esp.push({x:-170+(X1-30+170)*f+(rnd()-.5)*16,h:110+180*f+rnd()*30,lean:(rnd()-.5)*22,t:T0+.1+(TH-.1-T0)*f,v:(rnd()*4)|0})}
   esp.push({x:X1+10,h:420,lean:-10,t:TH,v:1},{x:X1-44,h:300,lean:-28,t:TH+.03,v:2},{x:X1+66,h:330,lean:22,t:TH+.04,v:3});
   const QUEBRA=.42,sprites=[];
-  const tons=[['cla',PAL.cla,.72,5,1,.3],['med',PAL.med,.94,2,.85,.78],['esc',PAL.esc,1.08,0,.95,1.05]];
+  const tons=[['luz',EXT.luz,.5,7,1,.08],['fac',PAL.cla,.9,-7,.75,.1],['cla',PAL.cla,.72,5,1,.3],['med',PAL.med,.94,2,.85,.72],['ban',EXT.ban,1,-2,.9,.9],['esc',PAL.esc,1.08,-6,.95,1.05]];
   for(const [nome,c,k,dx,op,asp] of tons)esp.forEach((e,i)=>{
     const th=e.lean*Math.PI/180,X=[],Y=[],Sc=[],h=e.h*k;
     const curva=[[0,0],[e.t,0],[e.t+.05,1.12],[e.t+.1,1],[e.t+QUEBRA,1]];
@@ -112,6 +112,9 @@ if(el==='gelo'){
       opacity:op,glowL:0,glowLR:24,fadeOn:false,fadeX:0,fadeY:0,fadeR:220,fadeSoft:.5,
       sp:{sprite:{kind:'shape',id:'shard',p:{var:e.v}},size:h*asp,x:lin(X),y:lin(Y),scale:lin(Sc),aspect:1/asp,rot:e.lean-90,color:c,squash:0,glow:0,glowSize:1.6,glowBlur:.15,fps:0}});
   });
+  esp.forEach((e,i)=>{const th=e.lean*Math.PI/180,tip=[e.x+Math.sin(th)*e.h*.95,G+14-Math.cos(th)*e.h*.95];
+    for(const [j,r0,L] of [[0,0,1],[1,90,.55]])sprites.unshift({id:'lr_ponta'+i+'_'+j,type:'sprite',name:'ponta '+i,on:true,solo:false,start:e.t+.04,end:e.t+.16,blend:'add',opacity:lin([[0,1],[.12,0]]),glowL:0,glowLR:24,
+      fadeOn:false,fadeX:0,fadeY:0,fadeR:220,fadeSoft:.5,sp:{sprite:{kind:'shape',id:'streak',p:{}},size:(30+e.h*.22)*L,x:tip[0],y:tip[1],scale:lin([[0,.4],[.04,1.1],[.12,.5]]),aspect:1,rot:r0+e.lean,color:EXT.luz,squash:0,glow:0,glowSize:1.6,glowBlur:.15,fps:0}})});
   const pe=esp.map(e=>({t:e.t,x:e.x,h:e.h}));
   const lasca=(s,seed)=>pe.map((e,i)=>['lasca'+i,em({x:e.x,y:G-6,shape:'line',sx:30,dir:'dir',angle:-90,spread:70,speed:300,speedRnd:.5,bursts:[{t:e.t,n:6}],seed:seed+i}),
     pt({life:.45,lifeRnd:.3,size:s,sizeRnd:.4,sprite:{kind:'shape',id:'shard',p:{}},drag:1,gravY:1400,rotRnd:1,spin:400,spinRnd:1})]);

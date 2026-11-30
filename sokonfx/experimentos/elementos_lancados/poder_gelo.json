@@ -6716,8 +6716,8 @@
      "lr_lcla_caco8",
      "lr_lcla_caco9",
      "lr_lcla_caco10",
-     "lr_lcla_clarao",
-     "lr_lcla_anel"
+     "lr_lcla_laminas",
+     "lr_lcla_nucleo_imp"
     ],
     "fx": {
      "effect": "pixelate",
@@ -8736,9 +8736,9 @@
     }
    },
    {
-    "id": "lr_lcla_clarao",
+    "id": "lr_lcla_laminas",
     "type": "emitter",
-    "name": "clarao lcla",
+    "name": "laminas lcla",
     "blend": "normal",
     "start": 0,
     "end": 1.7,
@@ -8746,34 +8746,34 @@
      "x": 232,
      "y": -23,
      "shape": "circle",
-     "sx": 13.5,
-     "sy": 13.5,
+     "sx": 6.3,
+     "sy": 6.3,
      "dir": "out",
      "angle": 0,
      "spread": 0,
-     "speed": 630,
-     "speedRnd": 0.4,
+     "speed": 2160,
+     "speedRnd": 0.45,
      "rate": 0,
      "bursts": [
       {
        "t": 1,
-       "n": 16
+       "n": 22
       }
      ],
      "seed": 91,
      "subStep": true
     },
     "pt": {
-     "life": 0.1,
+     "life": 0.12,
      "lifeRnd": 0.3,
-     "render": "sprite",
+     "render": "trail",
      "sprite": {
       "kind": "shape",
       "id": "dot",
       "p": {}
      },
-     "size": 49.5,
-     "sizeRnd": 0.3,
+     "size": 13.5,
+     "sizeRnd": 0.4,
      "sizeOL": {
       "pts": [
        {
@@ -8782,7 +8782,7 @@
        },
        {
         "t": 1,
-        "v": 0.2
+        "v": 1
        }
       ]
      },
@@ -8798,12 +8798,28 @@
        }
       ]
      },
-     "drag": 6,
+     "drag": 14,
      "gravX": 0,
      "gravY": 0,
      "rotRnd": 0,
      "spin": 0,
      "spinRnd": 0,
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.7,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
      "grad": {
       "stops": [
        {
@@ -8827,35 +8843,35 @@
     }
    },
    {
-    "id": "lr_lcla_anel",
+    "id": "lr_lcla_nucleo_imp",
     "type": "emitter",
-    "name": "anel lcla",
+    "name": "nucleo_imp lcla",
     "blend": "normal",
     "start": 0,
     "end": 1.7,
     "em": {
      "x": 232,
      "y": -23,
-     "shape": "ring",
-     "sx": 18,
-     "sy": 18,
+     "shape": "circle",
+     "sx": 9,
+     "sy": 9,
      "dir": "out",
      "angle": 0,
      "spread": 0,
-     "speed": 990,
+     "speed": 300,
      "speedRnd": 0,
      "rate": 0,
      "bursts": [
       {
        "t": 1,
-       "n": 64
+       "n": 6
       }
      ],
      "seed": 92,
      "subStep": true
     },
     "pt": {
-     "life": 0.15,
+     "life": 0.07,
      "lifeRnd": 0,
      "render": "sprite",
      "sprite": {
@@ -8863,8 +8879,8 @@
       "id": "dot",
       "p": {}
      },
-     "size": 11.700000000000001,
-     "sizeRnd": 0,
+     "size": 54,
+     "sizeRnd": 0.3,
      "sizeOL": {
       "pts": [
        {
@@ -8873,7 +8889,7 @@
        },
        {
         "t": 1,
-        "v": 0
+        "v": 0.3
        }
       ]
      },
@@ -8889,7 +8905,7 @@
        }
       ]
      },
-     "drag": 5,
+     "drag": 8,
      "gravX": 0,
      "gravY": 0,
      "rotRnd": 0,
@@ -10913,213 +10929,6 @@
          104,
          176,
          238
-        ]
-       }
-      ]
-     }
-    }
-   },
-   {
-    "id": "lr_limp_corte",
-    "type": "postfx",
-    "name": "corte limp",
-    "blend": "normal",
-    "start": 0,
-    "end": 1.7,
-    "targets": [
-     "lr_limp_clarao",
-     "lr_limp_anel"
-    ],
-    "fx": {
-     "effect": "pixelate",
-     "pxW": 1200,
-     "pxSnap": true,
-     "pxSample": "point",
-     "pxGain": 1,
-     "pxAlpha": "cut",
-     "pxThr": 0.5,
-     "pxSat": 1,
-     "pxCon": 1,
-     "pxColor": "none",
-     "pxOut": 0
-    }
-   },
-   {
-    "id": "lr_limp_clarao",
-    "type": "emitter",
-    "name": "clarao limp",
-    "blend": "normal",
-    "start": 0,
-    "end": 1.7,
-    "em": {
-     "x": 230,
-     "y": -20,
-     "shape": "circle",
-     "sx": 33.75,
-     "sy": 33.75,
-     "dir": "out",
-     "angle": 0,
-     "spread": 0,
-     "speed": 630,
-     "speedRnd": 0.4,
-     "rate": 0,
-     "bursts": [
-      {
-       "t": 1,
-       "n": 16
-      }
-     ],
-     "seed": 91,
-     "subStep": true
-    },
-    "pt": {
-     "life": 0.1,
-     "lifeRnd": 0.3,
-     "render": "sprite",
-     "sprite": {
-      "kind": "shape",
-      "id": "dot",
-      "p": {}
-     },
-     "size": 123.75,
-     "sizeRnd": 0.3,
-     "sizeOL": {
-      "pts": [
-       {
-        "t": 0,
-        "v": 1
-       },
-       {
-        "t": 1,
-        "v": 0.2
-       }
-      ]
-     },
-     "opacityOL": {
-      "pts": [
-       {
-        "t": 0,
-        "v": 1
-       },
-       {
-        "t": 1,
-        "v": 1
-       }
-      ]
-     },
-     "drag": 6,
-     "gravX": 0,
-     "gravY": 0,
-     "rotRnd": 0,
-     "spin": 0,
-     "spinRnd": 0,
-     "grad": {
-      "stops": [
-       {
-        "t": 0,
-        "c": [
-         16,
-         44,
-         92
-        ]
-       },
-       {
-        "t": 1,
-        "c": [
-         16,
-         44,
-         92
-        ]
-       }
-      ]
-     }
-    }
-   },
-   {
-    "id": "lr_limp_anel",
-    "type": "emitter",
-    "name": "anel limp",
-    "blend": "normal",
-    "start": 0,
-    "end": 1.7,
-    "em": {
-     "x": 230,
-     "y": -20,
-     "shape": "ring",
-     "sx": 45,
-     "sy": 45,
-     "dir": "out",
-     "angle": 0,
-     "spread": 0,
-     "speed": 990,
-     "speedRnd": 0,
-     "rate": 0,
-     "bursts": [
-      {
-       "t": 1,
-       "n": 64
-      }
-     ],
-     "seed": 92,
-     "subStep": true
-    },
-    "pt": {
-     "life": 0.15,
-     "lifeRnd": 0,
-     "render": "sprite",
-     "sprite": {
-      "kind": "shape",
-      "id": "dot",
-      "p": {}
-     },
-     "size": 29.250000000000004,
-     "sizeRnd": 0,
-     "sizeOL": {
-      "pts": [
-       {
-        "t": 0,
-        "v": 1
-       },
-       {
-        "t": 1,
-        "v": 0
-       }
-      ]
-     },
-     "opacityOL": {
-      "pts": [
-       {
-        "t": 0,
-        "v": 1
-       },
-       {
-        "t": 1,
-        "v": 1
-       }
-      ]
-     },
-     "drag": 5,
-     "gravX": 0,
-     "gravY": 0,
-     "rotRnd": 0,
-     "spin": 0,
-     "spinRnd": 0,
-     "grad": {
-      "stops": [
-       {
-        "t": 0,
-        "c": [
-         16,
-         44,
-         92
-        ]
-       },
-       {
-        "t": 1,
-        "c": [
-         16,
-         44,
-         92
         ]
        }
       ]

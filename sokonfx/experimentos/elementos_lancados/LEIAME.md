@@ -35,3 +35,19 @@ O dono marcou três problemas: não parecia golpe, o tamanho estava errado e o a
 
 - **Tamanho:** os poderes passaram a ter mais ou menos a altura do tronco do lutador, cerca do dobro de antes. Os espinhos de gelo ficaram mais largos e altos.
 - **Acerto:** todos ganharam um clarão em estrela e um anel de choque (`impacto()`, nos tons cortados), além de um estouro, espirro e descarga maiores.
+
+### Ajuste: tirar a cara infantil
+
+O dono achou formato, desenho e pintura infantis. O diagnóstico:
+
+- **Formas:** bolotas redondas.
+- **Contorno:** o tom escuro como contorno grosso e igual em volta de tudo, cara de adesivo.
+- **Pintura:** cores chapadas inteiras.
+
+O que mudou:
+
+- **Tons deslocados, não aninhados:** o escuro fica do mesmo tamanho, deslocado para baixo e para trás, e vira sombra de um lado só. O claro fica deslocado para cima e para a frente.
+- **Fogo:** a cauda virou lâminas (stretch 1.4).
+- **Acerto:** lâminas radiais em rastro que afina, no lugar de bolinhas.
+- **Raio:** sem borda escura, com brilho somado em volta.
+- **Água:** bala esticada no sentido do voo, com os fios mais finos.

@@ -58,33 +58,56 @@ if(el==='agua'){
 if(el==='gelo'){
   // GELO: sólido, não flui. Cristais fixos em volta de um núcleo (não giram nem tremem), facetas pelos três
   // tons deslocados; brilho pisca nas faces; o que se mexe é a névoa fria, que é pesada e desce, arrastada para trás.
-  const cristais=[['espinho',em({shape:'circle',sx:20,sy:20,dir:'out',speed:1400,speedRnd:.5,bursts:[{t:0,n:9}],seed:4}),
-    pt({life:DUR+1,render:'trail',size:27,sizeRnd:.35,sizeOT:C([[0,1],[.6,.6],[1,0]]),drag:16})],
-    ['nucleo',em({shape:'point',bursts:[{t:0,n:1}],seed:6}),pt({life:DUR+1,size:96,sprite:{kind:'shape',id:'poly',p:{}}})]];
+  // prismas: lados paralelos e ponta (sizeOT plano até 72% e fecha), tamanhos variados; menores entre eles
+  const prisma=(id,n,speed,size,seed)=>[id,em({shape:'circle',sx:18,sy:18,dir:'out',speed,speedRnd:.55,bursts:[{t:0,n}],seed}),
+    pt({life:DUR+1,render:'trail',size,sizeRnd:.3,sizeOT:C([[0,1],[.7,1],[.78,.8],[1,0]]),drag:16})];
+  const cristais=[prisma('prisma',8,1500,30,4),prisma('prisma2',9,900,17,24),
+    ['nucleo',em({shape:'point',bursts:[{t:0,n:1}],seed:6}),pt({life:DUR+1,size:90,sprite:{kind:'shape',id:'poly',p:{}}})]];
   const brilho=[['brilho',em({shape:'circle',sx:70,sy:70,dir:'omni',rate:7,seed:8}),
     pt({life:.22,size:16,sizeRnd:.4,sprite:{kind:'shape',id:'star',p:{}},sizeOL:C([[0,0],[.4,1],[1,0]])})]];
   const nevoa={id:'lr_nevoa',type:'emitter',name:'névoa',blend:'normal',start:0,end:DUR,
     em:em({shape:'box',sx:70,sy:16,y:40,dir:'omni',speed:15,speedRnd:.5,rate:34,seed:12}),
     pt:pt({life:1.6,lifeRnd:.3,size:52,sizeRnd:.3,sprite:{kind:'shape',id:'smoke',p:{}},sizeOL:C([[0,.4],[1,1.3]]),
       opacityOL:C([[0,0],[.25,.55],[1,0]]),drag:.8,gravY:70,gravX:-80,turbMode:'curl',turbAmp:120,turbScale:70,rotRnd:1,spin:8,spinRnd:1,grad:cor([220,240,255])})};
-  ord=[...tom('cla',PAL.cla,.45,6,-7,[...cristais,...brilho]),
-       ...tom('med',PAL.med,.75,3,-3,cristais),
-       ...tom('esc',PAL.esc,1,0,0,cristais),nevoa,halo(300,.12)];
+  ord=[...tom('cla',PAL.cla,.28,5,-6,[...cristais,...brilho]),
+       ...tom('med',PAL.med,.72,2,-2,cristais),
+       ...tom('esc',PAL.esc,1.12,0,0,cristais),nevoa,halo(300,.12)];
 }
 if(el==='raio'){
-  // RAIO: instantâneo. Cada arco nasce inteiro em um ou dois quadros (muito rápido e com freio, para de crescer e
-  // fica parado), dura pouco e some de uma vez; aparece em rajadas, em outro lugar e com outra forma. Zigue-zague
-  // forte e galhos. Núcleo pisca de tamanho.
-  const tempos=[];let t=0;while(t<DUR){tempos.push({t:+t.toFixed(3),n:2+((t*97)|0)%2});t+=.09+((t*131)%1)*.06}
-  const arcos=[['arco',em({shape:'circle',sx:12,sy:12,dir:'out',speed:2600,speedRnd:.25,bursts:tempos,seed:21,
-      branch:{chance:14,spread:55,lifeScale:.7,sizeScale:.65,speedScale:.9,maxGen:2}}),
-    pt({life:.2,lifeRnd:.25,render:'trail',size:11,sizeOT:C([[0,1],[.6,.8],[1,.25]]),drag:20,zigzag:6500,
-      opacityOL:C([[0,1],[.55,1],[.6,.2],[.7,1],[1,0]])})]];
-  const nucleo=[['nucleo',em({shape:'circle',sx:16,sy:16,dir:'omni',rate:140,seed:22}),
-    pt({life:.05,size:40,sizeRnd:.5})]];
-  ord=[...tom('cla',PAL.cla,.38,0,0,[...arcos,...nucleo]),
+  // RAIO: instantâneo. Cada arco é uma linha quebrada de quinas secas (caminho de pontos, sem curva), preenchida de
+  // uma vez por partículas coladas (o recorte funde numa linha só): aparece inteiro num quadro, fica 1-2 quadros e some;
+  // a cada piscada a forma e o lugar mudam (o caminho troca de pontos de uma vez, chave "hold"). Galho saindo do meio.
+  let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  const SLOTS=3,dt=.11;
+  const hold=(pairs)=>({keys:pairs.map(([t,v])=>({t,v,i:{m:'lin'},o:{m:'hold'}}))});
+  // um arco: do miolo para fora, cada ponto anda um passo de tamanho irregular e desvia para um lado ou outro em
+  // ângulo seco (desvio aleatório em torno da direção principal); o galho nasce de um ponto do meio do arco
+  function arco(nn,raio0,raio1,amp){
+    const pts=[],bursts=[],gal=[];const chaves=[...Array(nn)].map(()=>({x:[],y:[]})),gch=[...Array(4)].map(()=>({x:[],y:[]}));
+    for(let t=0;t<DUR;t+=dt){
+      const tt=+t.toFixed(3);let a=rnd()*Math.PI*2,x=Math.cos(a)*raio0,y=Math.sin(a)*raio0;const lst=[[x,y]];
+      const passo=(raio1-raio0)/(nn-1);
+      for(let i=1;i<nn;i++){const d=a+(rnd()*2-1)*amp;const l=passo*(.55+rnd()*.9);x+=Math.cos(d)*l;y+=Math.sin(d)*l;lst.push([x,y])}
+      lst.forEach(([px,py],i)=>{chaves[i].x.push([tt,px]);chaves[i].y.push([tt,py])});
+      // galho: parte do ponto 2 ou 3, abre 30-60 graus para um lado
+      let [gx,gy]=lst[2+((rnd()*2)|0)];const ga=a+(rnd()<.5?-1:1)*(.5+rnd()*.5);
+      for(let i=0;i<4;i++){if(i){const d=ga+(rnd()*2-1)*amp*.8;const l=passo*(.5+rnd()*.6);gx+=Math.cos(d)*l;gy+=Math.sin(d)*l}gch[i].x.push([tt,gx]);gch[i].y.push([tt,gy])}
+      if(rnd()<.8)bursts.push({t:tt,n:150});
+    }
+    return [{nodes:chaves.map(k=>({x:hold(k.x),y:hold(k.y)})),bursts},{nodes:gch.map(k=>({x:hold(k.x),y:hold(k.y)})),bursts:bursts.map(b=>({t:b.t,n:60}))}];
+  }
+  const arcos=[];
+  for(let k=0;k<SLOTS;k++){
+    const [c,g]=arco(9,18,125+rnd()*30,1.0);
+    for(const [id,cm,w] of [['arco'+k,c,8.5],['galho'+k,g,5.5]])
+      arcos.push([id,em({shape:'point',bursts:cm.bursts,seed:40+k,
+        path:{on:true,mode:'emit',closed:false,smooth:false,nodes:cm.nodes,along:'even',jitter:0,aim:'none',attract:0,lock:0,flow:0,fast:true}}),
+        pt({life:.075,size:w,opacityOL:C([[0,1],[1,1]])})]);
+  }
+  const nucleo=[['nucleo',em({shape:'circle',sx:16,sy:16,dir:'omni',rate:140,seed:22}),pt({life:.05,size:40,sizeRnd:.5})]];
+  ord=[...tom('cla',PAL.cla,.5,0,0,[...arcos,...nucleo]),
        ...tom('med',PAL.med,1,0,0,[...arcos,...nucleo]),
-       ...tom('esc',PAL.esc,1.55,0,0,arcos),...tom('escn',PAL.esc,1.18,0,0,nucleo),halo(260,.16)];
+       ...tom('esc',PAL.esc,2.0,0,0,arcos),...tom('escn',PAL.esc,1.18,0,0,nucleo),halo(260,.16)];
 }
 const doc={id:'fx_fisica_'+el,name:'Física '+el,comp:{w:512,h:512,dur:DUR,fps:60},exp:{cols:6,rows:4,frames:24,cellW:256,cellH:256,mode:'rgba',ss:2},layers:ord};
 fs.writeFileSync(out,JSON.stringify({app:'arcadia-effects',v:1,doc,tex:{}},null,1));

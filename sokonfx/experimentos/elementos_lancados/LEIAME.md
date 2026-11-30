@@ -15,3 +15,16 @@ O emissor anda de verdade (x com chaves, da mão ao alvo). Tudo o que nasce fica
 | Raio | Núcleo piscando e arcos de quina seca que estalam e somem. | Descarga de arcos grandes. |
 
 A emissão desliga no alvo zerando a taxa, não fechando a camada, para os rastros continuarem vivos.
+
+## Segunda versão: poder com forma de golpe (`poder.cjs`)
+
+A primeira versão era só o elemento solto indo até o adversário. Esta tem a forma de um poder de jogo de luta, escolhida pelo dono, feita com a física do elemento:
+
+| Elemento | Forma | Como é feito |
+|---|---|---|
+| Fogo | Cometa | Cabeça redonda que anda com a bola. A cauda de chamas nasce parada, fica para trás, afina e sobe; a ponta rasga. |
+| Água | Projétil em espiral | Bala d'água na frente. Dois fios em hélice (y em seno, opostos) ficam no ar como esteira torcida e soltam gotas que caem. |
+| Gelo | Espinhos no chão | Espinhos (camadas de imagem, três tons) brotam do chão em fileira e crescem até o adversário. Depois estilhaçam em cacos, com névoa rente ao chão. |
+| Raio | Serpente | A cabeça corre em onda. O corpo é um caminho de quinas secas que muda a cada estalo. Termina em descarga no alvo. |
+
+Uso: `node poder.cjs <fogo|agua|gelo|raio> saida.json`.

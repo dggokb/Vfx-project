@@ -28,3 +28,10 @@ A primeira versão era só o elemento solto indo até o adversário. Esta tem a 
 | Raio | Serpente | A cabeça corre em onda. O corpo é um caminho de quinas secas que muda a cada estalo. Termina em descarga no alvo. |
 
 Uso: `node poder.cjs <fogo|agua|gelo|raio> saida.json`.
+
+### Ajuste: corpo de golpe, tamanho e acerto
+
+O dono marcou três problemas: não parecia golpe, o tamanho estava errado e o acerto era fraco.
+
+- **Tamanho:** os poderes passaram a ter mais ou menos a altura do tronco do lutador, cerca do dobro de antes. Os espinhos de gelo ficaram mais largos e altos.
+- **Acerto:** todos ganharam um clarão em estrela e um anel de choque (`impacto()`, nos tons cortados), além de um estouro, espirro e descarga maiores.

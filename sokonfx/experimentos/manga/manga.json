@@ -1,0 +1,2869 @@
+{
+ "app": "arcadia-effects",
+ "v": 1,
+ "doc": {
+  "id": "fx_manga",
+  "name": "Choque mangá",
+  "comp": {
+   "w": 900,
+   "h": 700,
+   "dur": 1,
+   "fps": 60
+  },
+  "exp": {
+   "cols": 6,
+   "rows": 4,
+   "frames": 24,
+   "cellW": 256,
+   "cellH": 256,
+   "mode": "rgba",
+   "ss": 2
+  },
+  "layers": [
+   {
+    "id": "lr_respingo",
+    "type": "emitter",
+    "name": "respingos",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 170,
+     "shape": "line",
+     "sx": 40,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -90,
+     "spread": 160,
+     "speed": 1100,
+     "speedRnd": 0.7,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 150
+      },
+      {
+       "t": 0.05,
+       "n": 60
+      }
+     ],
+     "seed": 41,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.75,
+     "lifeRnd": 0.4,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 8,
+     "sizeRnd": 0.7,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 2.4,
+     "gravX": 0,
+     "gravY": 900,
+     "rotRnd": 1,
+     "spin": 500,
+     "spinRnd": 1,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         14,
+         14,
+         18
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         14,
+         14,
+         18
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_risco_e",
+    "type": "emitter",
+    "name": "risco e",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": -90.08627491964481,
+     "y": 25.831823653407582,
+     "shape": "box",
+     "sx": 120,
+     "sy": 110,
+     "dir": "dir",
+     "angle": -122,
+     "spread": 31.2,
+     "speed": 900,
+     "speedRnd": 0.5,
+     "rate": {
+      "keys": [
+       {
+        "t": 0.03,
+        "v": 260,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.3,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 31,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.12,
+     "lifeRnd": 0.4,
+     "render": "trail",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 1.8,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.85
+       },
+       {
+        "t": 0.7,
+        "v": 0.85
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "drag": 4,
+     "gravX": 0,
+     "gravY": 200,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.4,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_risco_d",
+    "type": "emitter",
+    "name": "risco d",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 90.08627491964484,
+     "y": 25.831823653407582,
+     "shape": "box",
+     "sx": 120,
+     "sy": 110,
+     "dir": "dir",
+     "angle": -58,
+     "spread": 31.2,
+     "speed": 900,
+     "speedRnd": 0.5,
+     "rate": {
+      "keys": [
+       {
+        "t": 0.03,
+        "v": 260,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.3,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 31,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.12,
+     "lifeRnd": 0.4,
+     "render": "trail",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 1.8,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.85
+       },
+       {
+        "t": 0.7,
+        "v": 0.85
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "drag": 4,
+     "gravX": 0,
+     "gravY": 200,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.4,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_risco_er",
+    "type": "emitter",
+    "name": "risco er",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": -164.9502734669194,
+     "y": 128.8732777480565,
+     "shape": "box",
+     "sx": 120,
+     "sy": 110,
+     "dir": "dir",
+     "angle": -166,
+     "spread": 10.799999999999999,
+     "speed": 630,
+     "speedRnd": 0.5,
+     "rate": {
+      "keys": [
+       {
+        "t": 0.03,
+        "v": 182,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.3,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 31,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.12,
+     "lifeRnd": 0.4,
+     "render": "trail",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 1.8,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.85
+       },
+       {
+        "t": 0.7,
+        "v": 0.85
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "drag": 4,
+     "gravX": 0,
+     "gravY": 200,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.4,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_risco_dr",
+    "type": "emitter",
+    "name": "risco dr",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 164.9502734669194,
+     "y": 128.8732777480565,
+     "shape": "box",
+     "sx": 120,
+     "sy": 110,
+     "dir": "dir",
+     "angle": -14,
+     "spread": 10.799999999999999,
+     "speed": 630,
+     "speedRnd": 0.5,
+     "rate": {
+      "keys": [
+       {
+        "t": 0.03,
+        "v": 182,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.3,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 31,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.12,
+     "lifeRnd": 0.4,
+     "render": "trail",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 1.8,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.85
+       },
+       {
+        "t": 0.7,
+        "v": 0.85
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "drag": 4,
+     "gravX": 0,
+     "gravY": 200,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.4,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         18,
+         18,
+         22
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_linhas",
+    "type": "emitter",
+    "name": "linhas da coluna",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 170,
+     "shape": "line",
+     "sx": 36,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -90,
+     "spread": 1,
+     "speed": 4200,
+     "speedRnd": 0.3,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 260,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.3,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 51,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.16,
+     "lifeRnd": 0.3,
+     "render": "trail",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 2,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.6
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.5,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         150,
+         158,
+         176
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         150,
+         158,
+         176
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_corte_coluna",
+    "type": "postfx",
+    "name": "corte coluna",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "targets": [
+     "lr_coluna0",
+     "lr_coluna1"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 900,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_coluna1",
+    "type": "sprite",
+    "name": "coluna 1",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.5,
+    "blend": "normal",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.3,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.5,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 900,
+     "x": 0,
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 170,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.08,
+        "v": -160,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": -170,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.08,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.35,
+        "v": 0.95,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 0.6,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 90,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_coluna0",
+    "type": "sprite",
+    "name": "coluna 0",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 0.5,
+    "blend": "normal",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.3,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.5,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "streak",
+      "p": {}
+     },
+     "size": 900,
+     "x": 0,
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 170,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.08,
+        "v": -160,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": -170,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.08,
+        "v": 1,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.35,
+        "v": 0.95,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 0.6,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 1,
+     "rot": 90,
+     "color": [
+      205,
+      212,
+      224
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_corte_clarao",
+    "type": "postfx",
+    "name": "corte clarao",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "targets": [
+     "lr_clarao"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 900,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_clarao",
+    "type": "emitter",
+    "name": "clarão",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 170,
+     "shape": "line",
+     "sx": 60,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -90,
+     "spread": 170,
+     "speed": 400,
+     "speedRnd": 0,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 14
+      }
+     ],
+     "seed": 61,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.14,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 150,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.3
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 5,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.6,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_corte_branco",
+    "type": "postfx",
+    "name": "corte branco",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "targets": [
+     "lr_branco_e",
+     "lr_branco_d",
+     "lr_branco_er",
+     "lr_branco_dr"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 900,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_branco_e",
+    "type": "emitter",
+    "name": "branco e",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 160,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -122,
+     "spread": 52,
+     "speed": 1000,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 700,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 110
+      },
+      {
+       "t": 0.03,
+       "n": 60
+      }
+     ],
+     "seed": 8,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.28,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 67.19999999999999,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_branco_d",
+    "type": "emitter",
+    "name": "branco d",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 160,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -58,
+     "spread": 52,
+     "speed": 1000,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 700,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 110
+      },
+      {
+       "t": 0.03,
+       "n": 60
+      }
+     ],
+     "seed": 9,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.28,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 67.19999999999999,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_branco_er",
+    "type": "emitter",
+    "name": "branco er",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 160,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -166,
+     "spread": 18,
+     "speed": 700,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 489.99999999999994,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 77
+      },
+      {
+       "t": 0.03,
+       "n": 42
+      }
+     ],
+     "seed": 10,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.28,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 67.19999999999999,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_branco_dr",
+    "type": "emitter",
+    "name": "branco dr",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 160,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -14,
+     "spread": 18,
+     "speed": 700,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 489.99999999999994,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 77
+      },
+      {
+       "t": 0.03,
+       "n": 42
+      }
+     ],
+     "seed": 11,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.28,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 67.19999999999999,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         250,
+         250,
+         252
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_corte_claro",
+    "type": "postfx",
+    "name": "corte claro",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "targets": [
+     "lr_claro_e",
+     "lr_claro_d",
+     "lr_claro_er",
+     "lr_claro_dr"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 900,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_claro_e",
+    "type": "emitter",
+    "name": "claro e",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 168,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -122,
+     "spread": 52,
+     "speed": 1000,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 700,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 110
+      },
+      {
+       "t": 0.03,
+       "n": 60
+      }
+     ],
+     "seed": 8,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.5,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 81.6,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_claro_d",
+    "type": "emitter",
+    "name": "claro d",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 168,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -58,
+     "spread": 52,
+     "speed": 1000,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 700,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 110
+      },
+      {
+       "t": 0.03,
+       "n": 60
+      }
+     ],
+     "seed": 9,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.5,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 81.6,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_claro_er",
+    "type": "emitter",
+    "name": "claro er",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 168,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -166,
+     "spread": 18,
+     "speed": 700,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 489.99999999999994,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 77
+      },
+      {
+       "t": 0.03,
+       "n": 42
+      }
+     ],
+     "seed": 10,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.5,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 81.6,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_claro_dr",
+    "type": "emitter",
+    "name": "claro dr",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 168,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -14,
+     "spread": 18,
+     "speed": 700,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 489.99999999999994,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 77
+      },
+      {
+       "t": 0.03,
+       "n": 42
+      }
+     ],
+     "seed": 11,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.5,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 81.6,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         196,
+         200,
+         210
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_corte_medio",
+    "type": "postfx",
+    "name": "corte medio",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "targets": [
+     "lr_medio_e",
+     "lr_medio_d",
+     "lr_medio_er",
+     "lr_medio_dr"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 900,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_medio_e",
+    "type": "emitter",
+    "name": "medio e",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 178,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -122,
+     "spread": 52,
+     "speed": 1000,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 700,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 110
+      },
+      {
+       "t": 0.03,
+       "n": 60
+      }
+     ],
+     "seed": 8,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.85,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 96,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_medio_d",
+    "type": "emitter",
+    "name": "medio d",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 178,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -58,
+     "spread": 52,
+     "speed": 1000,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 700,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 110
+      },
+      {
+       "t": 0.03,
+       "n": 60
+      }
+     ],
+     "seed": 9,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.85,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 96,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_medio_er",
+    "type": "emitter",
+    "name": "medio er",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 178,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -166,
+     "spread": 18,
+     "speed": 700,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 489.99999999999994,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 77
+      },
+      {
+       "t": 0.03,
+       "n": 42
+      }
+     ],
+     "seed": 10,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.85,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 96,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_medio_dr",
+    "type": "emitter",
+    "name": "medio dr",
+    "blend": "normal",
+    "start": 0,
+    "end": 1,
+    "em": {
+     "x": 0,
+     "y": 178,
+     "shape": "line",
+     "sx": 30,
+     "sy": 0,
+     "dir": "dir",
+     "angle": -14,
+     "spread": 18,
+     "speed": 700,
+     "speedRnd": 0.6,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 489.99999999999994,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.14,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "bursts": [
+      {
+       "t": 0,
+       "n": 77
+      },
+      {
+       "t": 0.03,
+       "n": 42
+      }
+     ],
+     "seed": 11,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.85,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 96,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 0.12,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.9
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3.2,
+     "gravX": 0,
+     "gravY": 380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.2,
+     "turbMode": "curl",
+     "turbAmp": 700,
+     "turbScale": 40,
+     "turbOct": 2,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         120,
+         124,
+         136
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tex": {}
+}

@@ -1,0 +1,1849 @@
+{
+ "app": "arcadia-effects",
+ "v": 1,
+ "doc": {
+  "id": "fx_lanca_agua",
+  "name": "Poder lançado agua",
+  "comp": {
+   "w": 1200,
+   "h": 440,
+   "dur": 1.7,
+   "fps": 60
+  },
+  "exp": {
+   "cols": 6,
+   "rows": 4,
+   "frames": 24,
+   "cellW": 256,
+   "cellH": 256,
+   "mode": "rgba",
+   "ss": 2
+  },
+  "layers": [
+   {
+    "id": "lr_cla_corte",
+    "type": "postfx",
+    "name": "corte cla",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "targets": [
+     "lr_cla_massa"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 1200,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_cla_forca",
+    "type": "force",
+    "name": "força cla",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.7,
+    "blend": "normal",
+    "opacity": 1,
+    "targets": [
+     "lr_cla_massa"
+    ],
+    "ff": {
+     "fields": [
+      {
+       "id": "f0",
+       "on": true,
+       "falloff": 0.3,
+       "sx": 120,
+       "sy": 120,
+       "mode": "collapse",
+       "strength": 900,
+       "x": {
+        "keys": [
+         {
+          "t": 0,
+          "v": -240,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 0.06,
+          "v": -240,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 1,
+          "v": 240,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         }
+        ]
+       },
+       "y": -12
+      },
+      {
+       "id": "f1",
+       "on": true,
+       "falloff": 0.6,
+       "sx": 120,
+       "sy": 120,
+       "mode": "drive",
+       "strength": 220,
+       "x": {
+        "keys": [
+         {
+          "t": 0,
+          "v": -240,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 0.06,
+          "v": -240,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 1,
+          "v": 240,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         }
+        ]
+       },
+       "y": -12
+      }
+     ]
+    }
+   },
+   {
+    "id": "lr_cla_massa",
+    "type": "emitter",
+    "name": "massa cla",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -240,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -240,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 240,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": -12,
+     "shape": "circle",
+     "sx": 18.400000000000002,
+     "sy": 18.400000000000002,
+     "dir": "dir",
+     "angle": 0,
+     "spread": 0,
+     "speed": 510.63829787234044,
+     "speedRnd": 0.04,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 200,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 3,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.32,
+     "lifeRnd": 0.2,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 27.200000000000003,
+     "sizeRnd": 0.2,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.4
+       },
+       {
+        "t": 0.25,
+        "v": 1
+       },
+       {
+        "t": 0.8,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.4
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "turbAmp": 260,
+     "turbFreq": 0.7,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         170,
+         240,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         170,
+         240,
+         255
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_med_corte",
+    "type": "postfx",
+    "name": "corte med",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "targets": [
+     "lr_med_massa",
+     "lr_med_gota",
+     "lr_med_respingo",
+     "lr_med_lencol"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 1200,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_med_forca",
+    "type": "force",
+    "name": "força med",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.7,
+    "blend": "normal",
+    "opacity": 1,
+    "targets": [
+     "lr_med_massa",
+     "lr_med_gota",
+     "lr_med_respingo",
+     "lr_med_lencol"
+    ],
+    "ff": {
+     "fields": [
+      {
+       "id": "f0",
+       "on": true,
+       "falloff": 0.3,
+       "sx": 120,
+       "sy": 120,
+       "mode": "collapse",
+       "strength": 900,
+       "x": {
+        "keys": [
+         {
+          "t": 0,
+          "v": -246,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 0.06,
+          "v": -246,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 1,
+          "v": 234,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         }
+        ]
+       },
+       "y": -5
+      },
+      {
+       "id": "f1",
+       "on": true,
+       "falloff": 0.6,
+       "sx": 120,
+       "sy": 120,
+       "mode": "drive",
+       "strength": 220,
+       "x": {
+        "keys": [
+         {
+          "t": 0,
+          "v": -246,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 0.06,
+          "v": -246,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 1,
+          "v": 234,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         }
+        ]
+       },
+       "y": -5
+      }
+     ]
+    }
+   },
+   {
+    "id": "lr_med_massa",
+    "type": "emitter",
+    "name": "massa med",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -246,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -246,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 234,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": -5,
+     "shape": "circle",
+     "sx": 37.72,
+     "sy": 37.72,
+     "dir": "dir",
+     "angle": 0,
+     "spread": 0,
+     "speed": 510.63829787234044,
+     "speedRnd": 0.04,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 200,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 3,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.32,
+     "lifeRnd": 0.2,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 55.76,
+     "sizeRnd": 0.2,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.4
+       },
+       {
+        "t": 0.25,
+        "v": 1
+       },
+       {
+        "t": 0.8,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.4
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "turbAmp": 260,
+     "turbFreq": 0.7,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_med_gota",
+    "type": "emitter",
+    "name": "gota med",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -246,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -246,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 234,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": -5,
+     "shape": "circle",
+     "sx": 41,
+     "sy": 41,
+     "dir": "dir",
+     "angle": 0,
+     "spread": 70,
+     "speed": 620,
+     "speedRnd": 0.35,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 22,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 7,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.8,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 10.66,
+     "sizeRnd": 0.4,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.6
+       },
+       {
+        "t": 0.15,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.6
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 1.2,
+     "gravX": 0,
+     "gravY": 900,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "stretch": 1.1,
+     "alignVel": true,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_med_respingo",
+    "type": "emitter",
+    "name": "respingo med",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 234,
+     "y": -5,
+     "shape": "circle",
+     "sx": 24.599999999999998,
+     "sy": 32.8,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 170,
+     "speed": 520,
+     "speedRnd": 0.5,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 46
+      }
+     ],
+     "seed": 43,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.75,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 13.94,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.7
+       },
+       {
+        "t": 0.15,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.5
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 1,
+     "gravX": 0,
+     "gravY": 1300,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "stretch": 1,
+     "alignVel": true,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_med_lencol",
+    "type": "emitter",
+    "name": "lencol med",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 234,
+     "y": -5,
+     "shape": "circle",
+     "sx": 16.4,
+     "sy": 41,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 120,
+     "speed": 260,
+     "speedRnd": 0.4,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 40
+      }
+     ],
+     "seed": 44,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.25,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 49.199999999999996,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.2
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3,
+     "gravX": 0,
+     "gravY": 600,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         24,
+         132,
+         236
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_esc_corte",
+    "type": "postfx",
+    "name": "corte esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "targets": [
+     "lr_esc_massa",
+     "lr_esc_gota",
+     "lr_esc_respingo",
+     "lr_esc_lencol"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 1200,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_esc_forca",
+    "type": "force",
+    "name": "força esc",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.7,
+    "blend": "normal",
+    "opacity": 1,
+    "targets": [
+     "lr_esc_massa",
+     "lr_esc_gota",
+     "lr_esc_respingo",
+     "lr_esc_lencol"
+    ],
+    "ff": {
+     "fields": [
+      {
+       "id": "f0",
+       "on": true,
+       "falloff": 0.3,
+       "sx": 120,
+       "sy": 120,
+       "mode": "collapse",
+       "strength": 900,
+       "x": {
+        "keys": [
+         {
+          "t": 0,
+          "v": -250,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 0.06,
+          "v": -250,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 1,
+          "v": 230,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         }
+        ]
+       },
+       "y": 0
+      },
+      {
+       "id": "f1",
+       "on": true,
+       "falloff": 0.6,
+       "sx": 120,
+       "sy": 120,
+       "mode": "drive",
+       "strength": 220,
+       "x": {
+        "keys": [
+         {
+          "t": 0,
+          "v": -250,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 0.06,
+          "v": -250,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         },
+         {
+          "t": 1,
+          "v": 230,
+          "i": {
+           "m": "lin"
+          },
+          "o": {
+           "m": "lin"
+          }
+         }
+        ]
+       },
+       "y": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "lr_esc_massa",
+    "type": "emitter",
+    "name": "massa esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 230,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 0,
+     "shape": "circle",
+     "sx": 46,
+     "sy": 46,
+     "dir": "dir",
+     "angle": 0,
+     "spread": 0,
+     "speed": 510.63829787234044,
+     "speedRnd": 0.04,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 200,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 3,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.32,
+     "lifeRnd": 0.2,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 68,
+     "sizeRnd": 0.2,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.4
+       },
+       {
+        "t": 0.25,
+        "v": 1
+       },
+       {
+        "t": 0.8,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.4
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "turbAmp": 260,
+     "turbFreq": 0.7,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_esc_gota",
+    "type": "emitter",
+    "name": "gota esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 230,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 0,
+     "shape": "circle",
+     "sx": 50,
+     "sy": 50,
+     "dir": "dir",
+     "angle": 0,
+     "spread": 70,
+     "speed": 620,
+     "speedRnd": 0.35,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 22,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 7,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.8,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 13,
+     "sizeRnd": 0.4,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.6
+       },
+       {
+        "t": 0.15,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.6
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 1.2,
+     "gravX": 0,
+     "gravY": 900,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "stretch": 1.1,
+     "alignVel": true,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_esc_respingo",
+    "type": "emitter",
+    "name": "respingo esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 230,
+     "y": 0,
+     "shape": "circle",
+     "sx": 30,
+     "sy": 40,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 170,
+     "speed": 520,
+     "speedRnd": 0.5,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 46
+      }
+     ],
+     "seed": 43,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.75,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 17,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.7
+       },
+       {
+        "t": 0.15,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.5
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 1,
+     "gravX": 0,
+     "gravY": 1300,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "stretch": 1,
+     "alignVel": true,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_esc_lencol",
+    "type": "emitter",
+    "name": "lencol esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 230,
+     "y": 0,
+     "shape": "circle",
+     "sx": 20,
+     "sy": 50,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 120,
+     "speed": 260,
+     "speedRnd": 0.4,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 40
+      }
+     ],
+     "seed": 44,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.25,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 60,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.2
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 3,
+     "gravX": 0,
+     "gravY": 600,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         8,
+         34,
+         96
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_halo",
+    "type": "emitter",
+    "name": "halo",
+    "blend": "add",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 230,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 0,
+     "shape": "point",
+     "sx": 0,
+     "sy": 0,
+     "dir": "omni",
+     "angle": 0,
+     "spread": 0,
+     "speed": 0,
+     "speedRnd": 0,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 60,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 2,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.12,
+     "lifeRnd": 0,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "soft",
+      "p": {}
+     },
+     "size": 240,
+     "sizeRnd": 0,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.12
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         40,
+         130,
+         230
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         40,
+         130,
+         230
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_halo_alvo",
+    "type": "emitter",
+    "name": "halo alvo",
+    "blend": "add",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 230,
+     "y": 0,
+     "shape": "point",
+     "sx": 0,
+     "sy": 0,
+     "dir": "omni",
+     "angle": 0,
+     "spread": 0,
+     "speed": 0,
+     "speedRnd": 0,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 1
+      }
+     ],
+     "seed": 3,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.35,
+     "lifeRnd": 0,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "soft",
+      "p": {}
+     },
+     "size": 300,
+     "sizeRnd": 0,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.6
+       },
+       {
+        "t": 1,
+        "v": 1.3
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.24
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         40,
+         130,
+         230
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         40,
+         130,
+         230
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tex": {}
+}

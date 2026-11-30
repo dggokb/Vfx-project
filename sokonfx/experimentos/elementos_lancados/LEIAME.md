@@ -60,3 +60,13 @@ Agora as cabeças usam as seis camadas do estilo aprovado: base escura, faixa de
 - **Água:** a bala virou um torpedo esticado, com rastros d'água finos saindo para trás.
 - **Raio:** o núcleo virou uma estrela de raios curtos.
 - **Gelo:** cada espinho ganhou faceta clara num lado, faixa de tom vizinho, base escura deslocada e um brilho fino em cruz na ponta quando brota.
+
+### Ajuste: anel de choque definido
+
+O dono achou o anel sem definição: a forma não se lia, a borda era mole e faltava contraste. Agora ele é feito de três camadas de imagem do sprite de anel, numa elipse vertical (o choque fica de frente para o golpe):
+
+- borda escura grossa por fora, corpo e um fio de luz fino por dentro;
+- borda dura, com corte;
+- cresce rápido e some de uma vez.
+
+As lâminas radiais do acerto caíram pela metade para não brigar com o anel.

@@ -37,11 +37,13 @@ const halo=(sz,op,alvo,x=bx(),y=0)=>[{id:'lr_halo',type:'emitter',name:'halo',bl
   {id:'lr_halo_alvo',type:'emitter',name:'halo alvo',blend:'add',start:0,end:DUR,em:em({x:X1,bursts:[{t:TH,n:1}],seed:3}),
   pt:pt({life:.3,sprite:{kind:'shape',id:'soft',p:{}},size:alvo,sizeOL:C([[0,.6],[1,1.3]]),opacityOL:C([[0,op*2],[1,0]]),grad:cor(PAL.hal)})}];
 let ord=[];
+const corte_anel=ids=>({id:'lr_corte_anel',type:'postfx',name:'corte anel',blend:'normal',start:0,end:DUR,targets:ids,
+  fx:{effect:'pixelate',pxW:W,pxSnap:true,pxSample:'point',pxGain:1,pxAlpha:'cut',pxThr:.5,pxSat:1,pxCon:1,pxColor:'none',pxOut:0}});
 const laminas=(id,r,s,life,rate,seed,sprite='flame',stretch=1.1,abre=120)=>[id,em({x:bx(),shape:'circle',sx:r,sy:r,dir:'dir',angle:180,spread:abre,speed:260,speedRnd:.4,rate:emV(rate),seed}),
   pt({life,lifeRnd:.3,size:s,sizeRnd:.3,sprite:{kind:'shape',id:sprite,p:{}},alignVel:true,stretch,sizeOL:C([[0,1],[1,.35]]),drag:2})];
 const luz=(s,dx,dy)=>({id:'lr_luz',type:'emitter',name:'ponto de luz',blend:'normal',start:0,end:DUR,
   em:em({x:sh(bx(),dx),y:dy,shape:'circle',sx:4,sy:4,dir:'dir',angle:0,speed:V,rate:emV(160),seed:77}),pt:pt({life:.05,size:s,sprite:{kind:'shape',id:'flame',p:{}},rot:-90,grad:cor(EXT.luz)})});
-const impacto=(y=0,esc=1)=>[['laminas',em({x:X1,y,shape:'circle',sx:14*esc,sy:14*esc,dir:'out',speed:2400*esc,speedRnd:.45,bursts:[{t:TH,n:22}],seed:91}),
+const impacto=(y=0,esc=1)=>[['laminas',em({x:X1,y,shape:'circle',sx:14*esc,sy:14*esc,dir:'out',speed:2400*esc,speedRnd:.45,bursts:[{t:TH,n:12}],seed:91}),
     pt({life:.12,lifeRnd:.3,render:'trail',size:30*esc,sizeRnd:.4,sizeOT:C([[0,0],[.7,1],[1,0]]),drag:14})],
   ['nucleo_imp',em({x:X1,y,shape:'circle',sx:20*esc,sy:20*esc,dir:'out',speed:300,bursts:[{t:TH,n:6}],seed:92}),
     pt({life:.07,size:120*esc,sizeRnd:.3,sizeOL:C([[0,1],[1,.3]]),drag:8})]];
@@ -165,5 +167,13 @@ if(el==='raio'){
        ...tom('esc',PAL.esc,1.15,-6,6,[nucleo]),
        ...brilho,...halo(380,.16,640,bx(),lin([...Array(48)].map((_,i)=>{const t=T0+(TH-T0)*i/47;return [t,hy(hx(t))]})))];
 }
+
+// ANEL DE CHOQUE definido: elipse vertical (o choque é de frente para o golpe), borda dura (corte), três tons bem
+// separados — borda escura por fora, corpo, brilho fino por dentro —, cresce rápido e some de uma vez.
+const yA=el==='gelo'?-20:0;
+const aneis=[['esc',PAL.esc,1.1,.3,-4],['med',PAL.med,1,.2,0],['cla',EXT.luz,.9,.07,3]].map(([n,c,k,th,dx])=>({id:'lr_anel_'+n,type:'sprite',name:'anel '+n,on:true,solo:false,start:TH,end:TH+.24,
+  blend:'normal',opacity:hold([[0,1],[.2,0]]),glowL:0,glowLR:24,fadeOn:false,fadeX:0,fadeY:0,fadeR:220,fadeSoft:.5,
+  sp:{sprite:{kind:'shape',id:'ring',p:{th}},size:330*k,x:X1+dx,y:yA,scale:lin([[0,.12],[.04,.62],[.1,.92],[.2,1.12]]),aspect:.42,rot:0,color:c,squash:0,glow:0,glowSize:1.6,glowBlur:.15,fps:0}}));
+ord=[corte_anel(aneis.map(a=>a.id)),aneis[2],aneis[1],aneis[0],...ord];
 const doc={id:'fx_poder_'+el,name:'Poder '+el,comp:{w:W,h:H,dur:DUR,fps:60},exp:{cols:6,rows:4,frames:24,cellW:256,cellH:256,mode:'rgba',ss:2},layers:ord};
 fs.writeFileSync(out,JSON.stringify({app:'arcadia-effects',v:1,doc,tex:{}},null,1));

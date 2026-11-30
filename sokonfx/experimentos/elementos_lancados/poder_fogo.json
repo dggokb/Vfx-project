@@ -21,6 +21,359 @@
   },
   "layers": [
    {
+    "id": "lr_corte_anel",
+    "type": "postfx",
+    "name": "corte anel",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "targets": [
+     "lr_anel_esc",
+     "lr_anel_med",
+     "lr_anel_cla"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 1200,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_anel_cla",
+    "type": "sprite",
+    "name": "anel cla",
+    "on": true,
+    "solo": false,
+    "start": 1,
+    "end": 1.24,
+    "blend": "normal",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "hold"
+       }
+      },
+      {
+       "t": 0.2,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "hold"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "ring",
+      "p": {
+       "th": 0.07
+      }
+     },
+     "size": 297,
+     "x": 233,
+     "y": 0,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 0.62,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.1,
+        "v": 0.92,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.2,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 0.42,
+     "rot": 0,
+     "color": [
+      255,
+      252,
+      236
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_anel_med",
+    "type": "sprite",
+    "name": "anel med",
+    "on": true,
+    "solo": false,
+    "start": 1,
+    "end": 1.24,
+    "blend": "normal",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "hold"
+       }
+      },
+      {
+       "t": 0.2,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "hold"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "ring",
+      "p": {
+       "th": 0.2
+      }
+     },
+     "size": 330,
+     "x": 230,
+     "y": 0,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 0.62,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.1,
+        "v": 0.92,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.2,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 0.42,
+     "rot": 0,
+     "color": [
+      255,
+      96,
+      12
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_anel_esc",
+    "type": "sprite",
+    "name": "anel esc",
+    "on": true,
+    "solo": false,
+    "start": 1,
+    "end": 1.24,
+    "blend": "normal",
+    "opacity": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 1,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "hold"
+       }
+      },
+      {
+       "t": 0.2,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "hold"
+       }
+      }
+     ]
+    },
+    "glowL": 0,
+    "glowLR": 24,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "ring",
+      "p": {
+       "th": 0.3
+      }
+     },
+     "size": 363.00000000000006,
+     "x": 226,
+     "y": 0,
+     "scale": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.04,
+        "v": 0.62,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.1,
+        "v": 0.92,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.2,
+        "v": 1.12,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "aspect": 0.42,
+     "rot": 0,
+     "color": [
+      86,
+      12,
+      4
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
     "id": "lr_luz",
     "type": "emitter",
     "name": "ponto de luz",
@@ -1132,7 +1485,7 @@
      "bursts": [
       {
        "t": 1,
-       "n": 22
+       "n": 12
       }
      ],
      "seed": 91,
@@ -1932,7 +2285,7 @@
      "bursts": [
       {
        "t": 1,
-       "n": 22
+       "n": 12
       }
      ],
      "seed": 91,
@@ -2732,7 +3085,7 @@
      "bursts": [
       {
        "t": 1,
-       "n": 22
+       "n": 12
       }
      ],
      "seed": 91,
@@ -3532,7 +3885,7 @@
      "bursts": [
       {
        "t": 1,
-       "n": 22
+       "n": 12
       }
      ],
      "seed": 91,

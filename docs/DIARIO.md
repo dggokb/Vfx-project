@@ -643,3 +643,10 @@ embaixo.
   `dist/Arcadia.html`, a mesma página que o Sōkon FX abre por cima (montarArcadia: CSS e scripts embutidos, o
   português e os modelos do jogo), e o `--conferir` vale para os dois. Testado aberto direto: sem erros, em
   português, 24 modelos do jogo no catálogo, toca o super pulo.
+- **Estilo de camadas de cor (30/11; o dono: "as camadas estão certas, vamos manter essas camadas como nosso
+  estilo"):** a partir de uma referência que ele mandou (esfera azul em pinceladas), medi as cores e repliquei
+  só as camadas numa bola simples. Fica como regra: base escura dominante, faixas de um tom vizinho, corpo de cor
+  deslocado para a luz, ponto de luz pequeno, cortes da cor da base por cima e halo. Modelo e regra em
+  `sokonfx/experimentos/estilo_camadas/` (e na skill `vfx-luta` do jogo, decisão 16). Antes disso: a bola de fogo
+  do Ryūga refeita do zero (silhueta, 5 correções, mechas da borda se soltando) e os exemplos de efeito; o dono
+  gostou do calor distorcendo o fundo.

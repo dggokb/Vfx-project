@@ -51,3 +51,11 @@ O que mudou:
 - **Acerto:** lâminas radiais em rastro que afina, no lugar de bolinhas.
 - **Raio:** sem borda escura, com brilho somado em volta.
 - **Água:** bala esticada no sentido do voo, com os fios mais finos.
+
+### Ajuste: as seis camadas do estilo, com borda afiada
+
+Agora as cabeças usam as seis camadas do estilo aprovado: base escura, faixa de tom vizinho, corpo deslocado para a luz, ponto de luz, recortes e halo. As bordas são lâminas, não bolotas.
+
+- **Fogo:** a traseira da cabeça se abre em lâminas de chama. Os recortes escuros ficam dentro da massa e o ponto de luz tem forma de chama.
+- **Água:** a bala virou um torpedo esticado, com rastros d'água finos saindo para trás.
+- **Raio:** o núcleo virou uma estrela de raios curtos.

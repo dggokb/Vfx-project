@@ -8,6 +8,7 @@ const PAL={fogo:{esc:[86,12,4],med:[255,96,12],cla:[255,226,110],hal:[255,110,30
  agua:{esc:[8,34,96],med:[24,132,236],cla:[170,240,255],hal:[40,130,230]},
  gelo:{esc:[16,44,92],med:[104,176,238],cla:[236,250,255],hal:[120,190,245]},
  raio:{esc:[64,40,6],med:[255,196,30],cla:[255,252,214],hal:[255,206,70]}}[el];
+const EXT={fogo:{ban:[176,28,6],luz:[255,252,236]},agua:{ban:[14,78,168],luz:[250,255,255]},gelo:{ban:[50,100,170],luz:[255,255,255]},raio:{ban:[210,120,10],luz:[255,255,255]}}[el];
 const lin=p=>({keys:p.map(([t,v])=>({t:+t.toFixed(4),v,i:{m:'lin'},o:{m:'lin'}}))});
 const hold=p=>({keys:p.map(([t,v])=>({t:+t.toFixed(4),v,i:{m:'lin'},o:{m:'hold'}}))});
 const hx=t=>t<T0?X0:X0+(X1-X0)*Math.min(1,(t-T0)/(TH-T0));
@@ -36,6 +37,10 @@ const halo=(sz,op,alvo,x=bx(),y=0)=>[{id:'lr_halo',type:'emitter',name:'halo',bl
   {id:'lr_halo_alvo',type:'emitter',name:'halo alvo',blend:'add',start:0,end:DUR,em:em({x:X1,bursts:[{t:TH,n:1}],seed:3}),
   pt:pt({life:.3,sprite:{kind:'shape',id:'soft',p:{}},size:alvo,sizeOL:C([[0,.6],[1,1.3]]),opacityOL:C([[0,op*2],[1,0]]),grad:cor(PAL.hal)})}];
 let ord=[];
+const laminas=(id,r,s,life,rate,seed,sprite='flame',stretch=1.1,abre=120)=>[id,em({x:bx(),shape:'circle',sx:r,sy:r,dir:'dir',angle:180,spread:abre,speed:260,speedRnd:.4,rate:emV(rate),seed}),
+  pt({life,lifeRnd:.3,size:s,sizeRnd:.3,sprite:{kind:'shape',id:sprite,p:{}},alignVel:true,stretch,sizeOL:C([[0,1],[1,.35]]),drag:2})];
+const luz=(s,dx,dy)=>({id:'lr_luz',type:'emitter',name:'ponto de luz',blend:'normal',start:0,end:DUR,
+  em:em({x:sh(bx(),dx),y:dy,shape:'circle',sx:4,sy:4,dir:'dir',angle:0,speed:V,rate:emV(160),seed:77}),pt:pt({life:.05,size:s,sprite:{kind:'shape',id:'flame',p:{}},rot:-90,grad:cor(EXT.luz)})});
 const impacto=(y=0,esc=1)=>[['laminas',em({x:X1,y,shape:'circle',sx:14*esc,sy:14*esc,dir:'out',speed:2400*esc,speedRnd:.45,bursts:[{t:TH,n:22}],seed:91}),
     pt({life:.12,lifeRnd:.3,render:'trail',size:30*esc,sizeRnd:.4,sizeOT:C([[0,0],[.7,1],[1,0]]),drag:14})],
   ['nucleo_imp',em({x:X1,y,shape:'circle',sx:20*esc,sy:20*esc,dir:'out',speed:300,bursts:[{t:TH,n:6}],seed:92}),
@@ -54,9 +59,14 @@ if(el==='fogo'){
   const estouro=(life,s)=>['estouro',em({x:X1,shape:'circle',sx:20,sy:20,dir:'out',speed:620,speedRnd:.5,bursts:[{t:TH,n:80}],seed:41}),
     pt({life,lifeRnd:.35,size:s,sizeRnd:.35,sprite:{kind:'shape',id:'flame',p:{}},alignVel:true,stretch:.5,sizeOL:C([[0,.7],[.2,1],[1,.15]]),
       drag:4,gravY:-500,turbMode:'curl',turbAmp:900,turbScale:45,turbFreq:1.4,turbRamp:.6})];
-  ord=[...tom('cla',PAL.cla,.55,12,-10,[cabeca(140),cauda(.13,104,5),brasa,estouro(.2,86),...impacto()]),
-       ...tom('med',PAL.med,1,0,0,[cabeca(140),cauda(.27,104,5),estouro(.36,86),...impacto()]),
-       ...tom('esc',PAL.esc,.92,-14,14,[cabeca(140),cauda(.44,104,5),estouro(.55,86),...impacto()]),...halo(420,.16,600)];
+  const L=(life,s=96)=>laminas('lam',40,s,life,260,17,'flame',1.3,140);
+  const corte=laminas('corte',34,40,.06,70,23,'flame',1.6,60);
+  ord=[luz(30,26,-22),
+       ...tom('cortef',PAL.esc,1,0,4,[corte]),
+       ...tom('cla',PAL.cla,.5,16,-14,[cabeca(70),L(.07,120),cauda(.12,104,5),brasa,estouro(.2,86),...impacto()]),
+       ...tom('med',PAL.med,.8,6,-6,[cabeca(100),L(.11),cauda(.24,104,5),estouro(.34,86),...impacto()]),
+       ...tom('ban',EXT.ban,.95,-2,2,[cabeca(100),L(.14),cauda(.34,104,5),estouro(.46,86),...impacto()]),
+       ...tom('esc',PAL.esc,1.06,-8,8,[cabeca(100),L(.17),cauda(.46,104,5),estouro(.56,86),...impacto()]),...halo(420,.14,600)];
 }
 
 if(el==='agua'){
@@ -73,9 +83,15 @@ if(el==='agua'){
     pt({life:.7,lifeRnd:.3,size:24,sizeRnd:.5,sizeOL:C([[0,.7],[.15,1],[1,.5]]),drag:1,gravY:1300,stretch:1,alignVel:true})];
   const lencol=['lencol',em({x:X1,shape:'circle',sx:30,sy:80,dir:'dir',angle:180,spread:140,speed:420,speedRnd:.4,bursts:[{t:TH,n:60}],seed:44}),
     pt({life:.24,lifeRnd:.3,size:100,sizeRnd:.3,sizeOL:C([[0,1],[1,.2]]),drag:3,gravY:600})];
-  ord=[...tom('cla',PAL.cla,.45,16,-12,[bala,fio(1,11),fio(-1,12),...impacto()]),
-       ...tom('med',PAL.med,1,0,0,[bala,fio(1,11),fio(-1,12),gota,respingo,lencol,...impacto()]),
-       ...tom('esc',PAL.esc,.92,-14,14,[bala,fio(1,11),fio(-1,12),gota,respingo,lencol,...impacto()]),...halo(380,.12,560)];
+  const B=(s)=>['bala',em({x:bx(),shape:'circle',sx:34,sy:30,dir:'dir',angle:0,speed:V,rate:emV(260),seed:3}),pt({life:.08,lifeRnd:.3,size:s,stretch:2.6,alignVel:true,sizeRnd:.15})];
+  const L=(life,s=34)=>laminas('lam',36,s,life,300,17,'dot',8,70);
+  const corte=laminas('corte',30,22,.06,80,23,'dot',3,40);
+  ord=[luz(22,24,-18),
+
+       ...tom('cla',PAL.cla,.45,16,-12,[B(40),L(.06,26),fio(1,11),fio(-1,12),...impacto()]),
+       ...tom('med',PAL.med,.82,6,-6,[B(60),L(.1),fio(1,11),fio(-1,12),gota,respingo,lencol,...impacto()]),
+       ...tom('ban',EXT.ban,.95,-2,2,[B(60),L(.13),fio(1,11),fio(-1,12),gota,respingo,lencol,...impacto()]),
+       ...tom('esc',PAL.esc,1.06,-8,8,[B(60),L(.16),fio(1,11),fio(-1,12),gota,respingo,lencol,...impacto()]),...halo(380,.12,560)];
 }
 
 if(el==='gelo'){
@@ -134,12 +150,16 @@ if(el==='raio'){
       if(rnd()<prob)bursts.push({t:+t.toFixed(4),n:Math.round(150*r1/140)})}
     return [c,bursts];}
   const desc=[];for(let k=0;k<5;k++){const [c,b]=arco(10,30,230+rnd()*70,1.0,TH,TH+.25,.06,.95);desc.push(['desc'+k,pathEm(c,b,50+k),pt({life:.07,size:14})])}
+  const YN=lin([...Array(48)].map((_,i)=>{const t=T0+(TH-T0)*i/47;return [t,hy(hx(t))]}));
+  const estrela=(s)=>['estrela',em({x:bx(),y:YN,shape:'circle',sx:8,sy:8,dir:'omni',speed:2600,speedRnd:.5,rate:emV(260),seed:24}),pt({life:.035,lifeRnd:.3,render:'trail',size:s,sizeRnd:.4,sizeOT:C([[0,0],[.5,1],[1,0]]),drag:18})];
   const nucleo=['nucleo',em({x:bx(),y:lin([...Array(48)].map((_,i)=>{const t=T0+(TH-T0)*i/47;return [t,hy(hx(t))]})),shape:'circle',sx:24,sy:24,dir:'dir',angle:0,speed:V,rate:emV(220),seed:22}),pt({life:.05,size:70,sizeRnd:.4})];
   const brilho=[corpo,galho,...desc].map(([id,e,p])=>({id:'lr_brilho_'+id,type:'emitter',name:'brilho '+id,blend:'add',start:0,end:DUR,em:e,
     pt:{...p,sprite:{kind:'shape',id:'soft',p:{}},size:p.size*2.2,opacityOL:C([[0,.22],[1,.22]]),grad:cor(PAL.hal)}}));
-  ord=[...tom('cla',PAL.cla,.5,0,0,[corpo,galho,...desc,nucleo,...impacto()]),
-       ...tom('med',PAL.med,1,0,0,[corpo,galho,...desc,nucleo,...impacto()]),
-       ...tom('esc',PAL.esc,1.15,-4,5,[nucleo]),
+  ord=[{...luz(20,0,0),em:{...luz(20,0,0).em,y:YN}},
+       ...tom('cla',PAL.cla,.5,0,0,[corpo,galho,...desc,nucleo,estrela(14),...impacto()]),
+       ...tom('med',PAL.med,.8,0,0,[corpo,galho,...desc,nucleo,estrela(24),...impacto()]),
+       ...tom('ban',EXT.ban,1,-3,3,[nucleo,estrela(30)]),
+       ...tom('esc',PAL.esc,1.15,-6,6,[nucleo]),
        ...brilho,...halo(380,.16,640,bx(),lin([...Array(48)].map((_,i)=>{const t=T0+(TH-T0)*i/47;return [t,hy(hx(t))]})))];
 }
 const doc={id:'fx_poder_'+el,name:'Poder '+el,comp:{w:W,h:H,dur:DUR,fps:60},exp:{cols:6,rows:4,frames:24,cellW:256,cellH:256,mode:'rgba',ss:2},layers:ord};

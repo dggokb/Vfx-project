@@ -21,6 +21,337 @@
   },
   "layers": [
    {
+    "id": "lr_luz",
+    "type": "emitter",
+    "name": "ponto de luz",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -224,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -224,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 256,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": -22,
+     "shape": "circle",
+     "sx": 4,
+     "sy": 4,
+     "dir": "dir",
+     "angle": 0,
+     "spread": 0,
+     "speed": 510.63829787234044,
+     "speedRnd": 0,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 160,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 77,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.05,
+     "lifeRnd": 0,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 30,
+     "sizeRnd": 0,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "rot": -90,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         252,
+         236
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         255,
+         252,
+         236
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_cortef_corte",
+    "type": "postfx",
+    "name": "corte cortef",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "targets": [
+     "lr_cortef_corte"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 1200,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_cortef_corte",
+    "type": "emitter",
+    "name": "corte cortef",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -250,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 230,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 4,
+     "shape": "circle",
+     "sx": 34,
+     "sy": 34,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 60,
+     "speed": 260,
+     "speedRnd": 0.4,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 70,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 23,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.06,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 40,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.35
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 2,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.6,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         86,
+         12,
+         4
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         86,
+         12,
+         4
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
     "id": "lr_cla_corte",
     "type": "postfx",
     "name": "corte cla",
@@ -29,6 +360,7 @@
     "end": 1.7,
     "targets": [
      "lr_cla_cabeca",
+     "lr_cla_lam",
      "lr_cla_cauda",
      "lr_cla_brasa",
      "lr_cla_estouro",
@@ -61,7 +393,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -238,
+        "v": -234,
         "i": {
          "m": "lin"
         },
@@ -71,7 +403,7 @@
        },
        {
         "t": 0.06,
-        "v": -238,
+        "v": -234,
         "i": {
          "m": "lin"
         },
@@ -81,7 +413,7 @@
        },
        {
         "t": 1,
-        "v": 242,
+        "v": 246,
         "i": {
          "m": "lin"
         },
@@ -91,10 +423,10 @@
        }
       ]
      },
-     "y": -10,
+     "y": -14,
      "shape": "circle",
-     "sx": 25.3,
-     "sy": 25.3,
+     "sx": 23,
+     "sy": 23,
      "dir": "dir",
      "angle": 0,
      "spread": 0,
@@ -147,7 +479,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 77,
+     "size": 35,
      "sizeRnd": 0.15,
      "sizeOL": {
       "pts": [
@@ -202,6 +534,160 @@
     }
    },
    {
+    "id": "lr_cla_lam",
+    "type": "emitter",
+    "name": "lam cla",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -234,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -234,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 246,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": -14,
+     "shape": "circle",
+     "sx": 20,
+     "sy": 20,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 140,
+     "speed": 260,
+     "speedRnd": 0.4,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 260,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 17,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.07,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 60,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.35
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 2,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.3,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         226,
+         110
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         255,
+         226,
+         110
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
     "id": "lr_cla_cauda",
     "type": "emitter",
     "name": "cauda cla",
@@ -213,7 +699,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -238,
+        "v": -234,
         "i": {
          "m": "lin"
         },
@@ -223,7 +709,7 @@
        },
        {
         "t": 0.06,
-        "v": -238,
+        "v": -234,
         "i": {
          "m": "lin"
         },
@@ -233,7 +719,7 @@
        },
        {
         "t": 1,
-        "v": 242,
+        "v": 246,
         "i": {
          "m": "lin"
         },
@@ -243,10 +729,10 @@
        }
       ]
      },
-     "y": -10,
+     "y": -14,
      "shape": "circle",
-     "sx": 28.6,
-     "sy": 31.900000000000002,
+     "sx": 26,
+     "sy": 29,
      "dir": "dir",
      "angle": 180,
      "spread": 24,
@@ -291,7 +777,7 @@
      "subStep": true
     },
     "pt": {
-     "life": 0.13,
+     "life": 0.12,
      "lifeRnd": 0.25,
      "render": "sprite",
      "sprite": {
@@ -299,7 +785,7 @@
       "id": "flame",
       "p": {}
      },
-     "size": 57.2,
+     "size": 52,
      "sizeRnd": 0.2,
      "sizeOL": {
       "pts": [
@@ -378,7 +864,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -238,
+        "v": -234,
         "i": {
          "m": "lin"
         },
@@ -388,7 +874,7 @@
        },
        {
         "t": 0.06,
-        "v": -238,
+        "v": -234,
         "i": {
          "m": "lin"
         },
@@ -398,7 +884,7 @@
        },
        {
         "t": 1,
-        "v": 242,
+        "v": 246,
         "i": {
          "m": "lin"
         },
@@ -408,10 +894,10 @@
        }
       ]
      },
-     "y": -10,
+     "y": -14,
      "shape": "circle",
-     "sx": 16.5,
-     "sy": 16.5,
+     "sx": 15,
+     "sy": 15,
      "dir": "dir",
      "angle": 180,
      "spread": 70,
@@ -464,7 +950,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 3.8500000000000005,
+     "size": 3.5,
      "sizeRnd": 0.4,
      "sizeOL": {
       "pts": [
@@ -530,11 +1016,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 242,
-     "y": -10,
+     "x": 246,
+     "y": -14,
      "shape": "circle",
-     "sx": 11,
-     "sy": 11,
+     "sx": 10,
+     "sy": 10,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -559,7 +1045,7 @@
       "id": "flame",
       "p": {}
      },
-     "size": 47.300000000000004,
+     "size": 43,
      "sizeRnd": 0.35,
      "sizeOL": {
       "pts": [
@@ -632,11 +1118,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 242,
-     "y": -10,
+     "x": 246,
+     "y": -14,
      "shape": "circle",
-     "sx": 7.700000000000001,
-     "sy": 7.700000000000001,
+     "sx": 7,
+     "sy": 7,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -661,7 +1147,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 16.5,
+     "size": 15,
      "sizeRnd": 0.4,
      "sizeOL": {
       "pts": [
@@ -739,11 +1225,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 242,
-     "y": -10,
+     "x": 246,
+     "y": -14,
      "shape": "circle",
-     "sx": 11,
-     "sy": 11,
+     "sx": 10,
+     "sy": 10,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -768,7 +1254,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 66,
+     "size": 60,
      "sizeRnd": 0.3,
      "sizeOL": {
       "pts": [
@@ -831,6 +1317,7 @@
     "end": 1.7,
     "targets": [
      "lr_med_cabeca",
+     "lr_med_lam",
      "lr_med_cauda",
      "lr_med_estouro",
      "lr_med_laminas",
@@ -862,7 +1349,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -250,
+        "v": -244,
         "i": {
          "m": "lin"
         },
@@ -872,7 +1359,7 @@
        },
        {
         "t": 0.06,
-        "v": -250,
+        "v": -244,
         "i": {
          "m": "lin"
         },
@@ -882,7 +1369,7 @@
        },
        {
         "t": 1,
-        "v": 230,
+        "v": 236,
         "i": {
          "m": "lin"
         },
@@ -892,10 +1379,10 @@
        }
       ]
      },
-     "y": 0,
+     "y": -6,
      "shape": "circle",
-     "sx": 46,
-     "sy": 46,
+     "sx": 36.800000000000004,
+     "sy": 36.800000000000004,
      "dir": "dir",
      "angle": 0,
      "spread": 0,
@@ -948,7 +1435,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 140,
+     "size": 80,
      "sizeRnd": 0.15,
      "sizeOL": {
       "pts": [
@@ -1003,6 +1490,160 @@
     }
    },
    {
+    "id": "lr_med_lam",
+    "type": "emitter",
+    "name": "lam med",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -244,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -244,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 236,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": -6,
+     "shape": "circle",
+     "sx": 32,
+     "sy": 32,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 140,
+     "speed": 260,
+     "speedRnd": 0.4,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 260,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 17,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.11,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 76.80000000000001,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.35
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 2,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.3,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         96,
+         12
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         255,
+         96,
+         12
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
     "id": "lr_med_cauda",
     "type": "emitter",
     "name": "cauda med",
@@ -1014,7 +1655,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -250,
+        "v": -244,
         "i": {
          "m": "lin"
         },
@@ -1024,7 +1665,7 @@
        },
        {
         "t": 0.06,
-        "v": -250,
+        "v": -244,
         "i": {
          "m": "lin"
         },
@@ -1034,7 +1675,7 @@
        },
        {
         "t": 1,
-        "v": 230,
+        "v": 236,
         "i": {
          "m": "lin"
         },
@@ -1044,10 +1685,10 @@
        }
       ]
      },
-     "y": 0,
+     "y": -6,
      "shape": "circle",
-     "sx": 52,
-     "sy": 58,
+     "sx": 41.6,
+     "sy": 46.400000000000006,
      "dir": "dir",
      "angle": 180,
      "spread": 24,
@@ -1092,7 +1733,7 @@
      "subStep": true
     },
     "pt": {
-     "life": 0.27,
+     "life": 0.24,
      "lifeRnd": 0.25,
      "render": "sprite",
      "sprite": {
@@ -1100,7 +1741,7 @@
       "id": "flame",
       "p": {}
      },
-     "size": 104,
+     "size": 83.2,
      "sizeRnd": 0.2,
      "sizeOL": {
       "pts": [
@@ -1175,11 +1816,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 230,
-     "y": 0,
+     "x": 236,
+     "y": -6,
      "shape": "circle",
-     "sx": 20,
-     "sy": 20,
+     "sx": 16,
+     "sy": 16,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -1196,7 +1837,7 @@
      "subStep": true
     },
     "pt": {
-     "life": 0.36,
+     "life": 0.34,
      "lifeRnd": 0.35,
      "render": "sprite",
      "sprite": {
@@ -1204,7 +1845,7 @@
       "id": "flame",
       "p": {}
      },
-     "size": 86,
+     "size": 68.8,
      "sizeRnd": 0.35,
      "sizeOL": {
       "pts": [
@@ -1277,11 +1918,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 230,
-     "y": 0,
+     "x": 236,
+     "y": -6,
      "shape": "circle",
-     "sx": 14,
-     "sy": 14,
+     "sx": 11.200000000000001,
+     "sy": 11.200000000000001,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -1306,7 +1947,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 30,
+     "size": 24,
      "sizeRnd": 0.4,
      "sizeOL": {
       "pts": [
@@ -1384,11 +2025,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 230,
-     "y": 0,
+     "x": 236,
+     "y": -6,
      "shape": "circle",
-     "sx": 20,
-     "sy": 20,
+     "sx": 16,
+     "sy": 16,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -1413,7 +2054,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 120,
+     "size": 96,
      "sizeRnd": 0.3,
      "sizeOL": {
       "pts": [
@@ -1468,18 +2109,19 @@
     }
    },
    {
-    "id": "lr_esc_corte",
+    "id": "lr_ban_corte",
     "type": "postfx",
-    "name": "corte esc",
+    "name": "corte ban",
     "blend": "normal",
     "start": 0,
     "end": 1.7,
     "targets": [
-     "lr_esc_cabeca",
-     "lr_esc_cauda",
-     "lr_esc_estouro",
-     "lr_esc_laminas",
-     "lr_esc_nucleo_imp"
+     "lr_ban_cabeca",
+     "lr_ban_lam",
+     "lr_ban_cauda",
+     "lr_ban_estouro",
+     "lr_ban_laminas",
+     "lr_ban_nucleo_imp"
     ],
     "fx": {
      "effect": "pixelate",
@@ -1496,9 +2138,9 @@
     }
    },
    {
-    "id": "lr_esc_cabeca",
+    "id": "lr_ban_cabeca",
     "type": "emitter",
-    "name": "cabeca esc",
+    "name": "cabeca ban",
     "blend": "normal",
     "start": 0,
     "end": 1.7,
@@ -1507,7 +2149,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -264,
+        "v": -252,
         "i": {
          "m": "lin"
         },
@@ -1517,7 +2159,7 @@
        },
        {
         "t": 0.06,
-        "v": -264,
+        "v": -252,
         "i": {
          "m": "lin"
         },
@@ -1527,7 +2169,7 @@
        },
        {
         "t": 1,
-        "v": 216,
+        "v": 228,
         "i": {
          "m": "lin"
         },
@@ -1537,10 +2179,10 @@
        }
       ]
      },
-     "y": 14,
+     "y": 2,
      "shape": "circle",
-     "sx": 42.32,
-     "sy": 42.32,
+     "sx": 43.699999999999996,
+     "sy": 43.699999999999996,
      "dir": "dir",
      "angle": 0,
      "spread": 0,
@@ -1593,7 +2235,807 @@
       "id": "dot",
       "p": {}
      },
-     "size": 128.8,
+     "size": 95,
+     "sizeRnd": 0.15,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 0,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_ban_lam",
+    "type": "emitter",
+    "name": "lam ban",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -252,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -252,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 228,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 2,
+     "shape": "circle",
+     "sx": 38,
+     "sy": 38,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 140,
+     "speed": 260,
+     "speedRnd": 0.4,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 260,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 17,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.14,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 91.19999999999999,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.35
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 2,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.3,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_ban_cauda",
+    "type": "emitter",
+    "name": "cauda ban",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -252,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -252,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 228,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 2,
+     "shape": "circle",
+     "sx": 49.4,
+     "sy": 55.099999999999994,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 24,
+     "speed": 90,
+     "speedRnd": 0.5,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 240,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 5,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.34,
+     "lifeRnd": 0.25,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 98.8,
+     "sizeRnd": 0.2,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.5,
+        "v": 0.7
+       },
+       {
+        "t": 1,
+        "v": 0.05
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 1.5,
+     "gravX": 0,
+     "gravY": -380,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.4,
+     "turbMode": "curl",
+     "turbAmp": 900,
+     "turbScale": 45,
+     "turbOct": 2,
+     "turbRise": 120,
+     "turbRamp": 0.9,
+     "turbFreq": 1.4,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_ban_estouro",
+    "type": "emitter",
+    "name": "estouro ban",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 228,
+     "y": 2,
+     "shape": "circle",
+     "sx": 19,
+     "sy": 19,
+     "dir": "out",
+     "angle": 0,
+     "spread": 0,
+     "speed": 620,
+     "speedRnd": 0.5,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 80
+      }
+     ],
+     "seed": 41,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.46,
+     "lifeRnd": 0.35,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 81.7,
+     "sizeRnd": 0.35,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.7
+       },
+       {
+        "t": 0.2,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.15
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 4,
+     "gravX": 0,
+     "gravY": -500,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 0.5,
+     "turbMode": "curl",
+     "turbAmp": 900,
+     "turbScale": 45,
+     "turbFreq": 1.4,
+     "turbRamp": 0.6,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_ban_laminas",
+    "type": "emitter",
+    "name": "laminas ban",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 228,
+     "y": 2,
+     "shape": "circle",
+     "sx": 13.299999999999999,
+     "sy": 13.299999999999999,
+     "dir": "out",
+     "angle": 0,
+     "spread": 0,
+     "speed": 2400,
+     "speedRnd": 0.45,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 22
+      }
+     ],
+     "seed": 91,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.12,
+     "lifeRnd": 0.3,
+     "render": "trail",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 28.5,
+     "sizeRnd": 0.4,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 14,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.7,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_ban_nucleo_imp",
+    "type": "emitter",
+    "name": "nucleo_imp ban",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": 228,
+     "y": 2,
+     "shape": "circle",
+     "sx": 19,
+     "sy": 19,
+     "dir": "out",
+     "angle": 0,
+     "spread": 0,
+     "speed": 300,
+     "speedRnd": 0,
+     "rate": 0,
+     "bursts": [
+      {
+       "t": 1,
+       "n": 6
+      }
+     ],
+     "seed": 92,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.07,
+     "lifeRnd": 0,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 114,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.3
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 8,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         176,
+         28,
+         6
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "lr_esc_corte",
+    "type": "postfx",
+    "name": "corte esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "targets": [
+     "lr_esc_cabeca",
+     "lr_esc_lam",
+     "lr_esc_cauda",
+     "lr_esc_estouro",
+     "lr_esc_laminas",
+     "lr_esc_nucleo_imp"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 1200,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_esc_cabeca",
+    "type": "emitter",
+    "name": "cabeca esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -258,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -258,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 222,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 8,
+     "shape": "circle",
+     "sx": 48.760000000000005,
+     "sy": 48.760000000000005,
+     "dir": "dir",
+     "angle": 0,
+     "spread": 0,
+     "speed": 510.63829787234044,
+     "speedRnd": 0,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 220,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 3,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.07,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "dot",
+      "p": {}
+     },
+     "size": 106,
      "sizeRnd": 0.15,
      "sizeOL": {
       "pts": [
@@ -1648,6 +3090,160 @@
     }
    },
    {
+    "id": "lr_esc_lam",
+    "type": "emitter",
+    "name": "lam esc",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.7,
+    "em": {
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -258,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": -258,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       },
+       {
+        "t": 1,
+        "v": 222,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "lin"
+        }
+       }
+      ]
+     },
+     "y": 8,
+     "shape": "circle",
+     "sx": 42.400000000000006,
+     "sy": 42.400000000000006,
+     "dir": "dir",
+     "angle": 180,
+     "spread": 140,
+     "speed": 260,
+     "speedRnd": 0.4,
+     "rate": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.06,
+        "v": 260,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": 0,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "bursts": [],
+     "seed": 17,
+     "subStep": true
+    },
+    "pt": {
+     "life": 0.17,
+     "lifeRnd": 0.3,
+     "render": "sprite",
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {}
+     },
+     "size": 101.76,
+     "sizeRnd": 0.3,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0.35
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ]
+     },
+     "drag": 2,
+     "gravX": 0,
+     "gravY": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0,
+     "alignVel": true,
+     "stretch": 1.3,
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         86,
+         12,
+         4
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         86,
+         12,
+         4
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
     "id": "lr_esc_cauda",
     "type": "emitter",
     "name": "cauda esc",
@@ -1659,7 +3255,7 @@
       "keys": [
        {
         "t": 0,
-        "v": -264,
+        "v": -258,
         "i": {
          "m": "lin"
         },
@@ -1669,7 +3265,7 @@
        },
        {
         "t": 0.06,
-        "v": -264,
+        "v": -258,
         "i": {
          "m": "lin"
         },
@@ -1679,7 +3275,7 @@
        },
        {
         "t": 1,
-        "v": 216,
+        "v": 222,
         "i": {
          "m": "lin"
         },
@@ -1689,10 +3285,10 @@
        }
       ]
      },
-     "y": 14,
+     "y": 8,
      "shape": "circle",
-     "sx": 47.84,
-     "sy": 53.36,
+     "sx": 55.120000000000005,
+     "sy": 61.480000000000004,
      "dir": "dir",
      "angle": 180,
      "spread": 24,
@@ -1737,7 +3333,7 @@
      "subStep": true
     },
     "pt": {
-     "life": 0.44,
+     "life": 0.46,
      "lifeRnd": 0.25,
      "render": "sprite",
      "sprite": {
@@ -1745,7 +3341,7 @@
       "id": "flame",
       "p": {}
      },
-     "size": 95.68,
+     "size": 110.24000000000001,
      "sizeRnd": 0.2,
      "sizeOL": {
       "pts": [
@@ -1820,11 +3416,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 216,
-     "y": 14,
+     "x": 222,
+     "y": 8,
      "shape": "circle",
-     "sx": 18.400000000000002,
-     "sy": 18.400000000000002,
+     "sx": 21.200000000000003,
+     "sy": 21.200000000000003,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -1841,7 +3437,7 @@
      "subStep": true
     },
     "pt": {
-     "life": 0.55,
+     "life": 0.56,
      "lifeRnd": 0.35,
      "render": "sprite",
      "sprite": {
@@ -1849,7 +3445,7 @@
       "id": "flame",
       "p": {}
      },
-     "size": 79.12,
+     "size": 91.16000000000001,
      "sizeRnd": 0.35,
      "sizeOL": {
       "pts": [
@@ -1922,11 +3518,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 216,
-     "y": 14,
+     "x": 222,
+     "y": 8,
      "shape": "circle",
-     "sx": 12.88,
-     "sy": 12.88,
+     "sx": 14.84,
+     "sy": 14.84,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -1951,7 +3547,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 27.6,
+     "size": 31.8,
      "sizeRnd": 0.4,
      "sizeOL": {
       "pts": [
@@ -2029,11 +3625,11 @@
     "start": 0,
     "end": 1.7,
     "em": {
-     "x": 216,
-     "y": 14,
+     "x": 222,
+     "y": 8,
      "shape": "circle",
-     "sx": 18.400000000000002,
-     "sy": 18.400000000000002,
+     "sx": 21.200000000000003,
+     "sy": 21.200000000000003,
      "dir": "out",
      "angle": 0,
      "spread": 0,
@@ -2058,7 +3654,7 @@
       "id": "dot",
       "p": {}
      },
-     "size": 110.4,
+     "size": 127.2,
      "sizeRnd": 0.3,
      "sizeOL": {
       "pts": [
@@ -2228,7 +3824,7 @@
       "pts": [
        {
         "t": 0,
-        "v": 0.16
+        "v": 0.14
        },
        {
         "t": 1,
@@ -2319,7 +3915,7 @@
       "pts": [
        {
         "t": 0,
-        "v": 0.32
+        "v": 0.28
        },
        {
         "t": 1,

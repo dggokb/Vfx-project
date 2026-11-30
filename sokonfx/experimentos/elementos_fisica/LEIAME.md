@@ -9,9 +9,12 @@ A bola "voa" para a direita: o vento relativo empurra o que é leve para trás.
   pontas (o escuro vai mais longe); brasas subindo.
 - **Água:** pesada e coesa: massa que gira e ondula devagar (força para o centro + giro lento, turbulência lenta, o
   recorte funde as gotas numa massa), gotas que se soltam da borda, alongadas na direção do voo e caindo.
-- **Gelo:** sólido, parado: prismas fixos em volta do núcleo (rastros de lados paralelos que fecham em ponta e
-  param), grandes e pequenos; a face clara é só uma faixa de um lado; brilho piscando; só a névoa fria se mexe,
-  pesada, descendo e indo para trás.
+- **Gelo:** sólido e translúcido. Cresce: prismas (rastros de lados paralelos que fecham em ponta) brotam do núcleo
+  e se esticam até o freio parar; no fim da vida racham e soltam lascas (sub-emissor na morte) que caem duras, com
+  gravidade e giro de corpo rígido. Base e corpo sem recorte, a 42-45%, deixam ver o fundo (mais denso onde os
+  prismas se cruzam); borda e reflexo opacos; brilho piscando; névoa fria pesada descendo e indo para trás. Pedido do
+  dono: "parado demais" e "falta ser translúcido". (O recorte do motor não aceita transparência: a opacidade do
+  postfx é a força do efeito.) `BG=fundo.png node render.cjs ...` desenha sobre uma imagem de cenário.
 - **Raio:** instantâneo: cada arco é uma linha quebrada de quinas secas (caminho de pontos sem curva, que troca de
   forma de uma vez com chave "hold"), preenchida de uma vez por partículas coladas: aparece inteiro, fica 1-2 quadros
   e some; pedaços de tamanho e ângulo irregulares e um galho saindo do meio do arco; núcleo pisca. (O zigue-zague do

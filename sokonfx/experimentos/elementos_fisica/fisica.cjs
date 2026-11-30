@@ -14,15 +14,19 @@ const em=(o)=>({x:0,y:0,shape:'point',sx:0,sy:0,dir:'omni',angle:0,spread:0,spee
 const pt=(o)=>({life:1,lifeRnd:0,render:'sprite',sprite:{kind:'shape',id:'dot',p:{}},size:20,sizeRnd:0,sizeOL:C([[0,1],[1,1]]),opacityOL:C([[0,1],[1,1]]),
   drag:0,gravX:0,gravY:0,rotRnd:0,spin:0,spinRnd:0,...o});
 // um "tom": as mesmas partículas (mesma semente) com tamanho k e deslocamento (dx,dy), recortadas numa faixa chapada
-function tom(nome,cor_,k,dx,dy,partes,forcas){
+function tom(nome,cor_,k,dx,dy,partes,forcas,trans){
   const ids=[],ls=[];
   for(const [id,e,p] of partes){
     const l={id:`lr_${nome}_${id}`,type:'emitter',name:`${id} ${nome}`,blend:'normal',start:0,end:DUR,
-      em:{...e,x:(e.x||0)+dx,y:(e.y||0)+dy,sx:(e.sx||0)*(e.shape==='ring'?1:k),sy:(e.sy||0)*(e.shape==='ring'?1:k)},pt:{...p,size:p.size*k,grad:cor(cor_)}};
+      em:{...e,x:(e.x||0)+dx,y:(e.y||0)+dy,sx:(e.sx||0)*(e.shape==='ring'?1:k),sy:(e.sy||0)*(e.shape==='ring'?1:k),
+        ...(e.sub?{sub:{...e.sub,pt:{...e.sub.pt,size:e.sub.pt.size*k,grad:cor(cor_),
+          ...(trans?{opacityOL:C([[0,trans],[1,trans]])}:{})}}}:{})},
+      pt:{...p,size:p.size*k,grad:cor(cor_),...(trans?{opacityOL:C([[0,trans],[1,trans]])}:{})}};
     ids.push(l.id);ls.push(l);
   }
   const f=forcas?[{id:`lr_${nome}_forca`,type:'force',name:'força '+nome,on:true,solo:false,start:0,end:DUR,blend:'normal',opacity:1,targets:ids,
     ff:{fields:forcas.map((x,i)=>({id:'f'+i,on:true,falloff:.5,sx:200,sy:200,...x,x:(x.x||0)+dx,y:(x.y||0)+dy}))}}]:[];
+  if(trans)return [...f,...ls];
   return [{id:`lr_${nome}_corte`,type:'postfx',name:'corte '+nome,blend:'normal',start:0,end:DUR,targets:ids,
     fx:{effect:'pixelate',pxW:512,pxSnap:true,pxSample:'point',pxGain:1,pxAlpha:'cut',pxThr:.5,pxSat:1,pxCon:1,pxColor:'none',pxOut:0}},...f,...ls];
 }
@@ -56,22 +60,25 @@ if(el==='agua'){
        ...tom('esc',PAL.esc,1,0,0,[...massa,...gotas],F),halo(300,.12)];
 }
 if(el==='gelo'){
-  // GELO: sólido, não flui. Cristais fixos em volta de um núcleo (não giram nem tremem), facetas pelos três
-  // tons deslocados; brilho pisca nas faces; o que se mexe é a névoa fria, que é pesada e desce, arrastada para trás.
-  // prismas: lados paralelos e ponta (sizeOT plano até 72% e fecha), tamanhos variados; menores entre eles
-  const prisma=(id,n,speed,size,seed)=>[id,em({shape:'circle',sx:18,sy:18,dir:'out',speed,speedRnd:.55,bursts:[{t:0,n}],seed}),
-    pt({life:DUR+1,render:'trail',size,sizeRnd:.3,sizeOT:C([[0,1],[.7,1],[.78,.8],[1,0]]),drag:16})];
-  const cristais=[prisma('prisma',8,1500,30,4),prisma('prisma2',9,900,17,24),
+  // GELO: sólido e translúcido. Cresce: prismas brotam do núcleo e se esticam devagar (o rastro cresce enquanto a
+  // ponta anda e para pelo freio); no fim da vida racham e soltam lascas, que caem duras (gravidade, giro de corpo
+  // rígido). O corpo deixa ver o fundo (base e corpo sem recorte, 40-45%), a borda e o reflexo são opacos; a névoa
+  // fria é pesada e desce, arrastada para trás.
+  const lascas={on:true,emit:'death',count:5,dir:'out',spread:90,speed:140,speedRnd:.6,inherit:0,maxGen:1,genScale:1,budget:400,under:false,
+    pt:pt({life:.8,lifeRnd:.3,size:26,sizeRnd:.4,sprite:{kind:'shape',id:'shard',p:{}},drag:.4,gravY:700,gravX:-60,rotRnd:1,spin:260,spinRnd:1})};
+  const prisma=(id,rate,speed,size,life,seed)=>[id,em({shape:'circle',sx:16,sy:16,dir:'out',speed,speedRnd:.5,rate,seed,sub:lascas}),
+    pt({life,lifeRnd:.3,render:'trail',size,sizeRnd:.3,sizeOT:C([[0,1],[.7,1],[.78,.8],[1,0]]),drag:3.2})];
+  const cristais=[prisma('prisma',5,300,30,1.6,4),prisma('prisma2',8,210,17,1.2,24),
     ['nucleo',em({shape:'point',bursts:[{t:0,n:1}],seed:6}),pt({life:DUR+1,size:90,sprite:{kind:'shape',id:'poly',p:{}}})]];
-  const brilho=[['brilho',em({shape:'circle',sx:70,sy:70,dir:'omni',rate:7,seed:8}),
-    pt({life:.22,size:16,sizeRnd:.4,sprite:{kind:'shape',id:'star',p:{}},sizeOL:C([[0,0],[.4,1],[1,0]])})]];
+  const brilho=[['brilho',em({shape:'circle',sx:70,sy:70,dir:'omni',rate:9,seed:8}),
+    pt({life:.22,size:18,sizeRnd:.4,sprite:{kind:'shape',id:'star',p:{}},sizeOL:C([[0,0],[.4,1],[1,0]])})]];
   const nevoa={id:'lr_nevoa',type:'emitter',name:'névoa',blend:'normal',start:0,end:DUR,
     em:em({shape:'box',sx:70,sy:16,y:40,dir:'omni',speed:15,speedRnd:.5,rate:34,seed:12}),
     pt:pt({life:1.6,lifeRnd:.3,size:52,sizeRnd:.3,sprite:{kind:'shape',id:'smoke',p:{}},sizeOL:C([[0,.4],[1,1.3]]),
-      opacityOL:C([[0,0],[.25,.55],[1,0]]),drag:.8,gravY:70,gravX:-80,turbMode:'curl',turbAmp:120,turbScale:70,rotRnd:1,spin:8,spinRnd:1,grad:cor([220,240,255])})};
-  ord=[...tom('cla',PAL.cla,.28,5,-6,[...cristais,...brilho]),
-       ...tom('med',PAL.med,.72,2,-2,cristais),
-       ...tom('esc',PAL.esc,1.12,0,0,cristais),nevoa,halo(300,.12)];
+      opacityOL:C([[0,0],[.25,.5],[1,0]]),drag:.8,gravY:70,gravX:-80,turbMode:'curl',turbAmp:120,turbScale:70,rotRnd:1,spin:8,spinRnd:1,grad:cor([220,240,255])})};
+  ord=[...tom('cla',PAL.cla,.26,5,-6,[...cristais,...brilho]),
+       ...tom('med',PAL.med,.74,2,-2,cristais,null,.45),
+       ...tom('esc',PAL.esc,1.14,0,0,cristais,null,.42),nevoa,halo(300,.1)];
 }
 if(el==='raio'){
   // RAIO: instantâneo. Cada arco é uma linha quebrada de quinas secas (caminho de pontos, sem curva), preenchida de

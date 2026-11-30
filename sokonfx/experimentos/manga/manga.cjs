@@ -12,14 +12,14 @@ const corte=(id,alvos)=>({id:'lr_corte_'+id,type:'postfx',name:'corte '+id,blend
   fx:{effect:'pixelate',pxW:W,pxSnap:true,pxSample:'point',pxGain:1,pxAlpha:'cut',pxThr:.5,pxSat:1,pxCon:1,pxColor:'none',pxOut:0}});
 // leques: esquerda subindo (-150) e direita subindo (-30), mais um jorro rasteiro de cada lado
 const LEQ=[['e',-122,52,1],['d',-58,52,1],['er',-166,18,.7],['dr',-14,18,.7]];
-const TONS=[['branco',[250,250,252],.7,0,-10,.28],['claro',[196,200,210],.85,0,-2,.5],['medio',[120,124,136],1,0,8,.85]];
+const TONS=[['branco',[255,255,255],.7,0,-10,.28],['claro',[200,204,214],.85,0,-2,.5],['medio',[92,96,108],1,0,6,.85],['tinta',[16,16,20],1.12,0,10,.85]];
 const L=[];
 // tons do mais claro (em cima) ao mais escuro (embaixo); cada tom é o mesmo leque, menor e mais para dentro
 for(const [nome,c,k,dx,dy,vida] of TONS){const ids=[];
   for(const [lado,ang,abre,f] of LEQ){const id=`lr_${nome}_${lado}`;ids.push(id);
     L.push({id,type:'emitter',name:`${nome} ${lado}`,blend:'normal',start:0,end:DUR,
-      em:em({x:dx,y:GY+dy,shape:'line',sx:30,angle:ang,spread:abre,speed:1000*f,speedRnd:.6,bursts:[{t:0,n:Math.round(110*f)},{t:.03,n:Math.round(60*f)}],rate:lin([[0,700*f],[.14,0]]),seed:7+ids.length}),
-      pt:pt({life:vida,lifeRnd:.35,size:96*k,sizeRnd:.5,sprite:{kind:'shape',id:'shard',p:{}},alignVel:true,stretch:1.2,turbMode:'curl',turbAmp:700,turbScale:40,turbOct:2,
+      em:em({x:dx,y:GY+dy,shape:'line',sx:30,angle:ang,spread:abre,speed:1000*f,speedRnd:.6,bursts:[{t:0,n:Math.round(40*f)},{t:.03,n:Math.round(20*f)}],rate:lin([[0,220*f],[.14,0]]),seed:7+ids.length}),
+      pt:pt({life:vida,lifeRnd:.35,size:150*k,sizeRnd:.35,sprite:{kind:'shape',id:'shard',p:{}},alignVel:true,stretch:1.5,turbMode:'curl',turbAmp:220,turbScale:60,turbOct:1,
         sizeOL:C([[0,.5],[.12,1],[.7,.9],[1,0]]),drag:3.2,gravY:380,grad:cor(c)})});}
   L.push(corte(nome,ids));}
 // riscos de nanquim: finos, pretos, saindo do centro nas mesmas direções

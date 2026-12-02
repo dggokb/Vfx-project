@@ -121,9 +121,9 @@ else:
     RA=[(0.0,1.05,7.0),(0.32,.75,4.2),(-0.28,.85,5.0),(0.8,.5,2.4),(-0.95,.45,2.2),(2.9,.28,1.6),(0.12,.6,2.0)]   # raios: ângulo, compr. relativo, largura
     LAS=[(rs.normal(0,.6),rs.uniform(10,40),rs.uniform(18,40),rs.uniform(3,5)) for _ in range(16)]
     BLO=[]
-    for sz_,vel_,vida_,n_ in [((18,28),(90,140),8,4),((9,14),(150,220),6,7),((3,6),(230,320),4,12)]:   # 3 tamanhos, 3 velocidades, 3 vidas
+    for sz_,vel_,vida_,n_ in [((22,34),(90,140),10,5),((10,16),(150,220),7,9),((3,6),(230,320),5,14)]:   # 3 tamanhos, 3 velocidades, 3 vidas
         for k in range(n_): BLO.append((rs.uniform(-np.pi,np.pi) if k%3 else rs.normal(0,.6),rs.uniform(130,165),rs.uniform(*sz_),rs.uniform(0,6),rs.uniform(*vel_),vida_+rs.integers(-1,2)))
-    FUM=[(an,rs.uniform(85,110),rs.uniform(16,24),rs.uniform(0,6)) for an in np.linspace(-np.pi,np.pi,5)[:-1]+rs.normal(0,.3,4)]
+    FUM=[(an,rs.uniform(150,180),rs.uniform(26,36),rs.uniform(0,6)) for an in np.linspace(-np.pi,np.pi,7)[:-1]+rs.normal(0,.3,6)]   # longe do centro: em volta do adversário, não em cima
     QU=[(rs.normal(0,.5),rs.uniform(10,30),rs.uniform(12,26),rs.uniform(2.2,3.2)) for _ in range(5)]
     for f in range(19):
         t=f/18
@@ -136,22 +136,22 @@ else:
         anel=((70+230*EASE((f-1)/6)),15*(1-(f-1)/6)+2,(f-1)/6) if 1<=f<=7 else None   # anel grosso que afina
         las=[(an,d0+260*EASE(t*1.4),L*(1-t),w*(1-t*.8)) for an,d0,L,w in LAS] if 2<=f<=13 else []
         cres=[]
-        if 1<=f<=8:
-            t2=(f-1)/7; cres.append((40+150*EASE(t2*1.3),26*(1-t2)+3,1.25-.3*t2,(40,120,255),(110,215,255),40))
-            if f>=2: t3=(f-2)/7; cres.append((30+105*EASE(t3*1.3),18*(1-t3)+2,1.05,(40,120,255),(200,250,255),20))
+        if 1<=f<=9:
+            t2=(f-1)/7; cres.append((60+170*EASE(t2*1.3),44*(1-t2)+5,1.25-.3*t2,(40,120,255),(110,215,255),40))
+            if f>=2: t3=(f-2)/7; cres.append((45+125*EASE(t3*1.3),30*(1-t3)+3,1.05,(40,120,255),(200,250,255),20))
         CU=[(0.0,1.0,48),(0.42,.66,30),(-0.36,.74,34),(1.0,.42,20),(-1.1,.38,18),(2.7,.26,14),(-2.6,.2,12)]
         cun=[(an,(200+60*max(0,f-1))*L*EASE(min(1,(f+1)/2)),w*max(0,1-f/6)) for an,L,w in CU] if f<=5 else []
         qu=[(an,d0+200*EASE(t*1.6),L*(1-t*.9),w) for an,d0,L,w in QU] if 2<=f<=9 else []
         dis=((95,155,180,190)[f-1],.13,(0,.4,.72,.9)[f-1]) if 1<=f<=4 else None   # estoura grande e abre já no 2º desenho
         blo=[]
-        if 3<=f<=12:
+        if 3<=f<=15:
             for an,d0,sz,rot,vel,vida in BLO:
                 u=EASE(min(1,(f-3)/vida)); d=d0+vel*u; sz2=sz*max(0,1-(f-3)/vida)**1.1
                 if sz2>1.2: blo.append((C+np.cos(an)*d,C+np.sin(an)*d,sz2,rot+f*.25*(30/sz),AZ if sz>14 else (CI if sz>6 else CL)))
         fum=[]
-        if 4<=f<=12:
+        if 4<=f<=15:
             for an,d0,fr,sd in FUM:
-                t4=(f-4)/8; fum.append((C+np.cos(an)*(d0+40*EASE(t4)),C+np.sin(an)*(d0+40*EASE(t4))-14*t4,fr*(.6+.6*EASE(t4*1.5)),t4**1.4,sd))
+                t4=(f-4)/11; fum.append((C+np.cos(an)*(d0+40*EASE(t4)),C+np.sin(an)*(d0+40*EASE(t4))-14*t4,fr*(.6+.6*EASE(t4*1.5)),t4**1.4,sd))
         img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),None,las,800+f,.0,cres,cun,qu,dis,blo,fum)
         if R<=0:
             img[...]=0 if not las else img

@@ -685,3 +685,4 @@ embaixo.
   - **v15** corrigiu os 3 pontos, mas reprovou no juiz de movimento: 7,00 contra 7,33 ("impacto sem peso").
   - **v16:** estouro grande só por 2 desenhos, anel grosso, lascas maiores, adversário por cima a partir do 3º desenho, com recuo. Passou no limite: 7,00 contra 6,89.
   - **O que falta:** o dono comparar v14 e v16 em vídeo e escolher entre um acerto maior e ver melhor o adversário.
+  - **v17:** arcos grossos, fumaça em volta do adversário e correção dos 4 desenhos finais da dissipação, que não entravam. Nota: 7,00 contra 7,17, igual à v15 e à v16, dentro do ruído. Parei as rodadas: daqui pra frente a escolha é de gosto e é do dono.

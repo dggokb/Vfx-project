@@ -280,3 +280,19 @@ O juiz cego manda ignorar os personagens, então **não mede se o efeito esconde
 - A v16 recupera parte da nota. O defeito que sobra é o mesmo, mais fraco: "arcos de impacto finos", "some sem quebrar em pedaços".
 - A v14 continua mais forte no juiz (8,17), mas tapa o lutador.
 - A escolha entre o tamanho do acerto e enxergar o adversário é do dono, no vídeo.
+
+**v17:**
+- arcos de impacto bem mais grossos;
+- lascas maiores e com vida mais longa;
+- fumaça longe do centro, em volta do adversário e não em cima.
+
+Corrigi também um erro na montagem: os 4 últimos desenhos da dissipação nunca entravam (o corte era em `f<=13`). Por isso o efeito "sumia de repente".
+
+| Rodada | Nossos | 3 melhores profissionais | Todos | Lugar (de 6) |
+|---|---|---|---|---|
+| m9 (v17) | 7,00 | 7,17 | 5,97 | 3, 2, 1, 2, 1, 5 |
+
+**Leitura:**
+- A v15, a v16 e a v17 tiraram exatamente 7,00. A barra dos profissionais varia entre 6,89 e 7,33 conforme a rodada.
+- Com o adversário livre, o efeito fica **empatado com a metade de cima dos profissionais, dentro do ruído do juiz**. Mais rodadas de parâmetro não separam sinal de ruído.
+- O que decide daqui pra frente é o olho do dono no vídeo, e não o juiz.

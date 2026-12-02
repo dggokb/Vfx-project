@@ -1,6 +1,6 @@
-# Monta o poder v16: disparo (boca6/), voo com a bola esticada (ki5/), negativo no contato, estouro grande por 2 desenhos que abre,
-# anel grosso, lascas 3-3-3 e pouca fumaça (imp9/). O rival recua (knockback) e fica por cima do estouro (85%) a partir do 3º desenho.
-# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp9 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
+# Monta o poder v17: disparo (boca6/), voo com a bola esticada (ki5/), negativo no contato, estouro grande por 2 desenhos que abre,
+# arcos grossos, lascas 3-3-3 e fumaça em volta do adversário (não em cima) (imp10/). O rival recua (knockback) e fica por cima do estouro (85%) a partir do 3º desenho.
+# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp10 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
 # A máscara do rival (arc/rival_mask.png) sai de GrabCut no cenário do jogo e não vai para o repositório.
 # Uso: python3 compoe_luz.py <saída> [<fundos> <quadros>]; FIXO=1 deixa o fundo parado (tiras de movimento).
 import numpy as np,cv2,os,shutil,sys
@@ -60,9 +60,9 @@ for i in (IDS if IDS else range(int(60*1.6))):
   if t>=TH:
     te=t-TH;f=int((te-PAUSA)*24)+2 if te>PAUSA else (0 if te<3/60 else 1)
     if te<PAUSA+.15: sx,sy=rs.integers(-7,8),rs.integers(-3,4)
-    if f<=13:
+    if f<=17:
       antes=comp.copy();luz(comp,*ALVO,190,.8*max(0,1-f/9));luz(antes,*ALVO,190,.8*max(0,1-f/9))
-      cola(comp,*carrega('imp9',max(q for q in IMPQ if q<=f),1.0),*ALVO)
+      cola(comp,*carrega('imp10',max(q for q in IMPQ if q<=f),1.0),*ALVO)
       if not FUNDOS and f>=2: comp=comp*(1-MKA*.85)+antes*MKA*.85          # estouro grande ATRÁS do rival
   if t>=TH and t-TH<3/60:                         # quadro de impacto em negativo (1 quadro a 24 q/s)
     comp=np.clip(comp,0,255); neg=255-comp; lum=neg.mean(-1,keepdims=True)

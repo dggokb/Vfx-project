@@ -44,3 +44,19 @@ O mesmo método faz o resto do poder:
 - **Disparo:** estouro com as línguas radiais.
 - **Acerto:** um anel, línguas para todos os lados e clarão.
 - **Fumaça de anime:** as bolas viram formas de tinta com 2 tons.
+
+## Acerto (`acerto.py`) e o poder completo
+
+O acerto usa o mesmo método. Os quadros andam a 24 por segundo: de 1 em 1 do quadro 0 ao 8, e de 2 em 2 depois.
+
+- **Clarão:** quadros 0 e 1, uma forma branco-creme irregular.
+- **Línguas radiais:** 13 espinhos retos. Crescem até o quadro 4 e recolhem afinando até o 9.
+- **Anel de choque:** fino, dos quadros 2 a 6.
+- **Núcleo de fogo:** cresce até o quadro 6 e some entre o 8 e o 14.
+- **Fumaça de anime:** a partir do quadro 6, 13 bolas que sobem. São 2 tons, com a sombra deslocada para baixo e para a direita, e se desfazem por erosão de ruído grande depois de 35% da vida.
+
+O poder completo no cenário tem três partes:
+
+1. **Disparo:** o acerto sem a fumaça, na escala 0,32, na mão.
+2. **Voo:** a bola de fogo, por 0,55 s.
+3. **Acerto:** na escala 0,62, no rival.

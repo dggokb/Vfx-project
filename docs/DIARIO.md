@@ -669,3 +669,9 @@ embaixo.
 - **Rodadas 21 e 22:** a v11 passou no juiz corrigido 2 vezes: 7,17 contra 7,12 e 7,83 contra 6,46, em 1º lugar em 9 de 12 grades.
   - O que mudou: núcleo em faixas chapadas com uma estrela branca, metade do brilho, e cor no acerto (cunhas azuis e faíscas quentes).
   - Falta o dono ver em vídeo.
+- **Teste de movimento e v13:** criei o juiz de movimento (tiras de 6 quadros).
+  - A v11 caiu para 5,5 em movimento: "a bola nunca é lançada, o acerto é uma estrela genérica".
+  - A v13 tem disparo próprio, quadro em negativo no contato e um domo que racha e vira lascas.
+  - A v13 passou nos dois testes, cada um repetido:
+    - movimento: 7,67 contra 7,22, e 7,67 contra 6,94;
+    - quadro parado: 7,33 contra 6,88.

@@ -6,7 +6,7 @@ import numpy as np, cv2, os, sys
 modo,out=sys.argv[1],sys.argv[2]; os.makedirs(out,exist_ok=True)
 SS=2
 BR,CL,CI,AZ=(255,255,255),(200,250,255),(80,210,255),(40,120,255)
-def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,crescentes=(),cunhas=(),quentes=()):
+def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,crescentes=(),cunhas=(),quentes=(),disco=None,blocos=()):
     rs=np.random.default_rng(seed)
     yy,xx=np.mgrid[0:H*SS,0:W*SS].astype(np.float32)/SS
     dx,dy=xx-CX,yy-CY; r=np.sqrt(dx*dx+dy*dy)+1e-3; a=np.arctan2(dy,dx)
@@ -20,6 +20,19 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,cr
         da=(a-an+np.pi)%(2*np.pi)-np.pi; u=np.clip((r-R*.8)/L,0,1)
         dist=np.abs(da)*r; m=(r>R*.5)&(r<R*.8+L)&(dist<w*(1-u)**1.2)&(np.abs(da)<1)
         pinta(m,AZ); pinta(m&(dist<w*.45*(1-u)**1.2),CI)
+    if disco:                                              # domo: círculo chapado azul com aro claro, borda serrilhada
+        Rd,esp,furo=disco; rd=r/(Rd*(1+.06*np.sin(a*6+seed)+.04*np.sin(a*11-seed)))
+        racha=(np.sin(a*5+seed)+.6*np.sin(a*9-seed*2))>(2.4-3.4*furo) if furo>0 else np.ones_like(rd,bool)
+        m=(rd<1)&(rd>furo)&racha; pinta(m,AZ); pinta(m&(rd>1-esp),CL); pinta(m&(rd<.55),CI)
+    if blocos:                                             # lascas angulares de 3-4 pontas (polígonos), miolo claro
+        lb=np.zeros((H*SS,W*SS),np.uint8); lc=np.zeros_like(lb)
+        for bx,by,br,rot,cor in blocos:
+            n=3+int(rot*10)%2; angs=rot+np.arange(n)*2*np.pi/n+np.sin(np.arange(n)*1.7+rot)*.4
+            rad=br*(0.7+0.5*np.abs(np.sin(np.arange(n)*2.3+rot))); rad[0]*=1.6
+            P=np.stack([bx+np.cos(angs)*rad,by+np.sin(angs)*rad],-1)
+            cv2.fillPoly(lb,[(P*SS).astype(np.int32)],255,cv2.LINE_AA)
+            cv2.fillPoly(lc,[((P-[bx,by])*.4+[bx,by])*SS][0:1] and [(((P-[bx,by])*.4+[bx,by])*SS).astype(np.int32)],255,cv2.LINE_AA)
+        pinta(lb>128,AZ); pinta(lc>128,CL)
     for an,L,w in cunhas:                                  # cunhas chapadas: azul saturado, ciano dentro, fio claro no eixo
         ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy; pe=np.abs(-dx*uy+dy*ux); s_=np.clip(al/L,0,1)
         m=(al>-w*.3)&(al<L)&(pe<w*(1-s_)**0.9); pinta(m,AZ); pinta(m&(pe<w*.5*(1-s_)**1.3)&(al<L*.8),CI); pinta(m&(pe<w*.15*(1-s_))&(al<L*.6),CL)
@@ -86,14 +99,26 @@ if modo=='bola':
             y=CY+rs.normal(0,R*.5); x0=CX-R*rs.uniform(1.6,2.4); L=rs.uniform(40,110)
             cv2.line(img,(int(x0),int(y)),(int(x0-L),int(y)),(80,190,255,170),1,cv2.LINE_AA)
         salva(img,glow,f)
+elif modo=='boca':
+    W=H=440; C=220; EASE=lambda x:1-2**(-10*x)
+    BC=[(0.0,1.0,46),(0.25,.72,28),(-0.22,.78,30),(0.55,.48,17),(-0.6,.45,15)]
+    for f in range(7):
+        p=EASE(min(1,(f+1)/2)); fade=max(0,1-f/6)
+        cun=[(an,170*L*p*(1+.15*f),w*fade) for an,L,w in BC]
+        raios=[(0.0,190*p,4*fade),(0.12,120*p,2*fade),(-0.1,130*p,2*fade)] if f<=4 else []
+        R=[16,22,12,5,0,0,0][f]
+        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,int(14*fade),1 if f<=2 else 0,None,[],900+f,.0,(),cun,())
+        glow*=1.2 if f<=1 else max(.3,1-f*.12)
+        salva(img,glow,f)
 else:
     W=H=440; C=220; EASE=lambda x:1-2**(-10*x); rs=np.random.default_rng(5)
     RA=[(0.0,1.05,7.0),(0.32,.75,4.2),(-0.28,.85,5.0),(0.8,.5,2.4),(-0.95,.45,2.2),(2.9,.28,1.6),(0.12,.6,2.0)]   # raios: ângulo, compr. relativo, largura
     LAS=[(rs.normal(0,.6),rs.uniform(10,40),rs.uniform(18,40),rs.uniform(3,5)) for _ in range(16)]
+    BLO=[(rs.uniform(-np.pi,np.pi) if k%3 else rs.normal(0,.7),rs.uniform(150,190),rs.uniform(12,30),rs.uniform(0,6)) for k in range(16)]
     QU=[(rs.normal(0,.5),rs.uniform(10,30),rs.uniform(12,26),rs.uniform(2.2,3.2)) for _ in range(5)]
     for f in range(19):
         t=f/18
-        R=[34,52,46,40,34,28,22,17,12,8,5,0,0,0,0,0,0,0,0][f]
+        R=[30,34,16,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0][f]          # o miolo some em 3 quadros: o acerto vira estouro, não bola
         if f<=8:
             p=EASE(min(1,(f+1)/3))*(1-np.clip((f-4)/5,0,1)*.7)
             raios=[(an,R*0+190*L*p,w*(1-np.clip((f-3)/6,0,1)*.6)) for an,L,w in RA]
@@ -106,9 +131,16 @@ else:
             t2=(f-1)/7; cres.append((40+150*EASE(t2*1.3),26*(1-t2)+3,1.25-.3*t2,(40,120,255),(110,215,255),40))
             if f>=2: t3=(f-2)/7; cres.append((30+105*EASE(t3*1.3),18*(1-t3)+2,1.05,(40,120,255),(200,250,255),20))
         CU=[(0.0,1.0,48),(0.42,.66,30),(-0.36,.74,34),(1.0,.42,20),(-1.1,.38,18),(2.7,.26,14),(-2.6,.2,12)]
-        cun=[(an,200*L*EASE(min(1,(f+1)/2)),w*(1-f/4)) for an,L,w in CU] if f<=3 else []
+        cun=[(an,(200+60*max(0,f-1))*L*EASE(min(1,(f+1)/2)),w*max(0,1-f/6)) for an,L,w in CU] if f<=5 else []
         qu=[(an,d0+200*EASE(t*1.6),L*(1-t*.9),w) for an,d0,L,w in QU] if 2<=f<=9 else []
-        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),None,las,800+f,.0,cres,cun,qu)
+        dis=((60,110,150,175,190)[f-1],.14,(0,0,0,.55,.8)[f-1]) if 1<=f<=5 else None
+        blo=[]
+        if 4<=f<=13:
+            u=EASE((f-4)/9*1.2)
+            for an,d0,sz,rot in BLO:
+                d=d0+150*u*(1.3 if abs(an)<.8 else .8); sz2=sz*(1-(f-4)/10)**1.3
+                if sz2>1.5: blo.append((C+np.cos(an)*d,C+np.sin(an)*d,sz2,rot+f*.4,AZ if sz>9 else CI))
+        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),None,las,800+f,.0,cres,cun,qu,dis,blo)
         if R<=0:
             img[...]=0 if not las else img
         glow*=1.4 if f<=2 else max(.3,1.1-f*.06)

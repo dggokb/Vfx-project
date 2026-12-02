@@ -1,5 +1,6 @@
-# Monta o poder v11 (disparo, voo, acerto) a partir de ki5/ (bola combinada) e imp4/ (acerto de luz.py).
-# Uso: python3 compoe_luz.py <saída> [<12 fundos> <12 quadros>]
+# Monta o poder v13: disparo próprio (boca6/), voo com a bola esticada (ki5/), quadro em negativo no contato e acerto em domo que racha e vira lascas (imp6/).
+# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp6 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
+# Uso: python3 compoe_luz.py <saída> [<fundos> <quadros>]; FIXO=1 deixa o fundo parado (tiras de movimento).
 import numpy as np,cv2,os,shutil,sys
 S=os.environ.get('SOKON_SCRATCH','.')  # pasta com arc/fundo_largo.png (cenário do jogo, fora do repositório)
 bg0=cv2.cvtColor(cv2.imread(S+'/arc/fundo_largo.png'),cv2.COLOR_BGR2RGB).astype(np.float32)
@@ -34,20 +35,26 @@ for i in (IDS if IDS else range(int(60*1.6))):
   if FUNDOS:
     j=IDS.index(i);tile=cv2.cvtColor(cv2.imread(S+'/valida/pro/p%03d.png'%FUNDOS[j]),cv2.COLOR_BGR2RGB)
     tile=cv2.resize(tile,(H,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
-    bg0=np.zeros_like(BG_ORIG);x0=int(max(0,min(W-H,cx_de(i)-H//2)));bg0[:,x0:x0+H]=tile
+    if os.environ.get('FIXO'): bg0=cv2.resize(tile,(W,H),interpolation=cv2.INTER_CUBIC)
+    else: bg0=np.zeros_like(BG_ORIG);x0=int(max(0,min(W-H,cx_de(i)-H//2)));bg0[:,x0:x0+H]=tile
   t=i/60;comp=bg0.copy()
   if t<T0+.08:                                   # disparo na mão
     f=int(t*24)
-    if f<=6: luz(comp,*MAO,90,.25);cola(comp,*carrega('imp4',max(q for q in IMPQ if q<=f),.7),*MAO)
+    if f<=6: luz(comp,*MAO,90,.25);cola(comp,*carrega('boca6',f,.95),MAO[0]+80,MAO[1])
   if T0<=t<TH:
     k=SEQ[int((t-T0)*24)%len(SEQ)];u=(t-T0)/(TH-T0);hx=MAO[0]+(ALVO[0]-MAO[0])*u
-    luz(comp,hx,MAO[1],140,.6);cola(comp,*carrega('ki5',k,E),hx-(290-210)*E,MAO[1])
+    cel_,gl_=carrega('ki5',k,E); est=1.18+.06*(k%2)                       # estica na direção do voo (alterna 2 desenhos)
+    cel_=cv2.resize(cel_,None,fx=est,fy=1/est**.6,interpolation=cv2.INTER_AREA);gl_=cv2.resize(gl_,(cel_.shape[1],cel_.shape[0]),interpolation=cv2.INTER_AREA)
+    luz(comp,hx,MAO[1],140,.6);cola(comp,cel_,gl_,hx-(290-210)*E*est,MAO[1])
   sx=sy=0
   if t>=TH:
     te=t-TH;f=int((te-PAUSA)*24)+2 if te>PAUSA else (0 if te<3/60 else 1)
     if te<PAUSA+.15: sx,sy=rs.integers(-7,8),rs.integers(-3,4)
     if f<=13:
-      luz(comp,*ALVO,190,.8*max(0,1-f/9));cola(comp,*carrega('imp4',max(q for q in IMPQ if q<=f),.9),*ALVO)
+      luz(comp,*ALVO,190,.8*max(0,1-f/9));cola(comp,*carrega('imp6',max(q for q in IMPQ if q<=f),1.0),*ALVO)
+  if t>=TH and t-TH<3/60:                         # quadro de impacto em negativo (1 quadro a 24 q/s)
+    comp=np.clip(comp,0,255); neg=255-comp; lum=neg.mean(-1,keepdims=True)
+    comp=lum*np.array([.35,.55,1.0],np.float32)+np.clip(comp-200,0,55)*4.6
   comp=np.clip(comp,0,255).astype(np.uint8)
   if sx or sy: comp=np.roll(comp,(sy,sx),(0,1))
   cv2.imwrite(f'{out}/%03d.png'%i,cv2.cvtColor(comp,cv2.COLOR_RGB2BGR))

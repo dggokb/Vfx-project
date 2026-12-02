@@ -203,3 +203,32 @@ Três mudanças contra os defeitos que se repetiam:
 - O defeito que ainda aparece é "o núcleo branco estoura". Mas agora ele aparece também em profissionais de nota 8.
 
 **O que isso vale:** é o juiz automático dizendo que o quadro parado está no nível dos profissionais. Não mede tempo nem integração no jogo, e não substitui o olho do dono (seção D da skill).
+
+### Teste de movimento (`validador/rodada_mov.py`) e v13
+
+O teste de quadro parado não mede o tempo. Montei um teste de **movimento**:
+- cada linha da grade é uma tira de 6 quadros em sequência;
+- cada grade tem 1 tira nossa e 5 profissionais (tiradas dos GIFs de origem do banco);
+- cada grade vai para um juiz separado, que julga fases, evolução da forma, acerto como evento e dissipação;
+- **passa se** a nossa nota for maior ou igual à média das 3 melhores tiras profissionais de cada grade.
+
+| Rodada | Versão | Nossos | 3 melhores profissionais | Todos | Lugar (de 6) | Defeito que o juiz apontou |
+|---|---|---|---|---|---|---|
+| m1 | v11, recorte seguindo a bola | 5,50 | 6,50 | 5,50 | 3, 5, 4, 4, 3, 2 | "a bola só pulsa, nunca é lançada" (o fundo andava com a bola: falha do teste) |
+| m2 | v12: fundo fixo, disparo próprio, quadro em negativo | 5,83 | 6,78 | 5,57 | 2, 3, 2, 4, 4, 3 | acerto pequeno, "estrela genérica", não se quebra |
+| m3 | v13: domo que racha e vira lascas | **7,67** | 7,22 | 6,13 | 1, 1, 1, 1, 3, 3 | anel um pouco geométrico |
+| m4 | v13, outros fundos e outros profissionais | **7,67** | 6,94 | 6,10 | 1, 1, 1, 1, 5, 1 | anel e lascas "limpos demais" |
+
+E o quadro parado da v13 (rodada 23): **7,33** contra 6,88 da metade de cima, lugares 1, 4, 1, 1, 2, 2.
+
+**O que mudou da v11 para a v13** (`energia/luz.py`, `compoe_luz.py`, `folha_v13.png`):
+1. **Disparo próprio** (`luz.py boca`): cone de cunhas grossas para a frente, sem bola. Antes era o desenho do acerto em tamanho menor.
+2. **Voo:** a bola estica na direção do voo, alternando 2 esticamentos.
+3. **Contato:** 1 quadro em negativo (a tela invertida, puxada para o azul).
+4. **Acerto como evento (estouro Kanada):**
+   - o miolo some em 3 quadros;
+   - vira um **domo** chapado azul com aro claro;
+   - o domo **racha** num anel quebrado;
+   - o anel vira **lascas** angulares de 3 e 4 pontas, que voam e encolhem.
+
+**Defeito que sobra** (aparece em 4 das 6 grades da m4): o anel e as lascas parecem "geométricos, limpos demais". O próximo passo seria uma quebra mais orgânica, com lascas de tamanhos mais variados e fumaça.

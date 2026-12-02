@@ -36,6 +36,12 @@ As fontes completas estão em `sokonfx/pesquisa_vfx_pro/01..06_*.md` (com links)
   - **metade do brilho** sobre o núcleo, para ele não virar bolha;
   - **acerto com cor:** cunhas chapadas azul-saturadas em leque nos primeiros 4 quadros, mais 5 faíscas quentes de complemento.
 
+- **Em movimento** (o que fez a v13 passar no teste de movimento):
+  - o disparo precisa de um desenho próprio (cone de cunhas), não do acerto em miniatura;
+  - no contato, 1 quadro em negativo;
+  - o acerto não pode repetir a bola: o miolo some em 3 quadros e entra o estouro Kanada (domo chapado, que racha em anel, que vira lascas angulares que voam e encolhem);
+  - a bola estica na direção do voo.
+
 ## 1. Anatomia de um efeito anime: o cel e o 撮影
 
 - **Cel:** a forma chapada.
@@ -225,5 +231,7 @@ O código está nas frentes 3 e 4.
 - **Passa se a média nossa for maior ou igual à média da metade de cima dos profissionais.**
 - O juiz oscila de uma rodada para outra: usar os defeitos que se repetem, não um palpite isolado.
 - Parei em cerca de 5,5 contra cerca de 7 tentando ajustar paleta. **O que falta é a seção 2 e a 3** (forma desenhada e tempo modulado), não mais cor nem brilho.
+
+**C2. Juiz de movimento** (`validador/rodada_mov.py`, desde a m1): tiras de 6 quadros em sequência, 1 nossa e 5 profissionais por grade, um juiz por grade, **fundo parado** (`FIXO=1`). Passa se a nota nossa for maior ou igual à média das 3 melhores. Sem esse teste, um efeito pode passar no quadro parado e falhar no tempo: a v11 tirou 7,5 parada e 5,5 em movimento. A v13 passou nos dois (movimento 7,67 contra 7,22 e 7,67 contra 6,94; parado 7,33 contra 6,88).
 
 **D. Quem decide é o dono, em vídeo.** Gosto não se resolve trocando de modelo. Se ele achar feio mesmo passando no A, no B e no C, pedir um alvo visual dele em vez de girar rodadas.

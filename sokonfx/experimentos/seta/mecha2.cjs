@@ -12,10 +12,13 @@ function tri(xp,xb,h){const base=(xp-xb)*K/87;cam({sprite:{kind:'shape',id:'poly
 function esp(ax,ay,bx,by,hw){const AX=X(ax),AY=Y(ay),BX=X(bx),BY=Y(by),H=Math.hypot(BX-AX,BY-AY),base=H/87,phi=Math.atan2(AY-BY,AX-BX);
   cam({sprite:{kind:'shape',id:'poly',p:{n:3}},size:128*base,x:AX+(BX-AX)*2/3,y:AY+(BY-AY)*2/3,scale:1,aspect:hw*K/(50.2*base),rot:phi*180/Math.PI+90})}
 // ponta da seta (aponta para a frente)
-esp(261,38,196,38,24);
+
 // haste fina para trás
 esp(40,38,214,38,6);
 // espinhos das asas: base escondida dentro da ponta, ponta para trás e para fora
+// corpo do desenho sem as pontas: a ponta em V até onde as pontas nascem (x=198, meia-altura 22) e, atrás,
+// o corpo fechando em diagonal até a haste (x=172): uma pipa, de onde as pontas saíam
+esp(260,38,198,38,22);esp(172,38,198,38,22);
 // só a mecha 2 (a de cima, mais aberta): ponta em (166, 38-32), base em (218, 38-8)
 esp(166,38-32,218,38-8,6);
 const ids=L.map(l=>l.id);

@@ -30,7 +30,8 @@
     "targets": [
      "lr_e0",
      "lr_e1",
-     "lr_e2"
+     "lr_e2",
+     "lr_e3"
     ],
     "fx": {
      "effect": "pixelate",
@@ -48,49 +49,6 @@
    },
    {
     "id": "lr_e0",
-    "type": "sprite",
-    "name": "escuro",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 1,
-    "glowL": 0,
-    "glowLR": 16,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "poly",
-      "p": {
-       "n": 3
-      }
-     },
-     "size": 382.5287356321839,
-     "x": 312.66666666666663,
-     "y": 0,
-     "scale": 1,
-     "aspect": 0.6399019307385841,
-     "rot": 90,
-     "color": [
-      206,
-      92,
-      28
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_e1",
     "type": "sprite",
     "name": "escuro",
     "on": true,
@@ -133,7 +91,93 @@
     }
    },
    {
+    "id": "lr_e1",
+    "type": "sprite",
+    "name": "escuro",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 16,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "poly",
+      "p": {
+       "n": 3
+      }
+     },
+     "size": 364.8735632183908,
+     "x": 316.66666666666663,
+     "y": 0,
+     "scale": 1,
+     "aspect": 0.6149595167716231,
+     "rot": 90,
+     "color": [
+      206,
+      92,
+      28
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
     "id": "lr_e2",
+    "type": "sprite",
+    "name": "escuro",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 16,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "poly",
+      "p": {
+       "n": 3
+      }
+     },
+     "size": 153.01149425287358,
+     "x": 199.33333333333331,
+     "y": 0,
+     "scale": 1,
+     "aspect": 1.466441924609255,
+     "rot": 270,
+     "color": [
+      206,
+      92,
+      28
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_e3",
     "type": "sprite",
     "name": "escuro",
     "on": true,

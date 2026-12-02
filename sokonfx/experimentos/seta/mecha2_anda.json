@@ -1,0 +1,491 @@
+{
+ "app": "arcadia-effects",
+ "v": 1,
+ "doc": {
+  "id": "fx_seta_escuro",
+  "name": "Flecha: camada de fora",
+  "comp": {
+   "w": 1116,
+   "h": 308,
+   "dur": 1.2000000000000002,
+   "fps": 60
+  },
+  "exp": {
+   "cols": 6,
+   "rows": 4,
+   "frames": 24,
+   "cellW": 256,
+   "cellH": 256,
+   "mode": "rgba",
+   "ss": 2
+  },
+  "layers": [
+   {
+    "id": "lr_corte",
+    "type": "postfx",
+    "name": "corte",
+    "blend": "normal",
+    "start": 0,
+    "end": 1.2100000000000002,
+    "targets": [
+     "lr_e0",
+     "lr_e1",
+     "lr_e2",
+     "lr_e3"
+    ],
+    "fx": {
+     "effect": "pixelate",
+     "pxW": 1116,
+     "pxSnap": true,
+     "pxSample": "point",
+     "pxGain": 1,
+     "pxAlpha": "cut",
+     "pxThr": 0.5,
+     "pxSat": 1,
+     "pxCon": 1,
+     "pxColor": "none",
+     "pxOut": 0
+    }
+   },
+   {
+    "id": "lr_e0",
+    "type": "sprite",
+    "name": "escuro",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.2100000000000002,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 16,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "poly",
+      "p": {
+       "n": 3
+      }
+     },
+     "size": 1024,
+     "x": 66,
+     "y": 0,
+     "scale": 1,
+     "aspect": 0.0597609561752988,
+     "rot": 270,
+     "color": [
+      206,
+      92,
+      28
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_e1",
+    "type": "sprite",
+    "name": "escuro",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.2100000000000002,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 16,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "poly",
+      "p": {
+       "n": 3
+      }
+     },
+     "size": 364.8735632183908,
+     "x": 316.66666666666663,
+     "y": 0,
+     "scale": 1,
+     "aspect": 0.6149595167716231,
+     "rot": 90,
+     "color": [
+      206,
+      92,
+      28
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_e2",
+    "type": "sprite",
+    "name": "escuro",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.2100000000000002,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 16,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "poly",
+      "p": {
+       "n": 3
+      }
+     },
+     "size": 153.01149425287358,
+     "x": 199.33333333333331,
+     "y": 0,
+     "scale": 1,
+     "aspect": 1.466441924609255,
+     "rot": 270,
+     "color": [
+      206,
+      92,
+      28
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_e3",
+    "type": "sprite",
+    "name": "escuro",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1.2100000000000002,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0,
+    "glowLR": 16,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "poly",
+      "p": {
+       "n": 3
+      }
+     },
+     "size": 337.04479928264334,
+     "x": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 396.66666666666663,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.1,
+        "v": 318.86471643657865,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.2,
+        "v": 241.0627662064907,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.3,
+        "v": 163.3519533661976,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": 90.59368715890835,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": 12.764699864147957,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.6,
+        "v": -67.25163900209881,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": -147.2679778683458,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.8,
+        "v": -227.28431673459275,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.9,
+        "v": -307.3006556008396,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": -387.3169944670864,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": -467.33333333333337,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1.2,
+        "v": 396.66666666666663,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 0,
+        "v": -36,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.1,
+        "v": -54.77978109002123,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.2,
+        "v": -73.55956218004246,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.3,
+        "v": -91.39742307061834,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.4,
+        "v": -58.04988439227745,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.5,
+        "v": -46.748463429794356,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.6,
+        "v": -44.95705285816197,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.7,
+        "v": -43.16564228652956,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.8,
+        "v": -41.37423171489718,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 0.9,
+        "v": -39.582821143264795,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1,
+        "v": -37.79141057163238,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1.1,
+        "v": -36,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       },
+       {
+        "t": 1.2,
+        "v": -36,
+        "i": {
+         "m": "lin"
+        },
+        "o": {
+         "m": "hold"
+        }
+       }
+      ]
+     },
+     "scale": 1,
+     "aspect": 0.18156405099189232,
+     "rot": -65.22485943116808,
+     "color": [
+      206,
+      92,
+      28
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   }
+  ]
+ },
+ "tex": {}
+}

@@ -64,3 +64,19 @@ A v1 só pulsava as peças paradas. A v2 (`anima2.cjs`) mantém a forma aprovada
 - **Brilho da cabeça:** pulsa.
 
 `voa.cjs` faz a flecha andar de verdade numa comp em escala de jogo (4000x1467, que reduzida dá 1200 de largura). As partículas nascem no mundo e ficam para trás como rastro. `cena.cjs` renderiza sobre o fundo do cenário.
+
+## Animação v3 (`anima4.cjs`): a forma inteira se mexe
+
+O dono, sobre a v2: "não tô vendo animação nenhuma, tô vendo uma imagem estática com luzinha". A forma parada ficava por cima e escondia o movimento.
+
+Na v3, cada lâmina laranja da forma aprovada vive um ciclo de 0,4 s, com fases diferentes:
+
+- nasce curta junto da cabeça;
+- cresce até o tamanho aprovado;
+- se solta e escorre para trás, afinando e sumindo.
+
+As lâminas grandes têm uma cópia com meio ciclo de atraso, para cobrir o vão. As asas abrem e fecham em volta da cabeça (de -9° a +6°, com troca a cada 2 desenhos). São 24 desenhos por segundo, num loop de 0,8 s.
+
+**Ponta da cabeça:** o dono disse "quebrou a ponta quando você animou diferente". Agora o triângulo da cabeça fica preso pela ponta e só respira para trás (escala de 0,96 a 1,04). As farpas brancas também ficam presas pela base, sem escorrer. Só o laranja escorre.
+
+Corrigido também: as cópias das lâminas ficavam com o ângulo inválido e desenhavam no canto.

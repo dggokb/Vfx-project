@@ -60,3 +60,28 @@ O poder completo no cenário tem três partes:
 1. **Disparo:** o acerto sem a fumaça, na escala 0,32, na mão.
 2. **Voo:** a bola de fogo, por 0,55 s.
 3. **Acerto:** na escala 0,62, no rival.
+
+## Validação cega (02/12)
+
+O dono pediu "achar uma forma de validar se está profissional ou não". O teste montado:
+
+- **Banco profissional:** `validador/banco_pro.py` separa quadros de GIFs de jogos e animes conhecidos, identificados pelo nome. Cada quadro é o que tem mais efeito visível, recortado em 256 px. Fica só no scratchpad e não vai para o repositório, porque é material de terceiros.
+- **Grades cegas:** `validador/rodada.py` mistura 12 quadros nossos com 12 profissionais, embaralhados e numerados, e guarda o gabarito à parte.
+- **Avaliador:** um agente independente, que não vê o gabarito, dá nota de 1 a 10 a cada quadro como diretor de efeitos de anime e aponta o defeito principal.
+- **Placar:** `validador/placar.py` compara as notas com o gabarito. Passa quando a média dos nossos chega à média da metade de cima dos profissionais.
+
+| Rodada | O que mudou | Nossos | Profissionais |
+|---|---|---|---|
+| 1 | poder v2 | 4,1 | 7–8 nos melhores |
+| 2 | acerto direcional e assimétrico | 4,8 (o acerto novo tirou 6) | 7–8 |
+| 3 | bola com camada escura atrás, banco limpo | 5,2 | o melhor 7; metade de cima 5,3 |
+| 4 | estouro sem espinhos escuros, línguas irregulares | ~5 | o melhor 7 |
+
+**Conclusão honesta: platô em cerca de 5/10.** O avaliador repete os mesmos defeitos:
+
+- a faixa mais escura funciona como contorno grosso e dá cara de "toon";
+- o estouro lê como "POW" de quadrinho;
+- as línguas da cauda saem uniformes;
+- falta a diferença entre tons chapados nítidos e brilho.
+
+Os efeitos profissionais de 7 a 8 ficam acima do que esta geração procedural alcançou em 4 rodadas.

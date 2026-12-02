@@ -16,9 +16,10 @@ R1=ruido((H*2,W*2),48,1); R2=ruido((H*2,W*2),14,2); R3=ruido((H*2,W*2),6,3)
 def amostra(R,x,y):
     return cv2.remap(R,(x%(R.shape[1]-60)).astype(np.float32),(y%(R.shape[0]-60)).astype(np.float32),cv2.INTER_LINEAR)
 NF=8
-LINGUAS=[(0,420,46,0,10),(-.9,330,26,.3,14),(.9,340,26,.6,14),(-1.7,250,18,.15,16),(1.6,260,18,.8,16),(-.4,300,20,.45,12),(.5,290,20,.9,12)]
+LINGUAS=[(0,460,52,0,8),(-.7,250,34,.3,22),(1.1,390,26,.6,10),(-1.9,330,18,.15,30),(1.9,170,24,.8,18),(-.3,180,40,.45,6),(.6,300,16,.9,26),(-2.6,140,12,.55,34)]
 PAL=[(150,14,10),(236,52,12),(255,128,24),(255,206,70),(255,250,222)]   # escuro, vermelho, laranja, amarelo, branco
 LIM=[.16,.30,.48,.66,.84]
+ESC=(80,6,12)
 for f in range(NF):
     t=f/NF
     # deslocamento da onda: corre para trás (para a esquerda), maior quanto mais atrás
@@ -40,10 +41,12 @@ for f in range(NF):
         larg=w0*(1-s_)**1.15+1.5
         fita=np.where((X<HX+20)&(s_<1),np.exp(-((Y-cy)/larg)**2)*(1-s_)**0.35,0)
         campo=np.maximum(campo,fita*0.9)
-    campo=cv2.GaussianBlur(campo,(0,0),1.6)
+    campo=cv2.GaussianBlur(campo,(0,0),1.0)
     # borda de ilustração: recortes grandes e limpos
     campo=campo+0.045*(amostra(R2,X*1.3+t*420,Y*1.3)-.5)
     img=np.zeros((H,W,4),np.float32)
+    atrasm=(cv2.dilate((campo>LIM[0]).astype(np.uint8),np.ones((9,9)))>0)&(campo<=LIM[0])&(xx<HX-10)
+    img[atrasm,:3]=ESC; img[atrasm,3]=255
     for c,l in zip(PAL,LIM):
         m=campo>l
         img[m,:3]=c; img[m,3]=255
@@ -52,7 +55,7 @@ for f in range(NF):
     a=(campo>LIM[0]).astype(np.float32)
     quente=(campo>LIM[2]).astype(np.float32)
     glow=np.zeros((H,W,3),np.float32)
-    for r,k,cor in [(8,.7,(255,180,70)),(24,.6,(255,120,35)),(64,.5,(255,80,20))]:
+    for r,k,cor in [(6,.7,(255,190,90)),(22,.6,(255,120,35)),(60,.45,(255,80,20))]:
         g=cv2.GaussianBlur(quente,(0,0),r)[...,None]*k
         glow+=g*np.array(cor,np.float32)
     fag=np.zeros((H,W),np.float32)                  # fagulhas que ficam para trás

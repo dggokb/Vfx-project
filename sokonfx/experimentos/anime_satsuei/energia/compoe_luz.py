@@ -1,6 +1,8 @@
-# Monta o poder v17: disparo (boca6/), voo com a bola esticada (ki5/), negativo no contato, estouro grande por 2 desenhos que abre,
-# arcos grossos, lascas 3-3-3 e fumaça em volta do adversário (não em cima) (imp10/). O rival recua (knockback) e fica por cima do estouro (85%) a partir do 3º desenho.
-# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp10 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
+# Monta o poder v24: disparo (boca6/), voo com a bola esticada (ki5/), quadro de impacto em tinta (fundo preto com linhas de
+# velocidade, rival posterizado, efeito branco) e o acerto com relógio próprio de 60 q/s (imp16/, gerado por acerto.py) que ANIMA
+# dentro da pausa: estrela na frente durante a pausa, depois a massa (que racha em cunhas) e a onda vão para trás do rival (85%);
+# faíscas, raios e lascas ficam na frente.
+# Gerar antes: python3 luz.py boca boca6 ; python3 acerto.py imp16 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
 # A máscara do rival (arc/rival_mask.png) sai de GrabCut no cenário do jogo e não vai para o repositório.
 # Uso: python3 compoe_luz.py <saída> [<fundos> <quadros>]; FIXO=1 deixa o fundo parado (tiras de movimento).
 import numpy as np,cv2,os,shutil,sys
@@ -38,7 +40,7 @@ def rival_em(base,dx):                                       # cenário com o ri
   M_=np.float32([[1,0,dx],[0,1,0]]);mk=cv2.warpAffine(MK,M_,(W,H))[...,None];rv=cv2.warpAffine(BG_ORIG,M_,(W,H))
   return base*(1-mk)+rv*mk,mk
 MAO=(345,205);ALVO=(840,205);T0=6/24;TH=T0+.5;E=1.0;PAUSA=8/60;rs=np.random.default_rng(4)
-for i in (IDS if IDS else range(int(60*1.6))):
+for i in (IDS if IDS else range(int(60*2.2))):
   if FUNDOS:
     j=IDS.index(i);tile=cv2.cvtColor(cv2.imread(S+'/valida/pro/p%03d.png'%FUNDOS[j]),cv2.COLOR_BGR2RGB)
     tile=cv2.resize(tile,(H,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
@@ -58,15 +60,27 @@ for i in (IDS if IDS else range(int(60*1.6))):
     luz(comp,hx,MAO[1],140,.6);cola(comp,cel_,gl_,hx-(290-210)*E*est,MAO[1])
   sx=sy=0
   if t>=TH:
-    te=t-TH;f=int((te-PAUSA)*24)+2 if te>PAUSA else (0 if te<3/60 else 1)
+    te=t-TH;tk=int(round(te*60))                                     # o acerto tem relógio próprio: anima DENTRO da pausa
     if te<PAUSA+.15: sx,sy=rs.integers(-7,8),rs.integers(-3,4)
-    if f<=17:
-      antes=comp.copy();luz(comp,*ALVO,190,.8*max(0,1-f/9));luz(antes,*ALVO,190,.8*max(0,1-f/9))
-      cola(comp,*carrega('imp10',max(q for q in IMPQ if q<=f),1.0),*ALVO)
-      if not FUNDOS and f>=2: comp=comp*(1-MKA*.85)+antes*MKA*.85          # estouro grande ATRÁS do rival
+    if tk<=84:
+      f=tk/2.5;antes=comp.copy();luz(comp,*ALVO,190,.8*max(0,1-f/9));luz(antes,*ALVO,190,.8*max(0,1-f/9))
+      sem_fx=comp.copy();cola(comp,*carrega('imp16',tk,1.0),*ALVO)
+      if not FUNDOS and tk>=5: comp=comp*(1-MKA*.85)+antes*MKA*.85          # massa do estouro ATRÁS do rival a partir do 3º desenho
+      cel_,gl_=np.load(f'imp16/celf_{tk}.npy'),np.load(f'imp16/glowf_{tk}.npy');cola(comp,cel_,gl_,*ALVO)   # faísca, arcos e lascas NA FRENTE
   if t>=TH and t-TH<3/60:                         # quadro de impacto em negativo (1 quadro a 24 q/s)
-    comp=np.clip(comp,0,255); neg=255-comp; lum=neg.mean(-1,keepdims=True)
-    comp=lum*np.array([.35,.55,1.0],np.float32)+np.clip(comp-200,0,55)*4.6
+    comp=np.clip(comp,0,255); fx=np.zeros((H,W,1),bool);al_=np.maximum.reduce([np.load(f'imp16/{c}_{k}.npy')[...,3] for c in ('celf','cel') for k in (0,2)])>60;hh,ww=al_.shape;x_,y_=int(ALVO[0]-ww/2),int(ALVO[1]-hh/2);fx[max(0,y_):y_+hh,max(0,x_):min(W,x_+ww),0]=al_[max(0,-y_):,:min(W,x_+ww)-x_]   # quadro de impacto P&B: tudo vira silhueta escura, SÓ o efeito fica branco
+    # v23: quadro de impacto em tinta (mangá): fundo preto com linhas de velocidade finas e irregulares saindo do acerto,
+    # rival em silhueta preta com contorno branco (lê a pose no quadro mais forte), efeito em branco puro
+    rl=np.random.default_rng(int(t*1000)%97); lin=np.zeros((H,W),np.uint8)
+    for _ in range(70):
+        a=rl.uniform(-np.pi,np.pi); r0=rl.uniform(90,220); r1=r0+rl.pareto(1.6)*260+120; w=rl.uniform(.6,2.6)
+        p0=np.array(ALVO)+np.array([np.cos(a),np.sin(a)])*r0; p1=np.array(ALVO)+np.array([np.cos(a),np.sin(a)])*r1; nr=np.array([-np.sin(a),np.cos(a)])*w
+        cv2.fillPoly(lin,[np.round(np.array([p0,p1+nr*.2,p1-nr*.2])).astype(np.int32) if False else np.round(np.array([p0+nr*.1,p1+nr,p1-nr,p0-nr*.1])).astype(np.int32)],255,cv2.LINE_AA)
+    lin=lin.astype(np.float32)[...,None]/255*.55
+    mk=(MKA[...,None] if MKA.ndim==2 else MKA)>.5 if not FUNDOS else np.zeros((H,W,1),bool)
+    lum=cv2.GaussianBlur(sem_fx.mean(-1),(0,0),1.2)[...,None]; th=np.percentile(lum[mk],62) if mk.any() else 999
+    base=np.where(mk,np.where(lum>th,232.,6.),10+lin*245)                     # rival em tinta: só as luzes viram branco (pose legível)
+    comp=np.where(fx,255.,base).repeat(3,-1).astype(np.float32)
   comp=np.clip(comp,0,255).astype(np.uint8)
   if sx or sy: comp=np.roll(comp,(sy,sx),(0,1))
   cv2.imwrite(f'{out}/%03d.png'%i,cv2.cvtColor(comp,cv2.COLOR_RGB2BGR))

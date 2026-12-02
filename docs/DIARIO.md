@@ -686,3 +686,12 @@ embaixo.
   - **v16:** estouro grande só por 2 desenhos, anel grosso, lascas maiores, adversário por cima a partir do 3º desenho, com recuo. Passou no limite: 7,00 contra 6,89.
   - **O que falta:** o dono comparar v14 e v16 em vídeo e escolher entre um acerto maior e ver melhor o adversário.
   - **v17:** arcos grossos, fumaça em volta do adversário e correção dos 4 desenhos finais da dissipação, que não entravam. Nota: 7,00 contra 7,17, igual à v15 e à v16, dentro do ruído. Parei as rodadas: daqui pra frente a escolha é de gosto e é do dono.
+- **Garantia de formato e animação (v18 a v24):**
+  - **Pedido do dono:** "melhorou na cor e brilho, mas animação e formato ainda estão longe; pesquise mais".
+  - **Pesquisa:** 3 frentes novas, em `sokonfx/pesquisa_vfx_pro/07` a `09`: forma, animação e como fazer isso por código.
+  - **Juiz no jogo novo:** concorda com o dono, ao contrário do antigo.
+  - **Medidas** de forma e tempo contra um banco de 153 GIFs profissionais.
+  - **Skill `vfx-anime-pro`, seção 10:** 6 garantias de forma e 6 de animação, cada uma com teste.
+  - **Placar:** de 7 versões, o vfx subiu de cerca de 5,2 para uma faixa de 5 a 6. Os profissionais ficam em 6,5 a 7, ainda não passa. O juiz oscila cerca de ±0,8 por rodada.
+  - **Única mudança que ganhou na mesma grade:** o quadro de impacto em tinta (v23).
+  - **Próximo alvo:** o feixe reto e chapado depois do clarão. O olho do dono no vídeo continua sendo o juiz final.

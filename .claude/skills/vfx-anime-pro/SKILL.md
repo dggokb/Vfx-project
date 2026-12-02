@@ -243,3 +243,42 @@ O código está nas frentes 3 e 4.
 **C2. Juiz de movimento** (`validador/rodada_mov.py`, desde a m1): tiras de 6 quadros em sequência, 1 nossa e 5 profissionais por grade, um juiz por grade, **fundo parado** (`FIXO=1`). Passa se a nota nossa for maior ou igual à média das 3 melhores. Sem esse teste, um efeito pode passar no quadro parado e falhar no tempo: a v11 tirou 7,5 parada e 5,5 em movimento. A v13 passou nos dois (movimento 7,67 contra 7,22 e 7,67 contra 6,94; parado 7,33 contra 6,88).
 
 **D. Quem decide é o dono, em vídeo.** Gosto não se resolve trocando de modelo. Se ele achar feio mesmo passando no A, no B e no C, pedir um alvo visual dele em vez de girar rodadas.
+
+## 10. Garantia de formato e animação (pedido do dono: "melhorou na cor e brilho, mas animação e formato ainda estão longe")
+
+Cor e brilho não garantem forma nem animação. Antes de mostrar, cada item abaixo precisa de um **teste que se roda**, não de opinião.
+Pesquisa por trás: `sokonfx/pesquisa_vfx_pro/07_forma.md`, `08_animacao.md`, `09_como_fazer_por_codigo.md`. Gerador que aplica tudo: `energia/acerto.py`.
+
+**Medidas objetivas** (`validador/medidas.py`, máscara das luzes; banco de 153 GIFs profissionais):
+
+| Medida | O que pega | Profissional (p25 / mediana / p75) | Regra |
+|---|---|---|---|
+| `segurado` | desenho parado (hold morto) | 0 / 0,012 / 0,059 | ≤ 0,06. A v17 congelava na pausa do acerto; a v18 em diante dá 0,05 |
+| `muda_forma` | a forma muda entre desenhos ou só escala | 0,50 / 0,64 / 0,76 | entre 0,50 e 0,76 |
+| `solidez` | borda recortada ou bolha redonda | 0,54 / 0,61 / 0,65 | não passar de 0,70 (bolha) |
+
+**Forma: o que tem que estar no desenho**
+- F1. Pontas de comprimento cauda-longa (Pareto), ângulos irregulares e 60 a 70% da massa para o lado do golpe. Uma estrela de pontas iguais lê como "cata-vento de clip-art" (todos os 6 juízes da j6).
+- F2. O núcleo muda de **família**, não de tamanho: espinhos, depois espinho mais lóbulo, depois redondo com furos radiais, depois pedaços, depois grãos.
+- F3. O crescente tem frente grossa, rabo fino e borda dura em 3 tons (frente branca, corpo ciano, rabo azul). O brilho é curto. Ele quebra em pedaços que afinam nas pontas e se afastam um a um. Brilho largo e uniforme lê como "névoa azul genérica".
+- F4. As lascas são sólidos 3D finos (agulhas) com a face clara trocando de lado. As grandes ficam perto e lentas, as pequenas vão longe e rápidas, e 1 a 3 escapam. Lasca redonda lê como "gelo" ou "pedra".
+- F5. Fumaça: círculos de tamanhos variados, a grande engolindo a pequena, poucas bolas. Muitas bolas do mesmo tamanho leem como "cacho de uva".
+- F6. Quadro de impacto em tinta: fundo preto, linhas de velocidade irregulares saindo do acerto, rival posterizado (só as luzes em branco, para a pose ler) e efeito em branco puro. Estrela branca sobre cinza chapado lê como placeholder.
+
+**Animação: o que tem que acontecer no tempo**
+- A1. O efeito anima **dentro** da pausa do acerto: só os lutadores congelam. Teste: `segurado` ≤ 0,06.
+- A2. Nenhum desenho repete nem só escala. Os raios e o leque ganham **ângulos novos** a cada desenho. Erro da v20: o leque fixo, só crescendo, lia como "quadros 3 e 4 iguais".
+- A3. As camadas correm em relógios defasados: faíscas em 1s, núcleo e lascas em 2s, fumaça em 3s. A tela nunca para inteira.
+- A4. A cor esfria em patamares: branco, ciano, azul, azul escuro.
+- A5. Os trajetos saem rápidos e freiam (ease-out). Os pedaços só encolhem no fim.
+- A6. Ordem das camadas: a faísca fica na frente do rival durante a pausa. A partir do 3º desenho, a massa e a onda vão para trás dele (85%), o que mostra que atravessou e libera o tronco. Faíscas, raios e lascas continuam na frente.
+
+**Juiz no jogo** (`validador/rodada_jogo.py <rodada>` e `placar_jogo.py <rodada>`):
+- Tiras de 6 quadros no cenário do jogo, com o rival, nos quadros 24, 45, 48, 52, 58 e 66. Cada grade tem 2 versões nossas (`VA`, `VB`) e 4 profissionais, e cada grade vai para um juiz separado.
+- Duas notas por linha: `vfx` (forma e animação) e `leitura` (enxergar quem apanha).
+- O juiz pequeno de movimento (C2) era brando demais: dava 7 para o que o dono achou longe. Este concorda com o dono.
+- **Ruído:** a mesma v23 tirou 5,67 numa rodada e 4,83 na outra, e os profissionais variaram de 6,46 a 7,29. Uma mudança só conta se ganhar da versão anterior **na mesma grade** em 2 rodadas seguidas.
+- **Placar até a v24** (tabela em `METODO.md`):
+  - nossos de 5 a 6, profissionais de 6,5 a 7, os 2 melhores por grade de 7,5 a 8,4;
+  - a única mudança que ganhou na mesma grade foi o quadro de impacto em tinta (F6);
+  - defeito que mais volta: o feixe reto e chapado depois do clarão.

@@ -296,3 +296,40 @@ Corrigi também um erro na montagem: os 4 últimos desenhos da dissipação nunc
 - A v15, a v16 e a v17 tiraram exatamente 7,00. A barra dos profissionais varia entre 6,89 e 7,33 conforme a rodada.
 - Com o adversário livre, o efeito fica **empatado com a metade de cima dos profissionais, dentro do ruído do juiz**. Mais rodadas de parâmetro não separam sinal de ruído.
 - O que decide daqui pra frente é o olho do dono no vídeo, e não o juiz.
+
+## Juiz no jogo e garantia de formato e animação (v18 a v24)
+
+O dono disse: "melhorou na cor e brilho, mas animação e formato ainda estão longe". O juiz de movimento pequeno (C2) dava 7 a isso, então troquei por um **juiz no jogo**: `validador/rodada_jogo.py` e `placar_jogo.py`, com tiras de 6 quadros no cenário, com o rival, 2 versões nossas e 4 profissionais por grade e um juiz por grade. Ele dá 2 notas: `vfx` (forma e animação) e `leitura`. Mais as medidas objetivas de `validador/medidas.py`. Regras e números estão na skill `vfx-anime-pro`, seção 10.
+
+| Rodada | Versões (A contra B) | A: vfx / leitura | B: vfx / leitura | Profissionais (vfx) | 2 melhores por grade |
+|---|---|---|---|---|---|
+| j1 | v14 contra v17 | 5,33 / 6,00 | 5,17 / 6,33 | 7,29 | 8,42 |
+| j2 | v18 contra v17 | 5,17 / 7,83 | 5,17 / 6,33 | | |
+| j3 | v19 contra v18 | 6,00 / 5,17 | 5,50 / 6,67 | | |
+| j4 | v20 contra v19 | **6,17** / 6,67 | 5,67 / 5,67 | 6,83 | 8,00 |
+| j5 | v21 contra v20 | 5,67 / 6,33 | 5,83 / 6,50 | 6,50 | 7,83 |
+| j6 | v22 contra v21 | 5,00 / 5,83 | 5,17 / 6,33 | 6,46 | 7,75 |
+| j7 | v23 contra v22 | **5,67** / 6,67 | 5,17 / 7,00 | 6,92 | 8,08 |
+| j8 | v24 contra v23 | 4,83 / 6,00 | 4,83 / 6,33 | 6,58 | 7,50 |
+
+**O que entrou em cada versão** (gerador `energia/acerto.py`, montagem `energia/compoe_luz.py`):
+- **v18:** o acerto anima dentro da pausa (`segurado` caiu para 0,05). Antes, congelado, dava 0,11.
+- **v19:** núcleo que muda de família, crescente de espessura assimétrica e lascas como sólidos 3D.
+- **v20:** camada de trás e da frente; estrela menor.
+- **v21:** raios com ângulos novos a cada desenho; lascas em agulha.
+- **v22:** crescente com borda dura em 3 tons, quebra progressiva e passa atrás do rival a partir do 3º desenho.
+- **v23:** quadro de impacto em tinta, com linhas de velocidade e o rival posterizado. Foi a **única mudança que ganhou na mesma grade**: 3 vitórias e 3 empates, e todos os juízes disseram "o quadro de mangá funciona".
+- **v24:** o núcleo racha em cunhas que voam, em vez de desbotar; brilho largo só na pausa.
+
+**Leitura:**
+- **Ruído:** a mesma v23 tirou 5,67 na j7 e 4,83 na j8. A mesma v20 tirou 6,17 e 5,83.
+  - Com esse ruído (cerca de ±0,8), mudança pequena não aparece. Só conta o que ganha **na mesma grade**.
+- **Placar:** subimos de cerca de 5,2 para uma faixa de 5 a 6. Os profissionais ficam em 6,5 a 7, e os 2 melhores de cada grade em 7,5 a 8,4.
+  - Ainda não passa.
+- **Defeito que mais se repete agora:** o **feixe** logo depois do clarão, "retângulo chapado", "linha fina e reta que não muda".
+  - Esse é o próximo alvo, e ele está no disparo e na bola (`luz.py`/`ki5`), não no acerto.
+- **Mancha azul:** a queixa da "mancha azul macia que só desbota" caiu na v24 (o núcleo racha), mas ainda aparece.
+- **Medidas no trecho do acerto, v24:**
+  - `muda_forma`: 0,79 (profissional de 0,50 a 0,76);
+  - `solidez`: 0,46;
+  - `segurado`: 0,15, só na cauda. Sobram a agulha que escapou e poucas lascas em 2s; o núcleo muda a cada desenho.

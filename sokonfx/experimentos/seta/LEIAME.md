@@ -80,3 +80,12 @@ As lâminas grandes têm uma cópia com meio ciclo de atraso, para cobrir o vão
 **Ponta da cabeça:** o dono disse "quebrou a ponta quando você animou diferente". Agora o triângulo da cabeça fica preso pela ponta e só respira para trás (escala de 0,96 a 1,04). As farpas brancas também ficam presas pela base, sem escorrer. Só o laranja escorre.
 
 Corrigido também: as cópias das lâminas ficavam com o ângulo inválido e desenhavam no canto.
+
+## Recomeço pela parte de fora (dono: "pega a referência de novo e faz só a parte de fora primeiro")
+
+A v3 animada "perdeu completamente a referência", então recomecei pela imagem do dono, e só pela camada de fora: o laranja em volta, sem a cabeça branca nem o raio branco.
+
+- O miolo branco da referência (pixels com todos os canais acima de 205) sai da conta: `ajusta_fora.cjs` só compara fora dele.
+- O erro é absoluto (L1), e não quadrático, para não borrar as pontas.
+- O ponto de partida são as peças laranja da aprovada, mais 12 espinhos medidos na grade 8x da imagem (as penas de cima e de baixo).
+- O resultado é `fora.json`. A comparação justa recorta o mesmo miolo do nosso render.

@@ -1,0 +1,52 @@
+import numpy as np,cv2,os,shutil,sys
+S='/tmp/claude-0/-home-user/f9947400-06fd-547d-ab13-3f3ac1f6a27d/scratchpad'
+bg0=cv2.cvtColor(cv2.imread(sys.argv[4] if len(sys.argv)>4 else S+'/arc/fundo_largo.png'),cv2.COLOR_BGR2RGB).astype(np.float32)
+H,W=bg0.shape[:2];yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+AZ=(90,150,255)
+def luz(comp,cx,cy,raio,forca,cor=AZ):
+  d2=((xx-cx)**2+(yy-cy)**2)/(raio*raio);L=forca/(1+d2);lum=comp.mean(-1,keepdims=True)/255;comp+=L[...,None]*np.array(cor,np.float32)*(.45+.55*lum)
+def cola(comp,cel,gl,cx,cy):
+  h,w=cel.shape[:2];x=int(cx-w/2);y=int(cy-h/2);x0,y0=max(0,x),max(0,y);x1,y1=min(W,x+w),min(H,y+h)
+  if x1<=x0 or y1<=y0: return
+  sl=(slice(y0,y1),slice(x0,x1));cs=(slice(y0-y,y1-y),slice(x0-x,x1-x))
+  c=cel[cs];g=gl[cs]
+  comp[sl]=255-(255-comp[sl])*(1-np.clip(g,0,255)/255)          # brilho em Screen (não estoura)
+  al=c[...,3:]/255;comp[sl]=comp[sl]*(1-al)+c[...,:3]*al
+  comp[sl]=np.clip(comp[sl]+cv2.GaussianBlur(g,(0,0),3)*.45,0,255)   # light wrap fino
+def carrega(p,k,e):
+  r=lambda n:cv2.resize(np.load(f'{p}/{n}_{k}.npy'),None,fx=e,fy=e,interpolation=cv2.INTER_AREA)
+  return r('cel'),r('glow')
+SEQ=[];[SEQ.extend([d]*n) for d,n in zip([0,1,2,3,4,5],[2,3,2,2,3,2])]   # segurados irregulares a 24 q/s
+IMPQ=[0,1,2,3,4,5,6,7,8,10,12]                                           # 1 em 1 até 8, depois 2 em 2
+out=sys.argv[1];shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
+FUNDOS=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else None
+IDS=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else None
+def cx_de(i):
+    t=i/60;T0=.25;TH=.75
+    if t<T0: return 345
+    if t<TH: return 345+(840-345)*(t-T0)/(TH-T0)
+    return 840
+BG_ORIG=bg0
+MAO=(345,205);ALVO=(840,205);T0=6/24;TH=T0+.5;E=1.0;PAUSA=8/60;rs=np.random.default_rng(4)
+for i in (IDS if IDS else range(int(60*1.6))):
+  if FUNDOS:
+    j=IDS.index(i);tile=cv2.cvtColor(cv2.imread(S+'/valida/pro/p%03d.png'%FUNDOS[j]),cv2.COLOR_BGR2RGB)
+    tile=cv2.resize(tile,(H,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    bg0=np.zeros_like(BG_ORIG);x0=int(max(0,min(W-H,cx_de(i)-H//2)));bg0[:,x0:x0+H]=tile
+  t=i/60;comp=bg0.copy()
+  if t<T0+.08:                                   # disparo na mão
+    f=int(t*24)
+    if f<=6: luz(comp,*MAO,90,.25);cola(comp,*carrega('imp1',max(q for q in IMPQ if q<=f),.7),*MAO)
+  if T0<=t<TH:
+    k=SEQ[int((t-T0)*24)%len(SEQ)];u=(t-T0)/(TH-T0);hx=MAO[0]+(ALVO[0]-MAO[0])*u
+    luz(comp,hx,MAO[1],140,.6);cola(comp,*carrega('ki1',k,E),hx-(290-210)*E,MAO[1])
+  sx=sy=0
+  if t>=TH:
+    te=t-TH;f=int((te-PAUSA)*24)+2 if te>PAUSA else (0 if te<3/60 else 1)
+    if te<PAUSA+.15: sx,sy=rs.integers(-7,8),rs.integers(-3,4)
+    if f<=13:
+      luz(comp,*ALVO,190,.8*max(0,1-f/9));cola(comp,*carrega('imp1',max(q for q in IMPQ if q<=f),.9),*ALVO)
+  comp=np.clip(comp,0,255).astype(np.uint8)
+  if sx or sy: comp=np.roll(comp,(sy,sx),(0,1))
+  cv2.imwrite(f'{out}/%03d.png'%i,cv2.cvtColor(comp,cv2.COLOR_RGB2BGR))
+print('ok',i)

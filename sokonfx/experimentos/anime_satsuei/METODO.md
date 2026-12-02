@@ -116,3 +116,30 @@ Quanto ao avaliador:
 - A amostra de profissionais de cada rodada varia muito: a metade de cima foi de 6,0 a 8,0.
 
 Resultado: os nossos ficaram entre 5,5 e 5,75 da rodada 5 em diante, contra 6 a 8 dos profissionais.
+
+## Rodadas 9 a 15: efeito novo feito pela skill `vfx-anime-pro` (02/12)
+
+Bola de energia azul e acerto, em `energia/` (`folha.png` mostra os desenhos sobre cinza neutro):
+- `ki.py`: ovo mais línguas desenhadas que varrem para trás e trocam de lado a cada desenho; 5 tons do mesmo campo; raios de 2 larguras; brilho em 3 passadas; 6 desenhos com segurados de 2-3-2-2-3-2.
+- `imp.py`: acerto direcional em leque de agulhas, crescentes de choque abrindo para a frente, lascas que esticam, faíscas de 1 desenho.
+- `compoe.py`: monta o poder (disparo, voo, acerto) com tremor e pausa sobre um fundo do aparelho (o cenário do jogo não vai para o repositório).
+
+Banco profissional mais rigoroso: só quadros onde o efeito aparece (27). Na rodada 14 entrou `validador/rodada_fundos.py`, que põe o nosso efeito sobre fundos tirados dos próprios quadros profissionais. Assim o juiz não reconhece o cenário do jogo. Tudo isso fica só no scratchpad.
+
+| Rodada | O que mudou | Nossos | Metade de cima dos profissionais | Defeito que o juiz apontou |
+|---|---|---|---|---|
+| 9 | primeira versão | 4,6 | 7,7 | clarão e bola estourados em branco, disparo pequeno |
+| 10 | menos brilho, bola maior | 4,75 | 7,5 | clarão branco chapado sem aro, bola redonda |
+| 11 | mais faixas, línguas longas, raios | 5,4 | 7,3 | contorno escuro "toon", estrela simétrica |
+| 12 | clarão com faixas | 5,2 | 7,0 | estrela simétrica = "POW" de quadrinho ocidental |
+| 13 | acerto direcional | 5,0 (os 12 com 5) | 7,2 | nota igual para tudo: reconhece o protótipo |
+| 14 | fundos variados (controle) | 5,25 | 8,2 | contorno azul-marinho "toon", sem brilho, adesivo |
+| 15 | sem contorno escuro, brilho forte, leque | 4,9 | 7,7 | "bolha borrada", núcleo estourado |
+
+**Conclusão (a mesma das rodadas 1 a 8, agora com controle):**
+- A nota fica entre 4,6 e 5,4 com dois desenhos diferentes, com correções opostas e com o cenário escondido.
+- O juiz pede o contrário a cada rodada: menos brilho, depois mais brilho; tirar o contorno, depois "falta contorno".
+- O mesmo defeito ("núcleo branco estourado") custa 5 num quadro nosso e vale 8 num quadro profissional.
+- A cobertura de tela do nosso efeito (28%) já é maior que a dos profissionais (17%), então tamanho não explica a diferença.
+
+**Leitura:** o juiz automático separa "protótipo" de "jogo lançado", mas não mede mais as melhorias de desenho que fiz. Ele serve para pegar defeitos graves (sem foco, adesivo, estrela simétrica), não para dar o selo de "profissional". Dar esse selo é decisão de gosto, e só o dono dá, vendo em vídeo.

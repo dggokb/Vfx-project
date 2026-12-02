@@ -650,3 +650,15 @@ embaixo.
   `sokonfx/experimentos/estilo_camadas/` (e na skill `vfx-luta` do jogo, decisão 16). Antes disso: a bola de fogo
   do Ryūga refeita do zero (silhueta, 5 correções, mechas da borda se soltando) e os exemplos de efeito; o dono
   gostou do calor distorcendo o fundo.
+
+## 02/12: pesquisa de VFX profissional e skill `vfx-anime-pro`
+
+- **Pedido:** pesquisar a fundo para virar profissional em VFX de luta 2D estilo anime.
+- **O que mudou:**
+  - 6 frentes de pesquisa em `sokonfx/pesquisa_vfx_pro/`: sakuga japonês, estúdios de luta, 撮影, geração por código, profissional contra amador, poderes icônicos.
+  - A skill `.claude/skills/vfx-anime-pro`, com as regras.
+  - Um efeito de energia feito por ela, em `sokonfx/experimentos/anime_satsuei/energia/`.
+- **Como foi conferido:**
+  - 7 rodadas do juiz cego, uma delas com o cenário escondido: o efeito ficou entre 4,6 e 5,4, contra 7 a 8 dos profissionais.
+  - O juiz oscila entre pedidos opostos.
+- **O que falta:** o dono julgar em vídeo. O juiz automático não dá o selo de "profissional".

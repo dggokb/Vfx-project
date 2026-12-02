@@ -13,13 +13,22 @@ As fontes completas estão em `sokonfx/pesquisa_vfx_pro/01..06_*.md` (com links)
 2. **Animar só com escala, giro e opacidade.** "Parece barato" (Ogawa, Arc System Works). O desenho tem que **trocar de forma** a cada pose.
 3. **Brilho e degradê sujo onde devia haver 2 tons chapados.** Luz e sombra são 2 áreas; o detalhe fica só na fronteira (OLM). Degradê sujo lê como CG.
 
+## 0b. Lições das rodadas 9 a 15 (efeito de energia)
+
+- **Energia e luz não levam contorno escuro** (regra do dono no `AGENTS.md`: efeito é luz, sem contorno preto). O contorno azul-marinho foi lido como "toon ocidental". A borda de fora é um azul saturado luminoso que se dissolve no brilho.
+- **Acerto em estrela simétrica = "POW" de quadrinho.** O acerto de anime tem direção: leque de agulhas para onde o golpe vai, crescentes de choque abrindo para a frente, lascas e faíscas no mesmo sentido.
+- **Clarão não é uma bolha branca chapada.** Mesmo no quadro do clarão: núcleo branco, aro ciano, borda azul e brilho.
+- **O núcleo branco é pequeno.** Se ele toma a bola, as faixas somem ("bolha borrada").
+- **O juiz automático oscila e reconhece o protótipo.** Use-o para pegar defeito grave, não para dar o selo de "profissional". Ver `sokonfx/experimentos/anime_satsuei/METODO.md`.
+- **Repositório público:** prévia com sprite, cenário do jogo ou quadro de terceiros não entra no commit, só fundo neutro.
+
 ## 1. Anatomia de um efeito anime: o cel e o 撮影
 
 - **Cel:** a forma chapada.
   - De 3 a 4 tons mais o branco, todos como **limiares deslocados do mesmo campo**, para formarem formas concêntricas.
   - Borda dura (cerca de 1 px, `fwidth`).
   - Luz e sombra em proporção de cerca de **7:3 ou 3:7** (Nagura).
-  - Faixa escura de fora ou contorno escuro opcional: ajuda no fundo claro.
+  - Faixa escura de fora: só em fumaça e detrito, nunca contorno preto. **Energia e luz não levam** (seção 0b).
 - **撮影 (composição) por cima:**
   - **Brilho em 3 passadas** (núcleo, corpo e halo), cada uma com cor e borrão próprios, somadas. Com L = largura do quadro:
     - núcleo: borrão de 0,3 a 0,5% de L, em Add;
@@ -196,7 +205,7 @@ O código está nas frentes 3 e 4.
 
 **C. Juiz cego:**
 - `validador/banco_pro.py` monta o banco de quadros profissionais (fica só no scratchpad, nunca no commit).
-- `rodada.py` monta grades com 12 nossos e 12 profissionais embaralhados.
+- `rodada.py` monta grades com 12 nossos e 12 profissionais embaralhados. `rodada_fundos.py` faz o mesmo com o nosso efeito sobre fundos profissionais, para esconder o cenário do jogo; renderize antes com `energia/compoe.py <saída> <fundos> <quadros>`. Tudo no scratchpad.
 - Um subagente independente dá nota de 1 a 10 mais o defeito; `placar.py` compara.
 - **Passa se a média nossa for maior ou igual à média da metade de cima dos profissionais.**
 - O juiz oscila de uma rodada para outra: usar os defeitos que se repetem, não um palpite isolado.

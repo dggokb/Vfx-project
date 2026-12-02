@@ -10,25 +10,21 @@ const cam=sp=>L.push({id:'lr_e'+(n++),type:'sprite',name:'escuro',on:true,solo:f
   fadeOn:false,fadeX:0,fadeY:0,fadeR:220,fadeSoft:.5,sp:{...sp,color:ESC,squash:0,glow:0,glowSize:1.6,glowBlur:.15,fps:0}});
 function esp(ax,ay,bx,by,hw){const AX=X(ax),AY=Y(ay),BX=X(bx),BY=Y(by),H=Math.hypot(BX-AX,BY-AY),base=H/87,phi=Math.atan2(AY-BY,AX-BX);
   cam({sprite:{kind:'shape',id:'poly',p:{n:3}},size:128*base,x:AX+(BX-AX)*2/3,y:AY+(BY-AY)*2/3,scale:1,aspect:hw*K/(50.2*base),rot:phi*180/Math.PI+90})}
-// fixos: ponta em V e haste
-esp(261,38,214,38,17.5);esp(40,38,214,38,6);
-// raiz das asas parada (curta): segura a massa e esconde os cantos do V
-for(const sg of [-1,1]){const y=d=>38+sg*d;esp(192,y(17),218,y(6),8);}
-// espinhos que correm
-let sd=5;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
-const NS=7;
-for(const sg of [-1,1])for(let i=0;i<NS;i++){
-  const ph=i/NS+(rnd()-.5)*.05,Lmax=55+rnd()*25,tilt=14+rnd()*10,hw=8+rnd()*3,wph=rnd()*Math.PI*2;
-  const Hm=Lmax*K,base=Hm/87,size=128*base,aspect=hw*K/(50.2*base);
-  const xs=[],ys=[],sc=[],rs=[];
-  for(let f=0;f<=NF;f++){const u=((f%NF)/NF+ph+1)%1;
-    const bxi=224-110*u,bdi=5+9*u;                                  // a base ANDA da frente até bem atrás (direita para esquerda)
-    const k=u<.12?u/.12:u>.8?(1-u)/.2:1;                              // tamanho quase constante: só nasce e some nas pontas do caminho
-    const ang=(tilt+6*u+5*Math.sin(2*Math.PI*(2*f/NF)+wph))*Math.PI/180;  // balança como cabelo ao vento e abre ao ir para trás
-    const BX=X(bxi),BY=Y(38+sg*bdi),dx=-Math.cos(ang),dy=sg*Math.sin(ang),AX=BX+dx*Hm*k,AY=BY+dy*Hm*k;
-    xs.push(AX+(BX-AX)*2/3);ys.push(AY+(BY-AY)*2/3);sc.push(Math.max(.001,k));rs.push(Math.atan2(AY-BY,AX-BX)*180/Math.PI+90)}
-  cam({sprite:{kind:'shape',id:'poly',p:{n:3}},size,x:hold(xs),y:hold(ys),scale:hold(sc),aspect,rot:hold(rs)});
-}
+// a forma aprovada (escuro2): ponta em V, haste e 6 espinhos por lado. Cada espinho vira um FLUXO na própria direção:
+// duas cópias dele correm da frente para trás ao longo do eixo do espinho (meio ciclo de diferença), nascendo dentro
+// do V e sumindo na ponta. A silhueta fica a aprovada, mas as pontas estão sempre andando para trás.
+esp(261,38,196,38,24);esp(40,38,214,38,6);
+const ESP=[[140,23,220,6,7],[166,32,218,8,6],[132,13,216,5,5],[192,27,226,6,5],[176,17,224,6,5],[152,8,210,5,4]];
+let s2=3;const r2=()=>{s2=(s2*16807)%2147483647;return s2/2147483647};
+for(const sg of [-1,1])ESP.forEach(([ax,ad,bx,bd,hw],i)=>{
+  const A=[X(ax),Y(38+sg*ad)],Bp=[X(bx),Y(38+sg*bd)],len=Math.hypot(A[0]-Bp[0],A[1]-Bp[1]),dx=(A[0]-Bp[0])/len,dy=(A[1]-Bp[1])/len;
+  const base=len/87,size=128*base,aspect=hw*K/(50.2*base),rot=Math.atan2(dy,dx)*180/Math.PI+90,ph=r2(),D=.55*len;
+  for(const c of [0,.5]){const xs=[],ys=[],sc=[];
+    for(let f=0;f<=NF;f++){const u=((f%NF)/NF+c+ph)%1,off=D*(u-.35),k=u<.15?.4+.6*u/.15:u>.75?(1-u)/.25:1;
+      const bx_=Bp[0]+dx*off,by_=Bp[1]+dy*off,ax_=bx_+dx*len*k,ay_=by_+dy*len*k;
+      xs.push(ax_+(bx_-ax_)*2/3);ys.push(ay_+(by_-ay_)*2/3);sc.push(Math.max(.001,k))}
+    cam({sprite:{kind:'shape',id:'poly',p:{n:3}},size,x:hold(xs),y:hold(ys),scale:hold(sc),aspect,rot});}
+});
 const ids=L.map(l=>l.id);
 const corte={id:'lr_corte',type:'postfx',name:'corte',blend:'normal',start:0,end:T+.01,targets:ids,
   fx:{effect:'pixelate',pxW:1116,pxSnap:true,pxSample:'point',pxGain:1,pxAlpha:'cut',pxThr:.5,pxSat:1,pxCon:1,pxColor:'none',pxOut:0}};

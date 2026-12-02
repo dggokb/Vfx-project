@@ -666,3 +666,6 @@ embaixo.
   - Corrigi o juiz: 1 quadro nosso por grade e um juiz por grade (`validador/rodada_um.py`).
   - Com o juiz corrigido, o efeito ficou entre 6,2 e 6,5, na média dos profissionais (cerca de 6,1).
   - Ainda está cerca de 0,7 abaixo da metade de cima (cerca de 7,1). Sigo ajustando o núcleo e a cor do acerto.
+- **Rodadas 21 e 22:** a v11 passou no juiz corrigido 2 vezes: 7,17 contra 7,12 e 7,83 contra 6,46, em 1º lugar em 9 de 12 grades.
+  - O que mudou: núcleo em faixas chapadas com uma estrela branca, metade do brilho, e cor no acerto (cunhas azuis e faíscas quentes).
+  - Falta o dono ver em vídeo.

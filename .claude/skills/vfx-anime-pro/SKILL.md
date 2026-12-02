@@ -31,7 +31,10 @@ As fontes completas estão em `sokonfx/pesquisa_vfx_pro/01..06_*.md` (com links)
 - **Relâmpago:** o principal grosso, os galhos finos.
 - **Bola:** línguas chapadas azuis por baixo e o núcleo de luz por cima (`energia/combina.py`). Foi a melhor nota.
 - **Acerto:** direcional (leque de agulhas e crescentes abrindo para a frente). A estrela simétrica lê como "POW" ocidental.
-- **Defeito aberto:** acerto em cinza e branco, sem um miolo quente nem cor.
+- **O que fez passar** (rodadas 21 e 22, nota 7,5 contra 6,8 da metade de cima dos profissionais):
+  - núcleo em **faixas chapadas visíveis** (azul, ciano, ciano claro, cada borda ondulada diferente) com uma **estrela branca angular**, e não um círculo;
+  - **metade do brilho** sobre o núcleo, para ele não virar bolha;
+  - **acerto com cor:** cunhas chapadas azul-saturadas em leque nos primeiros 4 quadros, mais 5 faíscas quentes de complemento.
 
 ## 1. Anatomia de um efeito anime: o cel e o 撮影
 

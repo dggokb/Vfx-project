@@ -6,7 +6,7 @@ import numpy as np, cv2, os, sys
 modo,out=sys.argv[1],sys.argv[2]; os.makedirs(out,exist_ok=True)
 SS=2
 BR,CL,CI,AZ=(255,255,255),(200,250,255),(80,210,255),(40,120,255)
-def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,crescentes=()):
+def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,crescentes=(),cunhas=(),quentes=()):
     rs=np.random.default_rng(seed)
     yy,xx=np.mgrid[0:H*SS,0:W*SS].astype(np.float32)/SS
     dx,dy=xx-CX,yy-CY; r=np.sqrt(dx*dx+dy*dy)+1e-3; a=np.arctan2(dy,dx)
@@ -20,6 +20,9 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,cr
         da=(a-an+np.pi)%(2*np.pi)-np.pi; u=np.clip((r-R*.8)/L,0,1)
         dist=np.abs(da)*r; m=(r>R*.5)&(r<R*.8+L)&(dist<w*(1-u)**1.2)&(np.abs(da)<1)
         pinta(m,AZ); pinta(m&(dist<w*.45*(1-u)**1.2),CI)
+    for an,L,w in cunhas:                                  # cunhas chapadas: azul saturado, ciano dentro, fio claro no eixo
+        ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy; pe=np.abs(-dx*uy+dy*ux); s_=np.clip(al/L,0,1)
+        m=(al>-w*.3)&(al<L)&(pe<w*(1-s_)**0.9); pinta(m,AZ); pinta(m&(pe<w*.5*(1-s_)**1.3)&(al<L*.8),CI); pinta(m&(pe<w*.15*(1-s_))&(al<L*.6),CL)
     for (Ra,larg,ab,cor1,cor2,off) in crescentes:
         cxr=CX-off; rr_=np.sqrt((xx-cxr)**2+((yy-CY)*1.15)**2); aa=np.arctan2(yy-CY,xx-cxr)
         perf=np.clip(1-(aa/ab)**2,0,1)**.7; wv=larg*perf
@@ -27,7 +30,9 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,cr
         pinta(m,cor1); pinta(m&(rr_>Ra-wv*.25),cor2)
     # núcleo: branco redondo com fervura mínima + aro claro + aro ciano finos
     rr=r/(R*(1+.025*np.sin(a*9+seed)+.02*np.sin(a*4-seed)))
-    pinta(rr<1.22,CI); pinta(rr<1.1,CL); pinta(rr<(0.62+0.06*np.sin(a*3+seed)),BR)
+    pinta(rr<(1.30+.05*np.sin(a*5+seed*2)),AZ); pinta(rr<(1.16+.04*np.sin(a*7-seed)),CI); pinta(rr<(0.98+.05*np.sin(a*3+seed*.7)),CL)
+    ph=seed*.9; sp=np.clip(np.cos(5*(a-ph)),0,1)**6*(0.7+0.3*np.sin(a*2+seed))
+    pinta(rr<(0.50+0.30*sp),BR)
     for j in range(2):
         th=seed*1.3+j*np.pi; ang=(a-th+np.pi)%(2*np.pi)-np.pi
         pinta((np.abs(rr-0.8)<0.055*(1-np.abs(ang)/1.2))&(np.abs(ang)<1.2),BR)
@@ -56,11 +61,14 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,cr
     for an,d0,L,w in lascas:                                  # agulhas de luz voando
         ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy-d0; pe=np.abs(-dx*uy+dy*ux)
         s=np.clip(-al/L,0,1); m=(al<0)&(al>-L)&(pe<w*(1-s)); pinta(m,CI); pinta(m&(pe<w*.4*(1-s)),BR)
+    for an,d0,L,w in quentes:
+        ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy-d0; pe=np.abs(-dx*uy+dy*ux)
+        s_=np.clip(-al/L,0,1); m=(al<0)&(al>-L)&(pe<w*(1-s_)); pinta(m,(255,190,80)); pinta(m&(pe<w*.4*(1-s_)),(255,245,200))
     img=cv2.resize(img,(W,H),interpolation=cv2.INTER_AREA)
     quente=(img[...,3]>0)*(img[...,:3].mean(-1)>200).astype(np.float32); corpo=(img[...,3]>0).astype(np.float32)
     nucleo=np.zeros((H,W),np.float32); cv2.circle(nucleo,(int(CX),int(CY)),int(R*1.1),1.0,-1)
     glow=np.zeros((H,W,3),np.float32)
-    for src,rad,k,cor in [(quente,3,.9,(220,250,255)),(corpo,10,.8,(70,190,255)),(nucleo,R*1.2,1.4,(90,200,255)),(corpo,45,.45,(60,110,255))]:
+    for src,rad,k,cor in [(quente,3,.9,(220,250,255)),(corpo,10,.8,(70,190,255)),(nucleo,R*1.2,.7,(90,200,255)),(corpo,45,.45,(60,110,255))]:
         glow+=cv2.GaussianBlur(src,(0,0),rad)[...,None]*k*np.array(cor,np.float32)
     return img,glow
 def salva(img,glow,f,tag=''):
@@ -82,6 +90,7 @@ else:
     W=H=440; C=220; EASE=lambda x:1-2**(-10*x); rs=np.random.default_rng(5)
     RA=[(0.0,1.05,7.0),(0.32,.75,4.2),(-0.28,.85,5.0),(0.8,.5,2.4),(-0.95,.45,2.2),(2.9,.28,1.6),(0.12,.6,2.0)]   # raios: ângulo, compr. relativo, largura
     LAS=[(rs.normal(0,.6),rs.uniform(10,40),rs.uniform(18,40),rs.uniform(3,5)) for _ in range(16)]
+    QU=[(rs.normal(0,.5),rs.uniform(10,30),rs.uniform(12,26),rs.uniform(2.2,3.2)) for _ in range(5)]
     for f in range(19):
         t=f/18
         R=[34,52,46,40,34,28,22,17,12,8,5,0,0,0,0,0,0,0,0][f]
@@ -96,7 +105,10 @@ else:
         if 1<=f<=8:
             t2=(f-1)/7; cres.append((40+150*EASE(t2*1.3),26*(1-t2)+3,1.25-.3*t2,(40,120,255),(110,215,255),40))
             if f>=2: t3=(f-2)/7; cres.append((30+105*EASE(t3*1.3),18*(1-t3)+2,1.05,(40,120,255),(200,250,255),20))
-        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),None,las,800+f,.0,cres)
+        CU=[(0.0,1.0,48),(0.42,.66,30),(-0.36,.74,34),(1.0,.42,20),(-1.1,.38,18),(2.7,.26,14),(-2.6,.2,12)]
+        cun=[(an,200*L*EASE(min(1,(f+1)/2)),w*(1-f/4)) for an,L,w in CU] if f<=3 else []
+        qu=[(an,d0+200*EASE(t*1.6),L*(1-t*.9),w) for an,d0,L,w in QU] if 2<=f<=9 else []
+        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),None,las,800+f,.0,cres,cun,qu)
         if R<=0:
             img[...]=0 if not las else img
         glow*=1.4 if f<=2 else max(.3,1.1-f*.06)

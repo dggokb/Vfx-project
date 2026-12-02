@@ -180,3 +180,26 @@ O nosso usava línguas largas de cor chapada, que é a gramática do fogo. Refiz
   - espinhos e raios de tamanho igual;
   - acerto em cinza e branco, sem um miolo quente nem cor.
 - Melhor quadro nosso (nota 8): relâmpago bem ramificado, com camadas do miolo quente ao brilho.
+
+### Rodadas 21 e 22: passou no juiz corrigido (v11, `energia/luz.py`, `folha_v11.png`)
+
+Três mudanças contra os defeitos que se repetiam:
+1. **Núcleo em faixas chapadas visíveis:** azul, ciano, ciano claro, com bordas onduladas diferentes, e uma estrela branca angular de 5 pontas no centro (no lugar do círculo).
+2. **Metade do brilho sobre o núcleo** (de 1,4 para 0,7): o núcleo deixa de ser uma bolha estourada.
+3. **Acerto com cor:**
+   - cunhas chapadas azul-saturadas nos quadros 0 a 3, em leque para a frente, com ciano por dentro e um fio claro no eixo;
+   - 5 faíscas quentes (laranja e creme) dos quadros 2 a 9, só como detalhe complementar.
+
+| Rodada | Quadros | Nossos | Todos os profissionais | Metade de cima | Posições (de 8) |
+|---|---|---|---|---|---|
+| 21 | 14, 20, 26, 32, 47, 50 (os mesmos da rodada 20) | **7,17** | 6,12 | 7,12 | 4, 3, 1, 2, 1, 1 |
+| 22 | 6, 20, 38, 45, 53, 57, com outro sorteio de profissionais | **7,83** | 5,57 | 6,46 | 1, 1, 1, 1, 1, 1 |
+| 21 e 22 juntas (12 grades, 12 juízes) | | **7,50** | 5,85 | 6,79 | 1º lugar em 9 de 12 |
+
+**Leitura:**
+- Passou no critério nas duas rodadas.
+- A rodada 22 sorteou profissionais mais fracos (metade de cima 6,46). Mesmo na rodada 21, com os mesmos quadros e uma metade de cima de 7,12, passou.
+- A diferença da rodada 20 para a 21, com os mesmos quadros, foi de 6,33 para 7,17. A mudança veio do núcleo em faixas, do brilho menor e da cor no acerto.
+- O defeito que ainda aparece é "o núcleo branco estoura". Mas agora ele aparece também em profissionais de nota 8.
+
+**O que isso vale:** é o juiz automático dizendo que o quadro parado está no nível dos profissionais. Não mede tempo nem integração no jogo, e não substitui o olho do dono (seção D da skill).

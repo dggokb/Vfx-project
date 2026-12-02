@@ -21,60 +21,17 @@
   },
   "layers": [
    {
-    "id": "lr_s29",
+    "id": "lr_s26",
     "type": "sprite",
-    "name": "cabeça",
+    "name": "peça 27",
     "on": true,
     "solo": false,
     "start": 0,
     "end": 1,
     "blend": "normal",
     "opacity": 1,
-    "glowL": 0.7,
-    "glowLR": 18,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "poly",
-      "p": {
-       "n": 3
-      }
-     },
-     "size": 308.9655172413793,
-     "x": 348,
-     "y": 0,
-     "scale": 1,
-     "aspect": 0.3977142857142857,
-     "rot": 90,
-     "color": [
-      255,
-      255,
-      250
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_s28",
-    "type": "sprite",
-    "name": "peça 29",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
+    "glowL": 0.3,
+    "glowLR": 10,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -86,103 +43,15 @@
       "id": "flame",
       "p": {
        "var": 0,
-       "taper": 0.2
+       "taper": 0.15
       }
      },
-     "size": 39.38461538461539,
-     "x": 273.3422697646148,
-     "y": 19.204140111658724,
+     "size": 29.53846153846154,
+     "x": 300.5424286060809,
+     "y": 48.12982897842208,
      "scale": 1,
-     "aspect": 7.386363636363637,
-     "rot": 174,
-     "color": [
-      255,
-      255,
-      250
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_s27",
-    "type": "sprite",
-    "name": "peça 28",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "flame",
-      "p": {
-       "var": 3,
-       "taper": 0.2
-      }
-     },
-     "size": 39.38461538461539,
-     "x": 273.3422697646148,
-     "y": -19.204140111658628,
-     "scale": 1,
-     "aspect": 7.386363636363637,
-     "rot": 186,
-     "color": [
-      255,
-      255,
-      250
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_s26",
-    "type": "sprite",
-    "name": "peça 27",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "flame",
-      "p": {
-       "var": 1,
-       "taper": 0.2
-      }
-     },
-     "size": 39.38461538461539,
-     "x": 279.5597923229818,
-     "y": 63.972131252241546,
-     "scale": 1,
-     "aspect": 4.431818181818182,
-     "rot": 154,
+     "aspect": 3.5454545454545454,
+     "rot": 155,
      "color": [
       255,
       255,
@@ -205,8 +74,8 @@
     "end": 1,
     "blend": "normal",
     "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
+    "glowL": 0.3,
+    "glowLR": 10,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -218,15 +87,15 @@
       "id": "flame",
       "p": {
        "var": 3,
-       "taper": 0.2
+       "taper": 0.15
       }
      },
-     "size": 44.30769230769231,
-     "x": 273.4772192792028,
-     "y": 57.13293676284832,
+     "size": 29.53846153846154,
+     "x": 300.5424286060809,
+     "y": -48.12982897842207,
      "scale": 1,
-     "aspect": 4.9898989898989905,
-     "rot": 161,
+     "aspect": 3.5454545454545454,
+     "rot": 205,
      "color": [
       255,
       255,
@@ -249,8 +118,8 @@
     "end": 1,
     "blend": "normal",
     "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
+    "glowL": 0.3,
+    "glowLR": 10,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -261,16 +130,16 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 2,
-       "taper": 0.2
+       "var": 1,
+       "taper": 0.15
       }
      },
-     "size": 49.23076923076923,
-     "x": 272.7971071060729,
-     "y": 38.61269642467319,
+     "size": 29.53846153846154,
+     "x": 228.86128392786128,
+     "y": 15.716812867030043,
      "scale": 1,
-     "aspect": 5.199999999999999,
-     "rot": 168,
+     "aspect": 4.727272727272727,
+     "rot": 172,
      "color": [
       255,
       255,
@@ -293,8 +162,8 @@
     "end": 1,
     "blend": "normal",
     "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
+    "glowL": 0.3,
+    "glowLR": 10,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -305,16 +174,16 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 2,
-       "taper": 0.2
+       "var": 3,
+       "taper": 0.15
       }
      },
-     "size": 39.38461538461539,
-     "x": 279.55979232298176,
-     "y": -63.97213125224153,
+     "size": 32,
+     "x": 223.96500265970064,
+     "y": 37.70563804157294,
      "scale": 1,
-     "aspect": 4.431818181818182,
-     "rot": 206,
+     "aspect": 5.090909090909091,
+     "rot": 166,
      "color": [
       255,
       255,
@@ -337,8 +206,8 @@
     "end": 1,
     "blend": "normal",
     "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
+    "glowL": 0.3,
+    "glowLR": 10,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -349,16 +218,16 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 1,
-       "taper": 0.2
+       "var": 2,
+       "taper": 0.15
       }
      },
-     "size": 44.30769230769231,
-     "x": 273.4772192792028,
-     "y": -57.13293676284829,
+     "size": 34.46153846153846,
+     "x": 252.39236974876567,
+     "y": 53.879224552192156,
      "scale": 1,
-     "aspect": 4.9898989898989905,
-     "rot": 199,
+     "aspect": 4.0519480519480515,
+     "rot": 160,
      "color": [
       255,
       255,
@@ -381,8 +250,8 @@
     "end": 1,
     "blend": "normal",
     "opacity": 1,
-    "glowL": 0.5,
-    "glowLR": 12,
+    "glowL": 0.3,
+    "glowLR": 10,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -393,16 +262,16 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 0,
-       "taper": 0.2
+       "var": 2,
+       "taper": 0.15
       }
      },
-     "size": 49.23076923076923,
-     "x": 272.7971071060729,
-     "y": -38.61269642467316,
+     "size": 29.53846153846154,
+     "x": 228.86128392786128,
+     "y": -15.716812867030029,
      "scale": 1,
-     "aspect": 5.199999999999999,
-     "rot": 192,
+     "aspect": 4.727272727272727,
+     "rot": 188,
      "color": [
       255,
       255,
@@ -419,6 +288,181 @@
     "id": "lr_s20",
     "type": "sprite",
     "name": "peça 21",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0.3,
+    "glowLR": 10,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {
+       "var": 1,
+       "taper": 0.15
+      }
+     },
+     "size": 32,
+     "x": 223.96500265970064,
+     "y": -37.70563804157292,
+     "scale": 1,
+     "aspect": 5.090909090909091,
+     "rot": 194,
+     "color": [
+      255,
+      255,
+      250
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_s19",
+    "type": "sprite",
+    "name": "peça 20",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0.3,
+    "glowLR": 10,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {
+       "var": 0,
+       "taper": 0.15
+      }
+     },
+     "size": 34.46153846153846,
+     "x": 252.39236974876567,
+     "y": -53.87922455219214,
+     "scale": 1,
+     "aspect": 4.0519480519480515,
+     "rot": 200,
+     "color": [
+      255,
+      255,
+      250
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_s18",
+    "type": "sprite",
+    "name": "cabeça",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0.35,
+    "glowLR": 12,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "poly",
+      "p": {
+       "n": 3
+      }
+     },
+     "size": 279.5402298850575,
+     "x": 359.3333333333333,
+     "y": 0,
+     "scale": 1,
+     "aspect": 0.32968421052631575,
+     "rot": 90,
+     "color": [
+      255,
+      255,
+      250
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_s17",
+    "type": "sprite",
+    "name": "peça 18",
+    "on": true,
+    "solo": false,
+    "start": 0,
+    "end": 1,
+    "blend": "normal",
+    "opacity": 1,
+    "glowL": 0.4,
+    "glowLR": 8,
+    "fadeOn": false,
+    "fadeX": 0,
+    "fadeY": 0,
+    "fadeR": 220,
+    "fadeSoft": 0.5,
+    "sp": {
+     "sprite": {
+      "kind": "shape",
+      "id": "flame",
+      "p": {
+       "var": 0,
+       "taper": 0.5
+      }
+     },
+     "size": 34.46153846153846,
+     "x": 286.54545454545456,
+     "y": 9.975304836691167e-15,
+     "scale": 1,
+     "aspect": 4.7272727272727275,
+     "rot": 180,
+     "color": [
+      255,
+      255,
+      250
+     ],
+     "squash": 0,
+     "glow": 0,
+     "glowSize": 1.6,
+     "glowBlur": 0.15,
+     "fps": 0
+    }
+   },
+   {
+    "id": "lr_s16",
+    "type": "sprite",
+    "name": "peça 17",
     "on": true,
     "solo": false,
     "start": 0,
@@ -460,16 +504,16 @@
     }
    },
    {
-    "id": "lr_s19",
+    "id": "lr_s15",
     "type": "sprite",
-    "name": "peça 20",
+    "name": "peça 16",
     "on": true,
     "solo": false,
     "start": 0,
     "end": 1,
     "blend": "normal",
     "opacity": 1,
-    "glowL": 0.6,
+    "glowL": 0.5,
     "glowLR": 8,
     "fadeOn": false,
     "fadeX": 0,
@@ -485,192 +529,16 @@
        "taper": 0.5
       }
      },
-     "size": 59.07692307692308,
-     "x": -60.72727272727275,
-     "y": 5.985182902014701e-14,
+     "size": 54.15384615384615,
+     "x": -120.90909090909093,
+     "y": 5.130156773155458e-14,
      "scale": 1,
-     "aspect": 16.545454545454547,
+     "aspect": 15.471074380165291,
      "rot": 180,
      "color": [
       255,
       255,
       250
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_s18",
-    "type": "sprite",
-    "name": "peça 19",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 0.9,
-    "glowL": 0.9,
-    "glowLR": 16,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "flame",
-      "p": {
-       "var": 0,
-       "taper": 0.5
-      }
-     },
-     "size": 152.6153846153846,
-     "x": -72.36363636363637,
-     "y": 6.127687256824574e-14,
-     "scale": 1,
-     "aspect": 6.557184750733138,
-     "rot": 180,
-     "color": [
-      246,
-      140,
-      44
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_s17",
-    "type": "sprite",
-    "name": "peça 18",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.5,
-    "glowLR": 14,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "flame",
-      "p": {
-       "var": 0,
-       "taper": 0.22
-      }
-     },
-     "size": 44.30769230769231,
-     "x": 238.29308783921232,
-     "y": 56.251997603319325,
-     "scale": 1,
-     "aspect": 4.4646464646464645,
-     "rot": 158,
-     "color": [
-      255,
-      236,
-      180
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_s16",
-    "type": "sprite",
-    "name": "peça 17",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.5,
-    "glowLR": 14,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "flame",
-      "p": {
-       "var": 3,
-       "taper": 0.22
-      }
-     },
-     "size": 49.23076923076923,
-     "x": 222.9585029198952,
-     "y": 48.081581544575954,
-     "scale": 1,
-     "aspect": 5.199999999999999,
-     "rot": 164,
-     "color": [
-      255,
-      236,
-      180
-     ],
-     "squash": 0,
-     "glow": 0,
-     "glowSize": 1.6,
-     "glowBlur": 0.15,
-     "fps": 0
-    }
-   },
-   {
-    "id": "lr_s15",
-    "type": "sprite",
-    "name": "peça 16",
-    "on": true,
-    "solo": false,
-    "start": 0,
-    "end": 1,
-    "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.5,
-    "glowLR": 14,
-    "fadeOn": false,
-    "fadeX": 0,
-    "fadeY": 0,
-    "fadeR": 220,
-    "fadeSoft": 0.5,
-    "sp": {
-     "sprite": {
-      "kind": "shape",
-      "id": "flame",
-      "p": {
-       "var": 1,
-       "taper": 0.22
-      }
-     },
-     "size": 54.15384615384615,
-     "x": 213.02544536251688,
-     "y": 32.66823342161564,
-     "scale": 1,
-     "aspect": 5.586776859504132,
-     "rot": 170,
-     "color": [
-      255,
-      236,
-      180
      ],
      "squash": 0,
      "glow": 0,
@@ -688,8 +556,8 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.5,
+    "opacity": 0.9,
+    "glowL": 0.7,
     "glowLR": 14,
     "fadeOn": false,
     "fadeX": 0,
@@ -701,20 +569,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 1,
-       "taper": 0.22
+       "var": 0,
+       "taper": 0.5
       }
      },
-     "size": 44.30769230769231,
-     "x": 238.29308783921232,
-     "y": -56.251997603319296,
+     "size": 108.3076923076923,
+     "x": -136.72727272727275,
+     "y": 5.201408950560395e-14,
      "scale": 1,
-     "aspect": 4.4646464646464645,
-     "rot": 202,
+     "aspect": 7.8429752066115705,
+     "rot": 180,
      "color": [
-      255,
-      236,
-      180
+      244,
+      140,
+      52
      ],
      "squash": 0,
      "glow": 0,
@@ -732,9 +600,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.5,
-    "glowLR": 14,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -745,20 +613,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 2,
-       "taper": 0.22
+       "var": 0,
+       "taper": 0.15
       }
      },
-     "size": 49.23076923076923,
-     "x": 222.95850291989518,
-     "y": -48.08158154457587,
+     "size": 62.27692307692307,
+     "x": 215.45825285222995,
+     "y": 26.438846171617016,
      "scale": 1,
-     "aspect": 5.199999999999999,
-     "rot": 196,
+     "aspect": 4.297520661157026,
+     "rot": 172.08,
      "color": [
-      255,
-      236,
-      180
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -776,9 +644,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.5,
-    "glowLR": 14,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -789,20 +657,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 0,
-       "taper": 0.22
+       "var": 2,
+       "taper": 0.15
       }
      },
-     "size": 54.15384615384615,
-     "x": 213.02544536251688,
-     "y": -32.66823342161567,
+     "size": 62.27692307692307,
+     "x": 215.45825285222995,
+     "y": -26.438846171616923,
      "scale": 1,
-     "aspect": 5.586776859504132,
-     "rot": 190,
+     "aspect": 4.297520661157026,
+     "rot": 187.92,
      "color": [
-      255,
-      236,
-      180
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -820,9 +688,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -833,20 +701,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 1,
-       "taper": 0.22
+       "var": 3,
+       "taper": 0.15
       }
      },
-     "size": 64,
-     "x": 182.41072371753776,
-     "y": 23.04496813399047,
+     "size": 50.95384615384615,
+     "x": 191.71457961413103,
+     "y": 73.99522970983078,
      "scale": 1,
-     "aspect": 5.454545454545454,
-     "rot": 174,
+     "aspect": 4.202020202020202,
+     "rot": 154.08,
      "color": [
-      246,
-      140,
-      44
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -864,9 +732,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -877,20 +745,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 2,
-       "taper": 0.22
+       "var": 1,
+       "taper": 0.15
       }
      },
-     "size": 54.15384615384615,
-     "x": 182.9599810082554,
-     "y": 92.07634190932802,
+     "size": 50.95384615384615,
+     "x": 191.71457961413103,
+     "y": -73.99522970983075,
      "scale": 1,
-     "aspect": 4.9421487603305785,
-     "rot": 151,
+     "aspect": 4.202020202020202,
+     "rot": 205.92,
      "color": [
-      246,
-      140,
-      44
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -908,9 +776,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -921,20 +789,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 1,
-       "taper": 0.22
+       "var": 2,
+       "taper": 0.15
       }
      },
-     "size": 59.07692307692308,
-     "x": 163.1751399913145,
-     "y": 88.66109676289403,
+     "size": 62.27692307692307,
+     "x": 193.55584111469037,
+     "y": 71.29128798997925,
      "scale": 1,
-     "aspect": 5.515151515151515,
-     "rot": 156,
+     "aspect": 4.1256198347107444,
+     "rot": 158.4,
      "color": [
-      246,
+      244,
       140,
-      44
+      52
      ],
      "squash": 0,
      "glow": 0,
@@ -952,9 +820,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -966,19 +834,19 @@
       "id": "flame",
       "p": {
        "var": 0,
-       "taper": 0.22
+       "taper": 0.15
       }
      },
-     "size": 64,
-     "x": 147.9616324702363,
-     "y": 78.2148709389325,
+     "size": 62.27692307692307,
+     "x": 193.55584111469034,
+     "y": -71.29128798997922,
      "scale": 1,
-     "aspect": 5.818181818181818,
-     "rot": 161,
+     "aspect": 4.1256198347107444,
+     "rot": 201.6,
      "color": [
-      246,
+      244,
       140,
-      44
+      52
      ],
      "squash": 0,
      "glow": 0,
@@ -996,9 +864,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1009,20 +877,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 3,
-       "taper": 0.22
+       "var": 1,
+       "taper": 0.15
       }
      },
-     "size": 68.92307692307692,
-     "x": 138.41250664925164,
-     "y": 62.06409510393233,
+     "size": 62.27692307692307,
+     "x": 165.5498538776924,
+     "y": 63.86025972522878,
      "scale": 1,
-     "aspect": 5.909090909090909,
-     "rot": 166,
+     "aspect": 4.641322314049588,
+     "rot": 162,
      "color": [
-      246,
-      140,
-      44
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -1040,9 +908,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1053,20 +921,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 2,
-       "taper": 0.22
+       "var": 3,
+       "taper": 0.15
       }
      },
-     "size": 73.84615384615384,
-     "x": 129.63108687932956,
-     "y": 42.5862380888947,
+     "size": 62.27692307692307,
+     "x": 165.5498538776924,
+     "y": -63.860259725228815,
      "scale": 1,
-     "aspect": 5.987878787878788,
-     "rot": 171,
+     "aspect": 4.641322314049588,
+     "rot": 198,
      "color": [
-      246,
-      140,
-      44
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -1084,9 +952,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1097,20 +965,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 2,
-       "taper": 0.22
+       "var": 0,
+       "taper": 0.15
       }
      },
-     "size": 64,
-     "x": 182.41072371753773,
-     "y": -23.044968133990352,
+     "size": 73.6,
+     "x": 171.9736097254109,
+     "y": 52.37743894024617,
      "scale": 1,
-     "aspect": 5.454545454545454,
-     "rot": 186,
+     "aspect": 4.363636363636364,
+     "rot": 166.32,
      "color": [
-      246,
+      244,
       140,
-      44
+      52
      ],
      "squash": 0,
      "glow": 0,
@@ -1128,9 +996,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1141,20 +1009,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 0,
-       "taper": 0.22
+       "var": 2,
+       "taper": 0.15
       }
      },
-     "size": 54.15384615384615,
-     "x": 182.9599810082554,
-     "y": -92.076341909328,
+     "size": 73.6,
+     "x": 171.9736097254109,
+     "y": -52.37743894024614,
      "scale": 1,
-     "aspect": 4.9421487603305785,
-     "rot": 209,
+     "aspect": 4.363636363636364,
+     "rot": 193.68,
      "color": [
-      246,
+      244,
       140,
-      44
+      52
      ],
      "squash": 0,
      "glow": 0,
@@ -1172,9 +1040,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1186,19 +1054,19 @@
       "id": "flame",
       "p": {
        "var": 3,
-       "taper": 0.22
+       "taper": 0.15
       }
      },
-     "size": 59.07692307692308,
-     "x": 163.17513999131444,
-     "y": -88.66109676289393,
+     "size": 73.6,
+     "x": 144.08655594876114,
+     "y": 40.51607313739281,
      "scale": 1,
-     "aspect": 5.515151515151515,
-     "rot": 204,
+     "aspect": 4.800000000000001,
+     "rot": 169.92,
      "color": [
-      246,
-      140,
-      44
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -1216,9 +1084,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1229,20 +1097,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 2,
-       "taper": 0.22
+       "var": 1,
+       "taper": 0.15
       }
      },
-     "size": 64,
-     "x": 147.9616324702363,
-     "y": -78.21487093893246,
+     "size": 73.6,
+     "x": 144.08655594876114,
+     "y": -40.51607313739277,
      "scale": 1,
-     "aspect": 5.818181818181818,
-     "rot": 199,
+     "aspect": 4.800000000000001,
+     "rot": 190.08,
      "color": [
-      246,
-      140,
-      44
+      205,
+      112,
+      46
      ],
      "squash": 0,
      "glow": 0,
@@ -1260,9 +1128,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1273,20 +1141,20 @@
       "kind": "shape",
       "id": "flame",
       "p": {
-       "var": 1,
-       "taper": 0.22
+       "var": 2,
+       "taper": 0.15
       }
      },
-     "size": 68.92307692307692,
-     "x": 138.4125066492516,
-     "y": -62.06409510393229,
+     "size": 84.92307692307692,
+     "x": 146.2747480295525,
+     "y": 24.13951997598394,
      "scale": 1,
-     "aspect": 5.909090909090909,
-     "rot": 194,
+     "aspect": 4.538181818181818,
+     "rot": 174.24,
      "color": [
-      246,
+      244,
       140,
-      44
+      52
      ],
      "squash": 0,
      "glow": 0,
@@ -1304,9 +1172,9 @@
     "start": 0,
     "end": 1,
     "blend": "normal",
-    "opacity": 0.95,
-    "glowL": 0.8,
-    "glowLR": 22,
+    "opacity": 0.97,
+    "glowL": 0.45,
+    "glowLR": 16,
     "fadeOn": false,
     "fadeX": 0,
     "fadeY": 0,
@@ -1318,19 +1186,19 @@
       "id": "flame",
       "p": {
        "var": 0,
-       "taper": 0.22
+       "taper": 0.15
       }
      },
-     "size": 73.84615384615384,
-     "x": 129.63108687932953,
-     "y": -42.586238088894646,
+     "size": 84.92307692307692,
+     "x": 146.2747480295525,
+     "y": -24.139519975983895,
      "scale": 1,
-     "aspect": 5.987878787878788,
-     "rot": 189,
+     "aspect": 4.538181818181818,
+     "rot": 185.76,
      "color": [
-      246,
+      244,
       140,
-      44
+      52
      ],
      "squash": 0,
      "glow": 0,

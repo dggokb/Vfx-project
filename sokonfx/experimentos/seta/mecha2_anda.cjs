@@ -22,14 +22,16 @@ esp(40,38,214,38,6);
 esp(260,38,198,38,22);esp(172,38,198,38,22);
 // a mecha 2 (mesmo tamanho e ângulo) percorre a borda de cima: da ponta da direita, pela borda do V, pela diagonal de
 // trás e pela haste até a ponta da cauda na esquerda. A base segue o caminho; a ponta da mecha vai junto.
-{const CAM=[[256,37],[198,23],[174,34],[40,37]];                 // caminho da base (coordenadas da imagem)
+{const CAM=[[256,37],[198,23]];                 // caminho da base (coordenadas da imagem)
  const seg=[];let tot=0;for(let i=1;i<CAM.length;i++){const l=Math.hypot(CAM[i][0]-CAM[i-1][0],CAM[i][1]-CAM[i-1][1]);seg.push(l);tot+=l}
  const em=u=>{let d=u*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const t=Math.min(1,d/seg[i]);return [CAM[i][0]+(CAM[i+1][0]-CAM[i][0])*t,CAM[i][1]+(CAM[i+1][1]-CAM[i][1])*t]}d-=seg[i]}};
  const DX=166-218,DY=-32+8,hw=6;                                   // ponta - base da mecha 2
  const H=Math.hypot(DX,DY)*K,base=H/87,size=128*base,aspect=hw*K/(50.2*base),rot=Math.atan2(DY,DX)*180/Math.PI+90;
- const xs=[],ys=[];
- for(let f=0;f<=NF;f++){const [bx,by]=em((f%NF)/(NF-1));const AX=X(bx+DX),AY=Y(by+DY),BX=X(bx),BY=Y(by);xs.push(AX+(BX-AX)*2/3);ys.push(AY+(BY-AY)*2/3)}
- cam({sprite:{kind:'shape',id:'poly',p:{n:3}},size,x:hold(xs),y:hold(ys),scale:1,aspect,rot});}
+ const xs=[],ys=[],sc=[],ANDA=7,SOME=4;                         // 7 desenhos andando, 4 encolhendo parada no canto, 1 vazio
+ for(let f=0;f<=NF;f++){const g=f%NF;const [bx,by]=em(Math.min(1,g/(ANDA-1)));
+   const k=g<ANDA?1:Math.max(.001,1-(g-ANDA+1)/SOME);              // encolhe presa pela base até sumir
+   const BX=X(bx),BY=Y(by),AX=BX+(X(bx+DX)-BX)*k,AY=BY+(Y(by+DY)-BY)*k;xs.push(AX+(BX-AX)*2/3);ys.push(AY+(BY-AY)*2/3);sc.push(k)}
+ cam({sprite:{kind:'shape',id:'poly',p:{n:3}},size,x:hold(xs),y:hold(ys),scale:hold(sc),aspect,rot});}
 const ids=L.map(l=>l.id);
 const corte={id:'lr_corte',type:'postfx',name:'corte',blend:'normal',start:0,end:T+.01,targets:ids,
   fx:{effect:'pixelate',pxW:1116,pxSnap:true,pxSample:'point',pxGain:1,pxAlpha:'cut',pxThr:.5,pxSat:1,pxCon:1,pxColor:'none',pxOut:0}};

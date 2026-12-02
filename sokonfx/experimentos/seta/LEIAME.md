@@ -110,3 +110,12 @@ O dono pediu as pontas andando da direita para a esquerda, "tipo aura de Super S
 - O loop dura 0,75 s, com 24 desenhos por segundo e emenda no início.
 - **Correção (dono: "não fazem o movimento da direita para a esquerda, você só ficou alternando o tamanho"):** agora são 7 espinhos de cada lado que andam de verdade. A base vai de x=224 a x=114, ou seja 110 px da imagem por ciclo, enquanto a asa abre de 5 para 14. O tamanho fica quase constante: só nasce nos primeiros 12% do caminho e some nos últimos 20%. A raiz parada ficou com um espinho só de cada lado.
 - **Refeito (dono: "? wtf"):** as pontas andando se amontoavam no meio, abriam buracos e a forma aprovada sumia. Agora a silhueta é a aprovada (`escuro2`: o V, a haste e os 6 espinhos de cada lado). Cada espinho virou um fluxo na própria direção: duas cópias dele, com meio ciclo de diferença, correm da frente para trás ao longo do eixo do espinho. Cada cópia nasce dentro do V (com 40% do tamanho) e some na ponta. Cada espinho tem a sua fase.
+
+### Cabelo ao vento (`escuro_cabelo.cjs`), pela referência do dono
+
+A referência é um GIF de cabelo ao vento dos Cavaleiros do Zodíaco: 6 desenhos a 10 por segundo, com mechas longas, finas e curvas. A mecha não se solta; o que anda é a onda, da raiz até a ponta.
+
+- Cada espinho aprovado virou uma mecha presa na raiz, dentro do V, 15% mais comprida.
+- A mecha é uma corrente de 16 elipses que afinam, na mesma cor e com corte duro.
+- A linha central tem uma onda que corre da raiz para a ponta: a amplitude cresce para a ponta (s^1,3), com 4 a 7 px da imagem e comprimento de onda de 0,55 a 0,8 da mecha. A fase de cada mecha é diferente.
+- Animação limitada: 6 desenhos a 10 por segundo, num loop de 0,6 s que emenda.

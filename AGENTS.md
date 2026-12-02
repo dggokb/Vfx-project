@@ -1,5 +1,9 @@
 # Regras para quem mexer no Sōkon FX
 
+0. **Todo efeito novo nasce dentro do Sōkon FX**, como gerador em `sokonfx/src/`, com editor e
+   export no formato do jogo. Não faça efeito em script solto (Python, pasta temporária) para
+   "provar a ideia antes": o dono já reprovou isso mais de uma vez (02/12). Medir referência e
+   rodar juiz pode ser fora; o efeito, não.
 1. **Edite `sokonfx/src/`, nunca o `dist/`.** Depois: `npm run build` e `npm test`. Os dois têm de
    passar antes do commit.
 2. **Nada já aprovado muda sem querer.** A trava de pixels compara cada caso com a referência.

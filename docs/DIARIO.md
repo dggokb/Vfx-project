@@ -700,3 +700,11 @@ embaixo.
   - **v26:** a lâmina foi refeita pela pesquisa nova de feixe (`10_feixe.md`).
   - **Placar:** nossos 5,7 a 5,8 contra profissionais 5,9 a 6,2 na média, e 6,9 a 7,5 nos 2 melhores por grade.
   - As duas últimas versões empataram entre si. Falta o olho do dono no vídeo.
+- **Bola de energia do esqueleto comum (02/12):**
+  - **Pedido do dono:** um poder de energia de verdade, feito do que todas as referências dele têm em comum, sem copiar um jogo.
+  - **Esqueleto comum:** uma massa compacta (2:1), frente branca e ciano, trás escura que se desfaz, cauda de fios para a mão, giro por dentro, borda quebrada, anel tracejado na mão e pouco brilho.
+  - **Feito em Python** (`sokonfx/experimentos/bola_energia/bola.py`): 12 desenhos a cerca de 15 por segundo e 5 camadas de cel. Ainda não está no Sōkon FX nem no jogo.
+  - **Falta:**
+    - clarear a massa (mais branco e ciano);
+    - testar sobre o cenário com o lutador;
+    - passar para o Sōkon FX como gerador.

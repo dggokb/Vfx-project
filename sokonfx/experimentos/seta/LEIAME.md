@@ -39,3 +39,16 @@ O dono disse "ainda diferente" em tudo, então parei de ajustar no olho. O `ajus
 - Uso: `node ajusta.cjs entrada.json saida.json segundos`. Cada rodada parte da anterior.
 - Foram 4 rodadas, cerca de 30 minutos no total. O erro caiu de 1713 para 198 e a diferença média por canal, de 9,8 para 3,8.
 - O resultado é `seta_ajustada.json`.
+
+## Aprovada (dono, 02/12: "Boa é isso") e animada
+
+A forma aprovada é a `seta_ajustada.json`. O `anima.cjs` faz dela um loop de voo: `node anima.cjs seta_ajustada.json seta_voo.json`.
+
+- O loop dura 0,5 s, com 6 desenhos a 12 por segundo (chaves "hold", troca seca de anime) e emenda no início.
+- **Chamas:** cada uma estica e encolhe com a base parada. Muda só a ponta, porque o x e o y andam junto com a escala. Cada peça tem a sua fase.
+  - asas e penas: escala de 0,75 a 1,15, sobem e descem 3 px;
+  - farpas brancas: de 0,85 a 1,1;
+  - raio: de 0,9 a 1,08, sem subir nem descer.
+- **Cabeça branca:** escala de 0,96 a 1,04.
+- **Opacidade:** tremula um pouco em todas as peças.
+- `quadros.cjs` tira os quadros com fundo transparente: `node quadros.cjs seta_voo.json 60 pasta`.

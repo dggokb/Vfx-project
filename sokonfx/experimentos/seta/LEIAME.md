@@ -119,3 +119,4 @@ A referência é um GIF de cabelo ao vento dos Cavaleiros do Zodíaco: 6 desenho
 - A mecha é uma corrente de 16 elipses que afinam, na mesma cor e com corte duro.
 - A linha central tem uma onda que corre da raiz para a ponta: a amplitude cresce para a ponta (s^1,3), com 4 a 7 px da imagem e comprimento de onda de 0,55 a 0,8 da mecha. A fase de cada mecha é diferente.
 - Animação limitada: 6 desenhos a 10 por segundo, num loop de 0,6 s que emenda.
+- **Corrigido (dono: "era a referência da animação, não do movimento"):** o GIF vale para o jeito de animar (poucos desenhos segurados, 10 por segundo, mechas longas e curvas que afinam), não para a onda. O movimento continua o pedido: as pontas correm da direita para a esquerda. Em `escuro_cabelo2.cjs`, cada mecha curva desliza para trás ao longo do próprio trilho: nasce dentro do V, passa da ponta e some. São duas mechas por trilho, com meio ciclo de diferença, em 6 desenhos a 10 por segundo.

@@ -42,6 +42,13 @@ As fontes completas estão em `sokonfx/pesquisa_vfx_pro/01..06_*.md` (com links)
   - o acerto não pode repetir a bola: o miolo some em 3 quadros e entra o estouro Kanada (domo chapado, que racha em anel, que vira lascas angulares que voam e encolhem);
   - a bola estica na direção do voo.
   - **dissipação (v14, 1º lugar em 12 de 12 grades de movimento):** lascas em 3 tamanhos, 3 velocidades e 3 vidas, e fumaça chapada em 2 tons que some por erosão, sem brilho.
+  - **no jogo, o juiz cego não basta:** ele manda ignorar os personagens e premia o estouro que cobre tudo. Sempre medir quanto do adversário o efeito cobre, quadro a quadro, no cenário do jogo.
+    - A v14 cobria 95% do adversário no domo.
+    - Resolver encolhendo o domo derrubou a nota (v15: 7,00 contra 7,33).
+    - O meio-termo (v16):
+      - estouro grande só por 2 desenhos, abrindo já no 2º;
+      - anel grosso;
+      - adversário por cima a partir do 3º desenho, recuando com o golpe.
 
 ## 1. Anatomia de um efeito anime: o cel e o 撮影
 

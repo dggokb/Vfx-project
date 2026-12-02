@@ -24,7 +24,7 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,cr
     for fx,fy,fr,ero,sd in fumaca:                         # fumaça sólida em 2 tons chapados, borda em bolhas, some por erosão
         q=np.arctan2(yy-fy,xx-fx); dd=np.sqrt((xx-fx)**2+(yy-fy)**2)
         borda=fr*(1+.13*np.sin(q*3+sd)+.09*np.sin(q*7+sd*1.7)+.06*np.sin(q*13-sd)); ruido=np.sin(xx*.09+sd)*np.sin(yy*.11-sd)+np.sin((xx+yy)*.05+sd*3)
-        m=(dd<borda)&(ruido>-2+3.6*ero); pinta(m,(55,75,135)); pinta(m&((yy-fy+fr*.25)<-(xx-fx)*.35),(105,135,200)); fum_m[m]=1
+        m=(dd<borda)&(ruido>-2+3.6*ero); pinta(m,(70,95,160)); pinta(m&((yy-fy+fr*.25)<-(xx-fx)*.35),(130,160,215)); fum_m[m]=1
     if disco:                                              # domo: círculo chapado azul com aro claro, borda serrilhada
         Rd,esp,furo=disco; rd=r/(Rd*(1+.06*np.sin(a*6+seed)+.04*np.sin(a*11-seed)+.05*furo*np.sin(a*17+seed*3)))
         racha=(np.sin(a*5+seed)+.6*np.sin(a*9-seed*2))>(2.4-3.4*furo) if furo>0 else np.ones_like(rd,bool)
@@ -82,7 +82,7 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,cr
     for an,d0,L,w in quentes:
         ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy-d0; pe=np.abs(-dx*uy+dy*ux)
         s_=np.clip(-al/L,0,1); m=(al<0)&(al>-L)&(pe<w*(1-s_)); pinta(m,(255,190,80)); pinta(m&(pe<w*.4*(1-s_)),(255,245,200))
-    fum_m[img[...,3]>0]*=(np.abs(img[...,:3]-[55,75,135]).sum(-1)<5)[img[...,3]>0]|(np.abs(img[...,:3]-[105,135,200]).sum(-1)<5)[img[...,3]>0]
+    fum_m[img[...,3]>0]*=(np.abs(img[...,:3]-[70,95,160]).sum(-1)<5)[img[...,3]>0]|(np.abs(img[...,:3]-[130,160,215]).sum(-1)<5)[img[...,3]>0]
     img=cv2.resize(img,(W,H),interpolation=cv2.INTER_AREA); fum_m=cv2.resize(fum_m,(W,H),interpolation=cv2.INTER_AREA)
     quente=(img[...,3]>0)*(img[...,:3].mean(-1)>200).astype(np.float32); corpo=(img[...,3]>0).astype(np.float32)*(1-fum_m)
     nucleo=np.zeros((H,W),np.float32); cv2.circle(nucleo,(int(CX),int(CY)),int(R*1.1),1.0,-1)
@@ -121,9 +121,9 @@ else:
     RA=[(0.0,1.05,7.0),(0.32,.75,4.2),(-0.28,.85,5.0),(0.8,.5,2.4),(-0.95,.45,2.2),(2.9,.28,1.6),(0.12,.6,2.0)]   # raios: ângulo, compr. relativo, largura
     LAS=[(rs.normal(0,.6),rs.uniform(10,40),rs.uniform(18,40),rs.uniform(3,5)) for _ in range(16)]
     BLO=[]
-    for sz_,vel_,vida_,n_ in [((20,32),(60,110),9,4),((9,15),(120,190),7,7),((3,6),(200,300),5,12)]:   # 3 tamanhos, 3 velocidades, 3 vidas
-        for k in range(n_): BLO.append((rs.uniform(-np.pi,np.pi) if k%3 else rs.normal(0,.6),rs.uniform(140,185),rs.uniform(*sz_),rs.uniform(0,6),rs.uniform(*vel_),vida_+rs.integers(-1,2)))
-    FUM=[(an,rs.uniform(120,155),rs.uniform(26,40),rs.uniform(0,6)) for an in np.linspace(-np.pi,np.pi,7)[:-1]+rs.normal(0,.3,6)]
+    for sz_,vel_,vida_,n_ in [((18,28),(90,140),8,4),((9,14),(150,220),6,7),((3,6),(230,320),4,12)]:   # 3 tamanhos, 3 velocidades, 3 vidas
+        for k in range(n_): BLO.append((rs.uniform(-np.pi,np.pi) if k%3 else rs.normal(0,.6),rs.uniform(130,165),rs.uniform(*sz_),rs.uniform(0,6),rs.uniform(*vel_),vida_+rs.integers(-1,2)))
+    FUM=[(an,rs.uniform(85,110),rs.uniform(16,24),rs.uniform(0,6)) for an in np.linspace(-np.pi,np.pi,5)[:-1]+rs.normal(0,.3,4)]
     QU=[(rs.normal(0,.5),rs.uniform(10,30),rs.uniform(12,26),rs.uniform(2.2,3.2)) for _ in range(5)]
     for f in range(19):
         t=f/18
@@ -133,7 +133,7 @@ else:
             raios=[(an,R*0+190*L*p,w*(1-np.clip((f-3)/6,0,1)*.6)) for an,L,w in RA]
         else: raios=[]
         esp=int(40*(1-t)) if f<=10 else 0
-        anel=((40+180*EASE((f-1)/6)),7*(1-(f-1)/6)+1,(f-1)/6) if 1<=f<=7 else None
+        anel=((70+230*EASE((f-1)/6)),15*(1-(f-1)/6)+2,(f-1)/6) if 1<=f<=7 else None   # anel grosso que afina
         las=[(an,d0+260*EASE(t*1.4),L*(1-t),w*(1-t*.8)) for an,d0,L,w in LAS] if 2<=f<=13 else []
         cres=[]
         if 1<=f<=8:
@@ -142,16 +142,16 @@ else:
         CU=[(0.0,1.0,48),(0.42,.66,30),(-0.36,.74,34),(1.0,.42,20),(-1.1,.38,18),(2.7,.26,14),(-2.6,.2,12)]
         cun=[(an,(200+60*max(0,f-1))*L*EASE(min(1,(f+1)/2)),w*max(0,1-f/6)) for an,L,w in CU] if f<=5 else []
         qu=[(an,d0+200*EASE(t*1.6),L*(1-t*.9),w) for an,d0,L,w in QU] if 2<=f<=9 else []
-        dis=((60,110,150,175,190)[f-1],.14,(0,0,0,.55,.8)[f-1]) if 1<=f<=5 else None
+        dis=((95,155,180,190)[f-1],.13,(0,.4,.72,.9)[f-1]) if 1<=f<=4 else None   # estoura grande e abre já no 2º desenho
         blo=[]
-        if 4<=f<=14:
+        if 3<=f<=12:
             for an,d0,sz,rot,vel,vida in BLO:
-                u=EASE(min(1,(f-4)/vida)); d=d0+vel*u; sz2=sz*max(0,1-(f-4)/vida)**1.1
+                u=EASE(min(1,(f-3)/vida)); d=d0+vel*u; sz2=sz*max(0,1-(f-3)/vida)**1.1
                 if sz2>1.2: blo.append((C+np.cos(an)*d,C+np.sin(an)*d,sz2,rot+f*.25*(30/sz),AZ if sz>14 else (CI if sz>6 else CL)))
         fum=[]
-        if 4<=f<=16:
+        if 4<=f<=12:
             for an,d0,fr,sd in FUM:
-                t4=(f-4)/12; fum.append((C+np.cos(an)*(d0+40*EASE(t4)),C+np.sin(an)*(d0+40*EASE(t4))-14*t4,fr*(.6+.6*EASE(t4*1.5)),t4**1.4,sd))
+                t4=(f-4)/8; fum.append((C+np.cos(an)*(d0+40*EASE(t4)),C+np.sin(an)*(d0+40*EASE(t4))-14*t4,fr*(.6+.6*EASE(t4*1.5)),t4**1.4,sd))
         img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),None,las,800+f,.0,cres,cun,qu,dis,blo,fum)
         if R<=0:
             img[...]=0 if not las else img

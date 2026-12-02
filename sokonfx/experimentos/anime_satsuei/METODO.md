@@ -257,3 +257,26 @@ Contra o defeito que sobrou na v13 ("anel e lascas geométricos, limpos demais")
 - Notas: 8, 8, 8, 8, 8 e **2**. O 2 foi o quadro 70, o fim da dissipação ("quase sem efeito, só um arco fino"). Sem ele, a média seria 8,0.
 - Nota: o banco profissional usa o quadro de maior efeito de cada GIF. Um quadro de fim de dissipação sempre perde nessa comparação.
 - Os 5 quadros de pico ficaram em 1º ou 2º lugar.
+
+### v15 e v16: o efeito no jogo, com o adversário à vista
+
+O juiz cego manda ignorar os personagens, então **não mede se o efeito esconde o lutador**. No cenário do jogo, a v14 cobria 95 a 98% do adversário nos quadros do domo, e ainda 47% no quadro 62. A fumaça parecia "pedras escuras" e o adversário não reagia ao golpe.
+
+**v15:**
+- domo menor e mais curto;
+- menos lascas, menores;
+- fumaça menor e mais clara;
+- o adversário recua (knockback) e fica por cima do estouro (85%) a partir do 3º desenho.
+
+**v16:** o estouro volta a ser grande, mas só por 2 desenhos, e abre já no 2º. O anel é grosso e afina. As lascas são maiores e saem de mais longe e mais rápido.
+
+| Rodada | Nossos | 3 melhores profissionais | Todos | Lugar (de 6) |
+|---|---|---|---|---|
+| m7 (v15) | 7,00 | **7,33** | 5,73 | 1, 3, 3, 2, 4, 2: **reprova** |
+| m8 (v16) | **7,00** | 6,89 | 6,13 | 1, 2, 1, 5, 2, 3: passa no limite |
+
+**Leitura:**
+- Liberar o adversário custa nota no juiz cego. Os 6 juízes da m7 deram o mesmo defeito: "anel fino, lascas esparsas, impacto sem peso".
+- A v16 recupera parte da nota. O defeito que sobra é o mesmo, mais fraco: "arcos de impacto finos", "some sem quebrar em pedaços".
+- A v14 continua mais forte no juiz (8,17), mas tapa o lutador.
+- A escolha entre o tamanho do acerto e enxergar o adversário é do dono, no vídeo.

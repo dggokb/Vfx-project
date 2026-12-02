@@ -680,3 +680,8 @@ embaixo.
 - **Quadro parado da v14 (rodada 24):** 7,00 contra 7,00, passa no limite.
   - 5 quadros tiraram 8 e ficaram em 1º ou 2º lugar.
   - O quadro de fim de dissipação tirou 2, porque o banco profissional só tem quadros de pico.
+- **v15 e v16 (o efeito no jogo):**
+  - **Pedido:** "Me diz vc, ficou bom?". Respondi que a v14 não estava pronta para o jogo: o domo tapa o adversário, a fumaça parece pedra e o adversário não reage.
+  - **v15** corrigiu os 3 pontos, mas reprovou no juiz de movimento: 7,00 contra 7,33 ("impacto sem peso").
+  - **v16:** estouro grande só por 2 desenhos, anel grosso, lascas maiores, adversário por cima a partir do 3º desenho, com recuo. Passou no limite: 7,00 contra 6,89.
+  - **O que falta:** o dono comparar v14 e v16 em vídeo e escolher entre um acerto maior e ver melhor o adversário.

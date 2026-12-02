@@ -1,8 +1,10 @@
-# Monta o poder v14: disparo próprio (boca6/), voo com a bola esticada (ki5/), negativo no contato, domo que racha em lascas 3-3-3 e fumaça chapada (imp7/).
-# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp7 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
+# Monta o poder v16: disparo (boca6/), voo com a bola esticada (ki5/), negativo no contato, estouro grande por 2 desenhos que abre,
+# anel grosso, lascas 3-3-3 e pouca fumaça (imp9/). O rival recua (knockback) e fica por cima do estouro (85%) a partir do 3º desenho.
+# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp9 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
+# A máscara do rival (arc/rival_mask.png) sai de GrabCut no cenário do jogo e não vai para o repositório.
 # Uso: python3 compoe_luz.py <saída> [<fundos> <quadros>]; FIXO=1 deixa o fundo parado (tiras de movimento).
 import numpy as np,cv2,os,shutil,sys
-S=os.environ.get('SOKON_SCRATCH','.')  # pasta com arc/fundo_largo.png (cenário do jogo, fora do repositório)
+S=os.environ.get('SOKON_SCRATCH','.')  # pasta com arc/fundo_largo.png e arc/rival_mask.png (cenário do jogo, fora do repositório)
 bg0=cv2.cvtColor(cv2.imread(S+'/arc/fundo_largo.png'),cv2.COLOR_BGR2RGB).astype(np.float32)
 H,W=bg0.shape[:2];yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 AZ=(90,150,255)
@@ -30,6 +32,11 @@ def cx_de(i):
     if t<TH: return 345+(840-345)*(t-T0)/(TH-T0)
     return 840
 BG_ORIG=bg0
+MK=cv2.imread(S+'/arc/rival_mask.png',0).astype(np.float32)/255
+LIMPO=cv2.cvtColor(cv2.inpaint(cv2.cvtColor(bg0.astype(np.uint8),cv2.COLOR_RGB2BGR),(cv2.dilate((MK>.5).astype(np.uint8),np.ones((9,9),np.uint8))*255),7,cv2.INPAINT_TELEA),cv2.COLOR_BGR2RGB).astype(np.float32)
+def rival_em(base,dx):                                       # cenário com o rival empurrado dx px para trás
+  M_=np.float32([[1,0,dx],[0,1,0]]);mk=cv2.warpAffine(MK,M_,(W,H))[...,None];rv=cv2.warpAffine(BG_ORIG,M_,(W,H))
+  return base*(1-mk)+rv*mk,mk
 MAO=(345,205);ALVO=(840,205);T0=6/24;TH=T0+.5;E=1.0;PAUSA=8/60;rs=np.random.default_rng(4)
 for i in (IDS if IDS else range(int(60*1.6))):
   if FUNDOS:
@@ -37,7 +44,10 @@ for i in (IDS if IDS else range(int(60*1.6))):
     tile=cv2.resize(tile,(H,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
     if os.environ.get('FIXO'): bg0=cv2.resize(tile,(W,H),interpolation=cv2.INTER_CUBIC)
     else: bg0=np.zeros_like(BG_ORIG);x0=int(max(0,min(W-H,cx_de(i)-H//2)));bg0[:,x0:x0+H]=tile
-  t=i/60;comp=bg0.copy()
+  t=i/60
+  dx=0 if (t<TH or FUNDOS) else (6 if t-TH<PAUSA else 6+8*min(1,(t-TH-PAUSA)/.2)*(1-max(0,(t-TH-PAUSA-.35)/.4)))
+  if not FUNDOS: bg0,MKA=rival_em(LIMPO,dx)
+  comp=bg0.copy()
   if t<T0+.08:                                   # disparo na mão
     f=int(t*24)
     if f<=6: luz(comp,*MAO,90,.25);cola(comp,*carrega('boca6',f,.95),MAO[0]+80,MAO[1])
@@ -50,8 +60,10 @@ for i in (IDS if IDS else range(int(60*1.6))):
   if t>=TH:
     te=t-TH;f=int((te-PAUSA)*24)+2 if te>PAUSA else (0 if te<3/60 else 1)
     if te<PAUSA+.15: sx,sy=rs.integers(-7,8),rs.integers(-3,4)
-    if f<=17:
-      luz(comp,*ALVO,190,.8*max(0,1-f/9));cola(comp,*carrega('imp7',max(q for q in IMPQ if q<=f),1.0),*ALVO)
+    if f<=13:
+      antes=comp.copy();luz(comp,*ALVO,190,.8*max(0,1-f/9));luz(antes,*ALVO,190,.8*max(0,1-f/9))
+      cola(comp,*carrega('imp9',max(q for q in IMPQ if q<=f),1.0),*ALVO)
+      if not FUNDOS and f>=2: comp=comp*(1-MKA*.85)+antes*MKA*.85          # estouro grande ATRÁS do rival
   if t>=TH and t-TH<3/60:                         # quadro de impacto em negativo (1 quadro a 24 q/s)
     comp=np.clip(comp,0,255); neg=255-comp; lum=neg.mean(-1,keepdims=True)
     comp=lum*np.array([.35,.55,1.0],np.float32)+np.clip(comp-200,0,55)*4.6

@@ -89,3 +89,13 @@ A v3 animada "perdeu completamente a referência", então recomecei pela imagem 
 - O erro é absoluto (L1), e não quadrático, para não borrar as pontas.
 - O ponto de partida são as peças laranja da aprovada, mais 12 espinhos medidos na grade 8x da imagem (as penas de cima e de baixo).
 - O resultado é `fora.json`. A comparação justa recorta o mesmo miolo do nosso render.
+
+## Camada de fora desenhada (dono: "não fazer mais como a imagem, só a parte de fora, ou seja, somente o laranja escuro")
+
+O `escuro.cjs` faz uma camada só: laranja-escuro (206,92,28), numa silhueta com corte duro. É desenhada, não copiada pixel a pixel:
+
+- a ponta da seta é um V (de 261 até 196, meia-altura 24);
+- a haste é fina e vai para trás até x=40;
+- são 6 espinhos de asa de cada lado, com a base escondida dentro do V e a ponta para trás e para fora.
+
+Cada espinho é um triângulo (`poly` n=3) posicionado pela ponta e pelo meio da base, com a meia-largura dada (função `esp`).

@@ -70,3 +70,13 @@ O dono achou o anel sem definição: a forma não se lia, a borda era mole e fal
 - cresce rápido e some de uma vez.
 
 As lâminas radiais do acerto caíram pela metade para não brigar com o anel.
+
+### Ideia do dono (02/12): só duas camadas
+
+O dono quer só duas camadas, uma escura e uma clara com brilho, para manter um estilo artístico próprio. O `duas.cjs` faz isso a partir do poder de seis camadas: `node duas.cjs poder_<el>.json saida.json`.
+
+- Ficam só a camada escura (a forma inteira, embaixo) e a clara (por cima).
+- A clara cresce um pouco (30%, ou 50% no raio), porque os tons do meio saíram.
+- O brilho é uma cópia somada e macia da clara: as mesmas partículas, por fora do corte, porque o corte apagaria o brilho da camada. A força do brilho é 0,16 no fogo e 0,24 nos outros.
+- No gelo, o reflexo dos espinhos ganha o brilho do próprio sprite.
+- O anel de choque fica com a borda escura e a clara (espessura 0,13) com brilho.

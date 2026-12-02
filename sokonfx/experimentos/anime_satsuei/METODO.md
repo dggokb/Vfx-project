@@ -76,6 +76,7 @@ O dono pediu "achar uma forma de validar se está profissional ou não". O teste
 | 2 | acerto direcional e assimétrico | 4,8 (o acerto novo tirou 6) | 7–8 |
 | 3 | bola com camada escura atrás, banco limpo | 5,2 | o melhor 7; metade de cima 5,3 |
 | 4 | estouro sem espinhos escuros, línguas irregulares | ~5 | o melhor 7 |
+| 5 | luz dominante: sem a faixa escura, borda laranja clara, núcleo branco maior, brilho forte | 5,75 (todos entre 5 e 6) | 8, 8, 7; metade de cima 7,7 |
 
 **Conclusão honesta: platô em cerca de 5/10.** O avaliador repete os mesmos defeitos:
 
@@ -85,3 +86,5 @@ O dono pediu "achar uma forma de validar se está profissional ou não". O teste
 - falta a diferença entre tons chapados nítidos e brilho.
 
 Os efeitos profissionais de 7 a 8 ficam acima do que esta geração procedural alcançou em 4 rodadas.
+
+Na rodada 5, mudar a hierarquia para luz dominante subiu a nota para 5,75, mas o avaliador passou a apontar o oposto: "o branco estourado ocupa a forma e os tons viram degradê". O equilíbrio entre tons chapados e brilho ainda não está certo, e a distância para os profissionais (7,7) continua em cerca de 2 pontos.

@@ -9,7 +9,7 @@ def ruido(n,s,seed):
     r=np.random.default_rng(seed).random((n//s+3,n//s+3)).astype(np.float32); return cv2.resize(r,(n+3*s,n+3*s),interpolation=cv2.INTER_CUBIC)
 R1=ruido(1100,40,5); R2=ruido(1100,14,6)
 def am(R,x,y): return cv2.remap(R,(x%1000).astype(np.float32),(y%1000).astype(np.float32),cv2.INTER_LINEAR)
-FOGO=[(120,10,12),(222,40,16),(255,112,22),(255,196,60),(255,250,226)]; LIMF=[.15,.29,.46,.64,.83]
+FOGO=[(255,96,20),(255,150,40),(255,206,90),(255,240,180),(255,255,248)]; LIMF=[.16,.27,.40,.52,.64]
 rng=np.random.default_rng(21)
 def espinhos(n,Lmin,Lmax,wmin,wmax,vies):
     E=[]
@@ -53,8 +53,8 @@ for f in quadros:
             lin=np.maximum(lin,np.where((Y<by)&(s<1),np.exp(-((X-cx)/np.maximum(w*(1-s)+.5,.5))**2),0))
         ml=lin>.5; img[ml&(img[...,3]==0),:3]=FOGO[1]; img[ml&(img[...,3]==0),3]=255
         mh=lin>.8; img[mh,:3]=FOGO[2]
-    glow=np.zeros((H,W,3),np.float32); q=(campo>LIMF[2]).astype(np.float32)
-    for rad,k,cor in [(6,.9,(255,200,110)),(20,.8,(255,130,40)),(60,.7,(255,80,20)),(130,.35,(255,60,20))]:
+    glow=np.zeros((H,W,3),np.float32); q=(campo>LIMF[1]).astype(np.float32)
+    for rad,k,cor in [(5,1.0,(255,230,160)),(16,1.0,(255,170,70)),(42,.9,(255,110,30)),(100,.6,(255,70,20))]:
         glow+=cv2.GaussianBlur(q,(0,0),rad)[...,None]*k*np.array(cor,np.float32)
     if 1<=f<=6:
         ra=50+(f-1)*40; esp=max(2.5,9-(f-1)*1.4)

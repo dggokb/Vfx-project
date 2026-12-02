@@ -17,8 +17,8 @@ def amostra(R,x,y):
     return cv2.remap(R,(x%(R.shape[1]-60)).astype(np.float32),(y%(R.shape[0]-60)).astype(np.float32),cv2.INTER_LINEAR)
 NF=8
 LINGUAS=[(0,460,52,0,8),(-.7,250,34,.3,22),(1.1,390,26,.6,10),(-1.9,330,18,.15,30),(1.9,170,24,.8,18),(-.3,180,40,.45,6),(.6,300,16,.9,26),(-2.6,140,12,.55,34)]
-PAL=[(150,14,10),(236,52,12),(255,128,24),(255,206,70),(255,250,222)]   # escuro, vermelho, laranja, amarelo, branco
-LIM=[.16,.30,.48,.66,.84]
+PAL=[(255,96,20),(255,150,40),(255,206,90),(255,240,180),(255,255,248)]   # escuro, vermelho, laranja, amarelo, branco
+LIM=[.16,.27,.40,.52,.64]
 ESC=(80,6,12)
 for f in range(NF):
     t=f/NF
@@ -46,7 +46,7 @@ for f in range(NF):
     campo=campo+0.045*(amostra(R2,X*1.3+t*420,Y*1.3)-.5)
     img=np.zeros((H,W,4),np.float32)
     atrasm=(cv2.dilate((campo>LIM[0]).astype(np.uint8),np.ones((9,9)))>0)&(campo<=LIM[0])&(xx<HX-10)
-    img[atrasm,:3]=ESC; img[atrasm,3]=255
+    pass
     for c,l in zip(PAL,LIM):
         m=campo>l
         img[m,:3]=c; img[m,3]=255
@@ -55,7 +55,7 @@ for f in range(NF):
     a=(campo>LIM[0]).astype(np.float32)
     quente=(campo>LIM[2]).astype(np.float32)
     glow=np.zeros((H,W,3),np.float32)
-    for r,k,cor in [(6,.7,(255,190,90)),(22,.6,(255,120,35)),(60,.45,(255,80,20))]:
+    for r,k,cor in [(5,1.0,(255,230,160)),(16,1.0,(255,170,70)),(42,.9,(255,110,30)),(100,.6,(255,70,20))]:
         g=cv2.GaussianBlur(quente,(0,0),r)[...,None]*k
         glow+=g*np.array(cor,np.float32)
     fag=np.zeros((H,W),np.float32)                  # fagulhas que ficam para trás

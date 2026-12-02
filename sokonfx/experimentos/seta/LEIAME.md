@@ -108,3 +108,4 @@ O dono pediu as pontas andando da direita para a esquerda, "tipo aura de Super S
 - **Correndo:** 10 espinhos de cada lado. Cada um nasce junto do V, cresce (seno do ciclo), escorre para trás com a base indo de x=220 a x=180, abre o ângulo e balança como cabelo ao vento (±5°, 2 vezes por ciclo). Depois some lá atrás.
 - As fases são espalhadas: sempre há espinhos nascendo e outros sumindo.
 - O loop dura 0,75 s, com 24 desenhos por segundo e emenda no início.
+- **Correção (dono: "não fazem o movimento da direita para a esquerda, você só ficou alternando o tamanho"):** agora são 7 espinhos de cada lado que andam de verdade. A base vai de x=224 a x=114, ou seja 110 px da imagem por ciclo, enquanto a asa abre de 5 para 14. O tamanho fica quase constante: só nasce nos primeiros 12% do caminho e some nos últimos 20%. A raiz parada ficou com um espinho só de cada lado.

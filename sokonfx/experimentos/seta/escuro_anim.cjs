@@ -13,17 +13,17 @@ function esp(ax,ay,bx,by,hw){const AX=X(ax),AY=Y(ay),BX=X(bx),BY=Y(by),H=Math.hy
 // fixos: ponta em V e haste
 esp(261,38,214,38,17.5);esp(40,38,214,38,6);
 // raiz das asas parada (curta): segura a massa e esconde os cantos do V
-for(const sg of [-1,1]){const y=d=>38+sg*d;esp(178,y(20),216,y(6),9);esp(186,y(14),212,y(5),8);esp(196,y(25),214,y(8),7);esp(170,y(10),206,y(5),7);}
+for(const sg of [-1,1]){const y=d=>38+sg*d;esp(192,y(17),218,y(6),8);}
 // espinhos que correm
 let sd=5;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
-const NS=10;
+const NS=7;
 for(const sg of [-1,1])for(let i=0;i<NS;i++){
-  const ph=i/NS+(rnd()-.5)*.06,Lmax=65+rnd()*28,tilt=12+rnd()*12,hw=7+rnd()*3,wph=rnd()*Math.PI*2;
+  const ph=i/NS+(rnd()-.5)*.05,Lmax=55+rnd()*25,tilt=14+rnd()*10,hw=8+rnd()*3,wph=rnd()*Math.PI*2;
   const Hm=Lmax*K,base=Hm/87,size=128*base,aspect=hw*K/(50.2*base);
   const xs=[],ys=[],sc=[],rs=[];
   for(let f=0;f<=NF;f++){const u=((f%NF)/NF+ph+1)%1;
-    const bxi=220-40*u,bdi=5+5*u;                                   // a base escorre ao longo da raiz da asa
-    const k=Math.pow(Math.sin(Math.PI*u),.7);                         // nasce, cresce, some
+    const bxi=224-110*u,bdi=5+9*u;                                  // a base ANDA da frente até bem atrás (direita para esquerda)
+    const k=u<.12?u/.12:u>.8?(1-u)/.2:1;                              // tamanho quase constante: só nasce e some nas pontas do caminho
     const ang=(tilt+6*u+5*Math.sin(2*Math.PI*(2*f/NF)+wph))*Math.PI/180;  // balança como cabelo ao vento e abre ao ir para trás
     const BX=X(bxi),BY=Y(38+sg*bdi),dx=-Math.cos(ang),dy=sg*Math.sin(ang),AX=BX+dx*Hm*k,AY=BY+dy*Hm*k;
     xs.push(AX+(BX-AX)*2/3);ys.push(AY+(BY-AY)*2/3);sc.push(Math.max(.001,k));rs.push(Math.atan2(AY-BY,AX-BX)*180/Math.PI+90)}

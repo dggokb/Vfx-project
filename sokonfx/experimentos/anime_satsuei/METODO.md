@@ -158,3 +158,25 @@ O nosso usava línguas largas de cor chapada, que é a gramática do fogo. Refiz
 **Nota:** 4,2 contra 7,2. O juiz chamou de "lens flare procedural". Um quadro profissional do mesmo GIF e do mesmo desenho tirou **9** na rodada 14 ("great glowing ki ball") e **5** nesta, onde aparecia ao lado dos nossos, que eram parecidos ("still radial lens-flare spikes").
 
 **Prova de que o juiz depende do contexto da grade:** a nota de um mesmo estilo cai quando ele se repete na grade. Com 12 quadros nossos do mesmo efeito em cada grade, o juiz sempre vai penalizar a repetição. Esse teste não consegue dar o selo de "profissional" a nenhum efeito nosso, por melhor que ele fique.
+
+### Rodadas 17 a 20: juiz corrigido (`validador/rodada_um.py`)
+
+**Correção do juiz:** cada grade passa a ter **1 quadro nosso e 7 profissionais** sorteados de um banco de 27. Cada grade vai para um subagente juiz separado, que não vê as outras grades. Assim o juiz não penaliza a repetição do nosso estilo. O nosso efeito fica sobre fundos tirados dos quadros profissionais.
+
+**Passa se:** a nossa média for maior ou igual à média dos 4 melhores profissionais de cada grade (a metade de cima).
+
+| Rodada | O que mudou | Nossos | Todos os profissionais | Metade de cima | Defeito que o juiz apontou |
+|---|---|---|---|---|---|
+| 17 | luz (rodada 16) | 6,17 | 6,21 | 7,04 | núcleo branco borrado, espinhos iguais |
+| 18 | crescentes direcionais no acerto | 6,33 | 5,90 | 6,96 | acerto cinza e branco, sem cor |
+| 19 | bola combinada (`combina.py`): línguas chapadas de `ki.py` por baixo e núcleo de luz por cima | 6,50 | 6,17 | 7,21 | "orbe genérico pequeno" |
+| 20 | núcleo com tom médio, raios com hierarquia (1 grosso, 3 finos), relâmpago principal grosso | 6,33 | 6,10 | 7,12 | núcleo "chapado", acerto monocromático |
+
+**Leitura:**
+- Com o juiz corrigido, o nosso efeito fica **na média dos profissionais ou acima dela** (6,2 a 6,5 contra 5,9 a 6,2).
+- Ainda fica **cerca de 0,7 abaixo da metade de cima**. Não passa.
+- Os defeitos apontados agora se repetem de rodada para rodada, em vez de oscilar:
+  - núcleo branco borrado, sem faixas de tom dentro;
+  - espinhos e raios de tamanho igual;
+  - acerto em cinza e branco, sem um miolo quente nem cor.
+- Melhor quadro nosso (nota 8): relâmpago bem ramificado, com camadas do miolo quente ao brilho.

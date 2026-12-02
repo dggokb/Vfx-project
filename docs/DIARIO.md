@@ -662,3 +662,7 @@ embaixo.
   - 7 rodadas do juiz cego, uma delas com o cenário escondido: o efeito ficou entre 4,6 e 5,4, contra 7 a 8 dos profissionais.
   - O juiz oscila entre pedidos opostos.
 - **O que falta:** o dono julgar em vídeo. O juiz automático não dá o selo de "profissional".
+- **Rodadas 17 a 20 (mesmo dia):**
+  - Corrigi o juiz: 1 quadro nosso por grade e um juiz por grade (`validador/rodada_um.py`).
+  - Com o juiz corrigido, o efeito ficou entre 6,2 e 6,5, na média dos profissionais (cerca de 6,1).
+  - Ainda está cerca de 0,7 abaixo da metade de cima (cerca de 7,1). Sigo ajustando o núcleo e a cor do acerto.

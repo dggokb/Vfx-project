@@ -6,7 +6,7 @@ import numpy as np, cv2, os, sys
 modo,out=sys.argv[1],sys.argv[2]; os.makedirs(out,exist_ok=True)
 SS=2
 BR,CL,CI,AZ=(255,255,255),(200,250,255),(80,210,255),(40,120,255)
-def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias):
+def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias,crescentes=()):
     rs=np.random.default_rng(seed)
     yy,xx=np.mgrid[0:H*SS,0:W*SS].astype(np.float32)/SS
     dx,dy=xx-CX,yy-CY; r=np.sqrt(dx*dx+dy*dy)+1e-3; a=np.arctan2(dy,dx)
@@ -15,14 +15,22 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias):
     # auréola de espinhos miúdos (cel ciano com ponta clara), sob o núcleo
     for _ in range(espinhos):
         an=rs.normal(np.pi,1.1) if rs.random()<atras_bias else rs.uniform(-np.pi,np.pi)
-        L=R*rs.uniform(.5,1.6)*(1.6 if abs(((an-np.pi+np.pi)%(2*np.pi))-np.pi)<.9 else 1.0)
+        L=R*(rs.uniform(1.3,2.2) if rs.random()<.2 else rs.uniform(.3,.9))*(1.6 if abs(((an-np.pi+np.pi)%(2*np.pi))-np.pi)<.9 else 1.0)
         w=R*rs.uniform(.10,.2)
         da=(a-an+np.pi)%(2*np.pi)-np.pi; u=np.clip((r-R*.8)/L,0,1)
         dist=np.abs(da)*r; m=(r>R*.5)&(r<R*.8+L)&(dist<w*(1-u)**1.2)&(np.abs(da)<1)
         pinta(m,AZ); pinta(m&(dist<w*.45*(1-u)**1.2),CI)
+    for (Ra,larg,ab,cor1,cor2,off) in crescentes:
+        cxr=CX-off; rr_=np.sqrt((xx-cxr)**2+((yy-CY)*1.15)**2); aa=np.arctan2(yy-CY,xx-cxr)
+        perf=np.clip(1-(aa/ab)**2,0,1)**.7; wv=larg*perf
+        m=(rr_>Ra-wv)&(rr_<Ra+wv*.35)&(np.abs(aa)<ab)
+        pinta(m,cor1); pinta(m&(rr_>Ra-wv*.25),cor2)
     # núcleo: branco redondo com fervura mínima + aro claro + aro ciano finos
     rr=r/(R*(1+.025*np.sin(a*9+seed)+.02*np.sin(a*4-seed)))
-    pinta(rr<1.22,CI); pinta(rr<1.1,CL); pinta(rr<1.0,BR)
+    pinta(rr<1.22,CI); pinta(rr<1.1,CL); pinta(rr<(0.62+0.06*np.sin(a*3+seed)),BR)
+    for j in range(2):
+        th=seed*1.3+j*np.pi; ang=(a-th+np.pi)%(2*np.pi)-np.pi
+        pinta((np.abs(rr-0.8)<0.055*(1-np.abs(ang)/1.2))&(np.abs(ang)<1.2),BR)
     # raios de luz retos e finos atravessando o núcleo
     for an,L,w in raios:
         ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy; pe=np.abs(-dx*uy+dy*ux)
@@ -39,7 +47,7 @@ def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias):
                 for _ in range(3): bd+=rs.uniform(-.8,.8); b=b+np.array([np.cos(bd),np.sin(bd)])*R*rs.uniform(.3,.5); bp.append(b.copy())
                 cv2.polylines(lay2,[(np.array(bp)*SS).astype(np.int32)],False,255,int(3*SS),cv2.LINE_AA); cv2.polylines(lay,[(np.array(bp)*SS).astype(np.int32)],False,255,int(1.2*SS),cv2.LINE_AA)
         P=(np.array(pts)*SS).astype(np.int32)
-        cv2.polylines(lay2,[P],False,255,int(5*SS),cv2.LINE_AA); cv2.polylines(lay,[P],False,255,int(2*SS),cv2.LINE_AA)
+        wb=(8,3.2) if k==0 else (4,1.4); cv2.polylines(lay2,[P],False,255,int(wb[0]*SS),cv2.LINE_AA); cv2.polylines(lay,[P],False,255,int(wb[1]*SS),cv2.LINE_AA)
     pinta((lay2>128)&(img[...,3]==0),CI); pinta(lay>128,BR)
     if anel:                                                   # anel de choque fino, afinando, quebrado
         Ra,larg,t=anel
@@ -63,7 +71,7 @@ if modo=='bola':
     W,H,CX,CY,R=420,280,290,140,30
     for f in range(6):
         rs=np.random.default_rng(70+f); base=rs.uniform(0,np.pi)
-        raios=[(base+i*np.pi/3+rs.normal(0,.12),R*rs.uniform(2.2,3.6),rs.uniform(2.,3.4)) for i in range(3)]
+        raios=[(base,R*4.2,5.0),(base+np.pi/2+rs.normal(0,.2),R*2.6,2.6),(base+rs.uniform(.6,1.0),R*1.8,1.6),(base-rs.uniform(.5,.9),R*1.5,1.3)]
         img,glow=desenha(W,H,CX,CY,R,raios,30,2,None,[],300+f,.7)
         # rastro: riscos de luz finos atrás (secundário)
         for k in range(6):
@@ -72,7 +80,7 @@ if modo=='bola':
         salva(img,glow,f)
 else:
     W=H=440; C=220; EASE=lambda x:1-2**(-10*x); rs=np.random.default_rng(5)
-    RA=[(0.0,1.0,4.2),(0.5,.8,3.4),(-0.45,.85,3.6),(1.35,.55,2.6),(-1.6,.5,2.4),(2.6,.4,2.)]   # raios: ângulo, compr. relativo, largura
+    RA=[(0.0,1.05,7.0),(0.32,.75,4.2),(-0.28,.85,5.0),(0.8,.5,2.4),(-0.95,.45,2.2),(2.9,.28,1.6),(0.12,.6,2.0)]   # raios: ângulo, compr. relativo, largura
     LAS=[(rs.normal(0,.6),rs.uniform(10,40),rs.uniform(18,40),rs.uniform(3,5)) for _ in range(16)]
     for f in range(19):
         t=f/18
@@ -84,7 +92,11 @@ else:
         esp=int(40*(1-t)) if f<=10 else 0
         anel=((40+180*EASE((f-1)/6)),7*(1-(f-1)/6)+1,(f-1)/6) if 1<=f<=7 else None
         las=[(an,d0+260*EASE(t*1.4),L*(1-t),w*(1-t*.8)) for an,d0,L,w in LAS] if 2<=f<=13 else []
-        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),anel,las,800+f,.0)
+        cres=[]
+        if 1<=f<=8:
+            t2=(f-1)/7; cres.append((40+150*EASE(t2*1.3),26*(1-t2)+3,1.25-.3*t2,(40,120,255),(110,215,255),40))
+            if f>=2: t3=(f-2)/7; cres.append((30+105*EASE(t3*1.3),18*(1-t3)+2,1.05,(40,120,255),(200,250,255),20))
+        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),None,las,800+f,.0,cres)
         if R<=0:
             img[...]=0 if not las else img
         glow*=1.4 if f<=2 else max(.3,1.1-f*.06)

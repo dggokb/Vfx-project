@@ -22,6 +22,17 @@ As fontes completas estão em `sokonfx/pesquisa_vfx_pro/01..06_*.md` (com links)
 - **O juiz automático oscila e reconhece o protótipo.** Use-o para pegar defeito grave, não para dar o selo de "profissional". Ver `sokonfx/experimentos/anime_satsuei/METODO.md`.
 - **Repositório público:** prévia com sprite, cenário do jogo ou quadro de terceiros não entra no commit, só fundo neutro.
 
+## 0c. Lições das rodadas 16 a 20 (gramática da luz)
+
+- **Energia é luz:** sem contorno escuro.
+- **Núcleo:** branco pequeno e redondo, com uma faixa de tom médio claro e um aro ciano fino. Crescentes internos dão a ideia de giro.
+- **Raios com hierarquia:** 1 grosso dominante e 2 ou 3 finos. Nunca todos iguais.
+- **Espinhos da auréola:** cerca de 20% longos e o resto curtos.
+- **Relâmpago:** o principal grosso, os galhos finos.
+- **Bola:** línguas chapadas azuis por baixo e o núcleo de luz por cima (`energia/combina.py`). Foi a melhor nota.
+- **Acerto:** direcional (leque de agulhas e crescentes abrindo para a frente). A estrela simétrica lê como "POW" ocidental.
+- **Defeito aberto:** acerto em cinza e branco, sem um miolo quente nem cor.
+
 ## 1. Anatomia de um efeito anime: o cel e o 撮影
 
 - **Cel:** a forma chapada.
@@ -206,6 +217,7 @@ O código está nas frentes 3 e 4.
 **C. Juiz cego:**
 - `validador/banco_pro.py` monta o banco de quadros profissionais (fica só no scratchpad, nunca no commit).
 - `rodada.py` monta grades com 12 nossos e 12 profissionais embaralhados. `rodada_fundos.py` faz o mesmo com o nosso efeito sobre fundos profissionais, para esconder o cenário do jogo; renderize antes com `energia/compoe.py <saída> <fundos> <quadros>`. Tudo no scratchpad.
+- **Use `rodada_um.py`** (desde a rodada 17): cada grade tem 1 quadro nosso e 7 profissionais sorteados, e cada grade vai para um subagente juiz separado. Com 12 nossos na mesma grade, o juiz penaliza a repetição: o mesmo quadro profissional tirou 9 numa grade e 5 noutra. As versões `rodada.py` e `rodada_fundos.py` ficaram só como histórico.
 - Um subagente independente dá nota de 1 a 10 mais o defeito; `placar.py` compara.
 - **Passa se a média nossa for maior ou igual à média da metade de cima dos profissionais.**
 - O juiz oscila de uma rodada para outra: usar os defeitos que se repetem, não um palpite isolado.

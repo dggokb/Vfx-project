@@ -265,6 +265,9 @@ Pesquisa por trás: `sokonfx/pesquisa_vfx_pro/07_forma.md`, `08_animacao.md`, `0
 - F5. Fumaça: círculos de tamanhos variados, a grande engolindo a pequena, poucas bolas. Muitas bolas do mesmo tamanho leem como "cacho de uva".
 - F6. Quadro de impacto em tinta: fundo preto, linhas de velocidade irregulares saindo do acerto, rival posterizado (só as luzes em branco, para a pose ler) e efeito em branco puro. Estrela branca sobre cinza chapado lê como placeholder.
 
+- F7. A lâmina ou feixe (`10_feixe.md`) tem raiz pinçada, barriga, cabeça maior e ponta. As bordas de cima e de baixo têm ruído próprio. Por dentro vão 3 ou 4 faixas cel com núcleo branco ondulado fora do centro, e riscos que deslizam para frente. No fim, a casca encolhe rápido e o corpo racha em 3 a 6 pedaços desiguais com o arco invertido. Bordas paralelas mais um degradê leem como "barra" ou "retângulo".
+- F8. **Nada encosta na borda do cel.** Teste: a coluna e a linha da borda do alfa devem estar vazias em todo tick. Uma ponta cortada pela borda vira uma "barra chapada", foi o erro da v24.
+
 **Animação: o que tem que acontecer no tempo**
 - A1. O efeito anima **dentro** da pausa do acerto: só os lutadores congelam. Teste: `segurado` ≤ 0,06.
 - A2. Nenhum desenho repete nem só escala. Os raios e o leque ganham **ângulos novos** a cada desenho. Erro da v20: o leque fixo, só crescendo, lia como "quadros 3 e 4 iguais".
@@ -280,5 +283,5 @@ Pesquisa por trás: `sokonfx/pesquisa_vfx_pro/07_forma.md`, `08_animacao.md`, `0
 - **Ruído:** a mesma v23 tirou 5,67 numa rodada e 4,83 na outra, e os profissionais variaram de 6,46 a 7,29. Uma mudança só conta se ganhar da versão anterior **na mesma grade** em 2 rodadas seguidas.
 - **Placar até a v24** (tabela em `METODO.md`):
   - nossos de 5 a 6, profissionais de 6,5 a 7, os 2 melhores por grade de 7,5 a 8,4;
-  - a única mudança que ganhou na mesma grade foi o quadro de impacto em tinta (F6);
-  - defeito que mais volta: o feixe reto e chapado depois do clarão.
+  - mudanças que ganharam na mesma grade: o quadro de impacto em tinta (F6) e a ponta sem corte (F8);
+  - nas rodadas j9 e j10, nossos 5,7 a 5,8 contra profissionais 5,9 a 6,2 (os 2 melhores por grade, 6,9 a 7,5).

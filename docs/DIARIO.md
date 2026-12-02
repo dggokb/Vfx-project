@@ -695,3 +695,8 @@ embaixo.
   - **Placar:** de 7 versões, o vfx subiu de cerca de 5,2 para uma faixa de 5 a 6. Os profissionais ficam em 6,5 a 7, ainda não passa. O juiz oscila cerca de ±0,8 por rodada.
   - **Única mudança que ganhou na mesma grade:** o quadro de impacto em tinta (v23).
   - **Próximo alvo:** o feixe reto e chapado depois do clarão. O olho do dono no vídeo continua sendo o juiz final.
+- **v25 e v26:**
+  - **v25:** o "feixe chapado" era a ponta do golpe cortada reta na borda do cel. Corrigido com o cel de 600 px.
+  - **v26:** a lâmina foi refeita pela pesquisa nova de feixe (`10_feixe.md`).
+  - **Placar:** nossos 5,7 a 5,8 contra profissionais 5,9 a 6,2 na média, e 6,9 a 7,5 nos 2 melhores por grade.
+  - As duas últimas versões empataram entre si. Falta o olho do dono no vídeo.

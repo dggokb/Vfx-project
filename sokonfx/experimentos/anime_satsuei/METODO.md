@@ -311,6 +311,8 @@ O dono disse: "melhorou na cor e brilho, mas animação e formato ainda estão l
 | j6 | v22 contra v21 | 5,00 / 5,83 | 5,17 / 6,33 | 6,46 | 7,75 |
 | j7 | v23 contra v22 | **5,67** / 6,67 | 5,17 / 7,00 | 6,92 | 8,08 |
 | j8 | v24 contra v23 | 4,83 / 6,00 | 4,83 / 6,33 | 6,58 | 7,50 |
+| j9 | v25 contra v24 | **5,83** / **6,83** | 5,67 / 6,17 | 5,92 | 6,92 |
+| j10 | v26 contra v25 | 5,67 / 6,50 | 5,67 / 6,67 | 6,17 | 7,50 |
 
 **O que entrou em cada versão** (gerador `energia/acerto.py`, montagem `energia/compoe_luz.py`):
 - **v18:** o acerto anima dentro da pausa (`segurado` caiu para 0,05). Antes, congelado, dava 0,11.
@@ -320,14 +322,27 @@ O dono disse: "melhorou na cor e brilho, mas animação e formato ainda estão l
 - **v22:** crescente com borda dura em 3 tons, quebra progressiva e passa atrás do rival a partir do 3º desenho.
 - **v23:** quadro de impacto em tinta, com linhas de velocidade e o rival posterizado. Foi a **única mudança que ganhou na mesma grade**: 3 vitórias e 3 empates, e todos os juízes disseram "o quadro de mangá funciona".
 - **v24:** o núcleo racha em cunhas que voam, em vez de desbotar; brilho largo só na pausa.
+- **v25:** havia um **erro**: a ponta do golpe passava da borda do cel de 440 px e era cortada reta. Era isso o "retângulo branco duro" e o "feixe chapado" dos juízes.
+  - Agora o cel tem 600 px e a ponta mais longa é limitada, então afina dentro do quadro.
+  - Ganhou 1 grade e empatou 5. A queixa do retângulo sumiu.
+- **v26:** a lâmina que atravessa virou um elemento próprio, pela pesquisa `sokonfx/pesquisa_vfx_pro/10_feixe.md`:
+  - largura variável e bordas independentes que fervem;
+  - 4 faixas cel e núcleo ondulado fora do centro;
+  - riscos deslizando;
+  - fim com cauda que solta e corpo que racha;
+  - atrás do rival a partir do 2º desenho.
+  - Empatou com a v25 nas 6 grades.
 
 **Leitura:**
 - **Ruído:** a mesma v23 tirou 5,67 na j7 e 4,83 na j8. A mesma v20 tirou 6,17 e 5,83.
   - Com esse ruído (cerca de ±0,8), mudança pequena não aparece. Só conta o que ganha **na mesma grade**.
-- **Placar:** subimos de cerca de 5,2 para uma faixa de 5 a 6. Os profissionais ficam em 6,5 a 7, e os 2 melhores de cada grade em 7,5 a 8,4.
+- **Placar:** subimos de cerca de 5,2 para uma faixa de 5 a 6 (5,67 a 5,83 na v25 e na v26). Na j9 e na j10 a distância para a média dos profissionais caiu para 0,1 a 0,5. Os profissionais variam de 5,9 a 7,3 conforme a rodada, e os 2 melhores de cada grade de 6,9 a 8,4.
   - Ainda não passa.
-- **Defeito que mais se repete agora:** o **feixe** logo depois do clarão, "retângulo chapado", "linha fina e reta que não muda".
-  - Esse é o próximo alvo, e ele está no disparo e na bola (`luz.py`/`ki5`), não no acerto.
+- **Defeito do feixe:** a queixa do feixe logo depois do clarão ("retângulo chapado") era a ponta cortada na borda do cel, corrigida na v25.
+- **O que sobra na v26**, espalhado e sem um defeito dominante:
+  - "dissipação em bolinhas genéricas";
+  - "desenhos 3 e 4 parecidos";
+  - "cobre o tronco".
 - **Mancha azul:** a queixa da "mancha azul macia que só desbota" caiu na v24 (o núcleo racha), mas ainda aparece.
 - **Medidas no trecho do acerto, v24:**
   - `muda_forma`: 0,79 (profissional de 0,50 a 0,76);

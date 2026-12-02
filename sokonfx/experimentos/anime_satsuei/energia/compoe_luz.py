@@ -1,8 +1,8 @@
-# Monta o poder v24: disparo (boca6/), voo com a bola esticada (ki5/), quadro de impacto em tinta (fundo preto com linhas de
-# velocidade, rival posterizado, efeito branco) e o acerto com relógio próprio de 60 q/s (imp16/, gerado por acerto.py) que ANIMA
-# dentro da pausa: estrela na frente durante a pausa, depois a massa (que racha em cunhas) e a onda vão para trás do rival (85%);
-# faíscas, raios e lascas ficam na frente.
-# Gerar antes: python3 luz.py boca boca6 ; python3 acerto.py imp16 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
+# Monta o poder v26: disparo (boca6/), voo com a bola esticada (ki5/), quadro de impacto em tinta (fundo preto com linhas de
+# velocidade, rival posterizado, efeito branco) e o acerto com relógio próprio de 60 q/s (imp18/, gerado por acerto.py) que ANIMA
+# dentro da pausa: estrela e lâmina na frente no 1º desenho; depois a lâmina, a massa (que racha em cunhas) e a onda vão para
+# trás do rival (85%); faíscas, raios e lascas ficam na frente. O cel do acerto tem 600 px (a ponta afina dentro do quadro).
+# Gerar antes: python3 luz.py boca boca6 ; python3 acerto.py imp18 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
 # A máscara do rival (arc/rival_mask.png) sai de GrabCut no cenário do jogo e não vai para o repositório.
 # Uso: python3 compoe_luz.py <saída> [<fundos> <quadros>]; FIXO=1 deixa o fundo parado (tiras de movimento).
 import numpy as np,cv2,os,shutil,sys
@@ -64,11 +64,11 @@ for i in (IDS if IDS else range(int(60*2.2))):
     if te<PAUSA+.15: sx,sy=rs.integers(-7,8),rs.integers(-3,4)
     if tk<=84:
       f=tk/2.5;antes=comp.copy();luz(comp,*ALVO,190,.8*max(0,1-f/9));luz(antes,*ALVO,190,.8*max(0,1-f/9))
-      sem_fx=comp.copy();cola(comp,*carrega('imp16',tk,1.0),*ALVO)
+      sem_fx=comp.copy();cola(comp,*carrega('imp18',tk,1.0),*ALVO)
       if not FUNDOS and tk>=5: comp=comp*(1-MKA*.85)+antes*MKA*.85          # massa do estouro ATRÁS do rival a partir do 3º desenho
-      cel_,gl_=np.load(f'imp16/celf_{tk}.npy'),np.load(f'imp16/glowf_{tk}.npy');cola(comp,cel_,gl_,*ALVO)   # faísca, arcos e lascas NA FRENTE
+      cel_,gl_=np.load(f'imp18/celf_{tk}.npy'),np.load(f'imp18/glowf_{tk}.npy');cola(comp,cel_,gl_,*ALVO)   # faísca, arcos e lascas NA FRENTE
   if t>=TH and t-TH<3/60:                         # quadro de impacto em negativo (1 quadro a 24 q/s)
-    comp=np.clip(comp,0,255); fx=np.zeros((H,W,1),bool);al_=np.maximum.reduce([np.load(f'imp16/{c}_{k}.npy')[...,3] for c in ('celf','cel') for k in (0,2)])>60;hh,ww=al_.shape;x_,y_=int(ALVO[0]-ww/2),int(ALVO[1]-hh/2);fx[max(0,y_):y_+hh,max(0,x_):min(W,x_+ww),0]=al_[max(0,-y_):,:min(W,x_+ww)-x_]   # quadro de impacto P&B: tudo vira silhueta escura, SÓ o efeito fica branco
+    comp=np.clip(comp,0,255); fx=np.zeros((H,W,1),bool);al_=np.maximum.reduce([np.load(f'imp18/{c}_{k}.npy')[...,3] for c in ('celf','cel') for k in (0,2)])>60;hh,ww=al_.shape;x_,y_=int(ALVO[0]-ww/2),int(ALVO[1]-hh/2);ya,yb,xa,xb=max(0,y_),min(H,y_+hh),max(0,x_),min(W,x_+ww);fx[ya:yb,xa:xb,0]=al_[ya-y_:yb-y_,xa-x_:xb-x_]   # quadro de impacto P&B: tudo vira silhueta escura, SÓ o efeito fica branco
     # v23: quadro de impacto em tinta (mangá): fundo preto com linhas de velocidade finas e irregulares saindo do acerto,
     # rival em silhueta preta com contorno branco (lê a pose no quadro mais forte), efeito em branco puro
     rl=np.random.default_rng(int(t*1000)%97); lin=np.zeros((H,W),np.uint8)

@@ -1,5 +1,5 @@
-# Acerto v24 (acerto7): núcleo racha em cunhas que voam (não desbota); brilho largo só na pausa. cada camada no seu relógio, forma desenhada (não escalada), lascas como sólidos 3D.
-# Saída: cel RGBA + brilho por TICK de 60 q/s depois do contato (t=0..T), camada de trás (cel_/glow_) e da frente (celf_/glowf_). Uso: python3 acerto.py imp16
+# Acerto v26 (acerto9): lâmina própria que atravessa (10_feixe.md); tela 600 sem corte da ponta; núcleo racha em cunhas que voam (não desbota); brilho largo só na pausa. cada camada no seu relógio, forma desenhada (não escalada), lascas como sólidos 3D.
+# Saída: cel RGBA + brilho por TICK de 60 q/s depois do contato (t=0..T), camada de trás (cel_/glow_) e da frente (celf_/glowf_). Uso: python3 acerto.py imp18
 # Regras (sokonfx/pesquisa_vfx_pro/07_forma.md e 08_animacao.md):
 #  - o efeito NÃO congela no hitstop: o estouro acontece dentro dele (3 desenhos em 1s), depois "hold vivo" A/B
 #  - núcleo muda de família: espinhos -> espinho+lóbulo -> redondo com furos radiais -> pedaços -> grãos; cor esfria em patamares
@@ -12,7 +12,7 @@
 import numpy as np, cv2, os, sys
 from scipy.spatial import ConvexHull
 out=sys.argv[1]; os.makedirs(out,exist_ok=True)
-W=H=440; C=220; SS=3
+W=H=600; C=300; SS=3                      # v25: tela maior: a ponta do golpe afina DENTRO do quadro (antes era cortada reta = 'retângulo')
 BR,CL,CI,AZ=(255,255,255),(200,250,255),(80,210,255),(40,120,255)
 FR1,FR2=(45,95,215),(55,80,170)            # azul esfriando (patamares)
 FUE,FUC=(120,150,205),(190,212,245)        # fumaça clara (vapor de ki), não pedra
@@ -25,8 +25,8 @@ class Burst:
     def __init__(s,seed):
         r=np.random.default_rng(seed); n=int(r.integers(7,11))
         base=np.linspace(-np.pi,np.pi,n,endpoint=False)+r.uniform(-.4,.4,n)*(2*np.pi/n)    # ângulos irregulares (±40% do passo)
-        L=r.pareto(2.2,n)+.55; L/=L.mean(); L[np.argmin(np.abs(np.angle(np.exp(1j*base))))]*=1.6   # cauda longa; a ponta do golpe é a maior
-        s.th=base; s.L=L*(1+.7*np.cos(base))*np.where(np.cos(base)<-.3,.55,1); s.hw=r.uniform(.16,.3,n)   # o choque atravessa: massa para TRÁS do alvo (+x)
+        L=r.pareto(2.2,n)+.55; L/=L.mean(); L[np.argmin(np.abs(np.angle(np.exp(1j*base))))]*=1.15   # cauda longa; a ponta do golpe é a maior
+        s.th=base; s.L=np.minimum(L*(1+.45*np.cos(base))*np.where(np.cos(base)<-.3,.55,1),2.3); s.hw=r.uniform(.16,.3,n)   # o choque atravessa: massa para TRÁS do alvo (+x)
         s.frio=np.argsort(-np.cos(base))[::-1]                                             # ordem em que arredondam: lado oposto ao golpe primeiro
         s.sd=r.uniform(0,6.28)
     def r_de(s,a,Rb,Ls,rho,k):
@@ -88,6 +88,47 @@ def nucleo(t):
     elif tom=='g': cam=[(ext,FR2),(massa_burst(B,Rb*.82,Ls*.4,rho,sd+1,dx+5,.95)&ext,FR1)]
     else:          cam=[(ext,FR2)]
     if rc: cam=racha(cam,np.random.default_rng(sd+40),*rc,dx)
+    return cam
+
+# ---------- lâmina que atravessa (v26, sokonfx/pesquisa_vfx_pro/10_feixe.md) ----------
+# largura variável (raiz pinçada, barriga, cabeça maior, ponta), bordas de cima e de baixo independentes que fervem a cada
+# desenho, 4 faixas cel com núcleo branco ondulado fora do centro, riscos que deslizam para frente; no fim a casca encolhe
+# rápido, a cauda solta e o corpo racha em 3-5 pedaços desiguais com arco invertido que vivem 3-4 desenhos
+def ruido1d(rng,n,k=7):
+    return np.interp(np.linspace(0,1,n),np.linspace(0,1,k),rng.uniform(-1,1,k))
+def perfil(sv):
+    raiz=.5+.5*np.clip(sv/.18,0,1); cab=1+.35*np.exp(-((sv-.72)/.12)**2); ponta=np.clip((1-sv)/.22,0,1)**.8
+    return raiz*cab*ponta
+def faixa_poli(m,x0,Lb,sv,yc,wt,wb):
+    xs=x0+sv*Lb; top=np.stack([xs,yc-wt],1); bot=np.stack([xs,yc+wb],1)[::-1]; poli(m,np.vstack([top,bot]))
+def lamina(t):
+    if t>=18: return []
+    d=int(t/2.5); rng=np.random.default_rng(500+d); n=160; sv=np.linspace(0,1,n)
+    x0=C+8; Lb=[205,245,250,240,235,230,225,220][d]; W0=[17,22,20,15,11,9,7,6][d]*(1+.12*rng.uniform(-1,1))
+    arco=(1 if d%2 else -1)*rng.uniform(4,9); yc=C+arco*np.sin(np.pi*sv)
+    onda=.10*np.sin(2*np.pi*(sv/.2-d*.35))
+    w=W0*perfil(sv)
+    cauda=[0,0,0,.12,.25,.38,.5,.6][d]; w=w*np.clip((sv-cauda)/.05,0,1)
+    segs=[(0,1)]
+    if d>=4:
+        cortes=np.sort(rng.uniform(cauda+.05,.95,[2,3,4,4][d-4])); b=np.r_[cauda,cortes,1]; segs=[(b[k],b[k+1]-.03) for k in range(len(b)-1)]
+    bandas=[(AZ,1.0,.10,0),(CI,.78,.12,0),(CL,.5,.16,.08),(BR,.24,.22,.12)]
+    if d>=2: bandas=[(AZ,[1,1,.8,.7,.6,.6][d-2],.14,0),(CI,.7,.14,0),(CL,.42,.18,.08),(BR,.2,.24,.12)][:4 if d<4 else 3]
+    ms={c:np.zeros((H*SS,W*SS),np.uint8) for c,_,_,_ in bandas}
+    for si,(a0,a1) in enumerate(segs):
+        if a1-a0<.04: continue
+        sel=(sv>=a0)&(sv<=a1); u=(sv[sel]-a0)/(a1-a0); afina=np.sin(np.pi*u)**.6 if len(segs)>1 else 1
+        dx_=(d-3)*9*(1+si*.3) if d>=4 else 0; dy_=((-1)**si)*(d-3)*3 if d>=4 else 0
+        for c,esc,amp,off in bandas:
+            wt=w[sel]*esc*afina*(1+amp*ruido1d(rng,sel.sum())+onda[sel]); wb=w[sel]*esc*afina*(1+amp*ruido1d(rng,sel.sum())-onda[sel])
+            faixa_poli(ms[c],x0+dx_,Lb,sv[sel],yc[sel]+dy_-off*w[sel]*np.sin(sv[sel]*9+d),np.maximum(wt,0),np.maximum(wb,0))
+    corpo=ms[bandas[0][0]]>127; cam=[(corpo,bandas[0][0])]+[(ms[c]>127,c) for c,_,_,_ in bandas[1:]]
+    if d<4:                                                                          # riscos deslizando (lentes finas)
+        r=np.zeros_like(ms[AZ])
+        for k,(b0,o) in enumerate([(.1,-.35),(.38,.3),(.62,-.15),(.85,.4)]):
+            sc=(b0+d*.09)%1; ln=.12+.05*k%3; uu=np.linspace(0,1,20); ss=np.clip(sc+uu*ln,0,1); i_=np.clip((ss*(n-1)).astype(int),0,n-1)
+            e=1.4*np.sin(np.pi*uu)+.2; faixa_poli(r,x0,Lb,ss,yc[i_]+o*w[i_],e,e)
+        cam.append(((r>127)&corpo,FR1))
     return cam
 
 # ---------- raios retos ----------
@@ -228,8 +269,9 @@ def brilho(a,corpo,t):
         glow+=cv2.GaussianBlur(src,(0,0),rad)[...,None]*k*np.array(cor,np.float32)
     return glow*(1.35 if t<6 else (1.0 if t<20 else max(.35,1-(t-20)/60)))
 for t in range(T_FIM+1):
-    nu=nucleo(t); ar=arcos(t); tras=nu if t>=5 else []; frente=([] if t>=5 else nu)+([] if t>=6 else ar)+raios(t)+lascas(t)+faiscas(t); fum=fumaca(t)
-    atras=ar if t>=6 else []                                                    # v22: a onda passa ATRÁS do rival a partir do 3º desenho (atravessou)   # estrela do acerto NA FRENTE durante a pausa; depois a massa vai para trás do rival
+    nu=nucleo(t); a_=arcos(t); lm=lamina(t); ar=a_+lm                         # arcos e lâmina: brilho curto, borda dura
+    tras=nu if t>=5 else []; frente=([] if t>=5 else nu)+(lm if t<3 else [])+([] if t>=6 else a_)+raios(t)+lascas(t)+faiscas(t); fum=fumaca(t)
+    atras=(a_ if t>=6 else [])+(lm if t>=3 else [])                            # lâmina ATRÁS do rival a partir do 2º desenho; onda a partir do 3º
     sem_ar=[c for c in frente if not any(c is x for x in ar)]
     for nome,cams,luzes,arc in [('',fum+tras+atras,tras,atras),('f',frente,sem_ar,[c for c in frente if any(c is x for x in ar)])]:
         a=cv2.resize(pinta(cams),(W,H),interpolation=cv2.INTER_AREA)

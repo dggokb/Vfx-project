@@ -76,6 +76,7 @@ O dono pediu "achar uma forma de validar se está profissional ou não". O teste
 | 2 | acerto direcional e assimétrico | 4,8 (o acerto novo tirou 6) | 7–8 |
 | 3 | bola com camada escura atrás, banco limpo | 5,2 | o melhor 7; metade de cima 5,3 |
 | 4 | estouro sem espinhos escuros, línguas irregulares | ~5 | o melhor 7 |
+| 6 | equilíbrio: núcleo branco menor, faixas chapadas nítidas, brilho só por fora | 5,5 (de 4 a 6) | metade de cima 8,0 |
 | 5 | luz dominante: sem a faixa escura, borda laranja clara, núcleo branco maior, brilho forte | 5,75 (todos entre 5 e 6) | 8, 8, 7; metade de cima 7,7 |
 
 **Conclusão honesta: platô em cerca de 5/10.** O avaliador repete os mesmos defeitos:
@@ -88,3 +89,5 @@ O dono pediu "achar uma forma de validar se está profissional ou não". O teste
 Os efeitos profissionais de 7 a 8 ficam acima do que esta geração procedural alcançou em 4 rodadas.
 
 Na rodada 5, mudar a hierarquia para luz dominante subiu a nota para 5,75, mas o avaliador passou a apontar o oposto: "o branco estourado ocupa a forma e os tons viram degradê". O equilíbrio entre tons chapados e brilho ainda não está certo, e a distância para os profissionais (7,7) continua em cerca de 2 pontos.
+
+**Depois de 6 rodadas, o platô se confirma:** a geração procedural fica entre 5 e 6 e o profissional entre 7 e 8, seja qual for o ajuste. O que falta é desenho: formas com intenção, espessura variada, ritmo e assimetria pensados. Ajustar parâmetros num campo de ruído não chega lá.

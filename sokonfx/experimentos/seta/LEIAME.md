@@ -99,3 +99,12 @@ O `escuro.cjs` faz uma camada só: laranja-escuro (206,92,28), numa silhueta com
 - são 6 espinhos de asa de cada lado, com a base escondida dentro do V e a ponta para trás e para fora.
 
 Cada espinho é um triângulo (`poly` n=3) posicionado pela ponta e pelo meio da base, com a meia-largura dada (função `esp`).
+
+### Camada de fora animada (`escuro_anim.cjs`)
+
+O dono pediu as pontas andando da direita para a esquerda, "tipo aura de Super Saiyajin ou cabelo ao vento dos Cavaleiros do Zodíaco".
+
+- **Parado:** a ponta em V (de 261 até 214, meia-altura 17,5), a haste e uma raiz curta das asas (4 espinhos de cada lado), que segura a massa e esconde os cantos do V.
+- **Correndo:** 10 espinhos de cada lado. Cada um nasce junto do V, cresce (seno do ciclo), escorre para trás com a base indo de x=220 a x=180, abre o ângulo e balança como cabelo ao vento (±5°, 2 vezes por ciclo). Depois some lá atrás.
+- As fases são espalhadas: sempre há espinhos nascendo e outros sumindo.
+- O loop dura 0,75 s, com 24 desenhos por segundo e emenda no início.

@@ -1,0 +1,46 @@
+# Efeito de ANIME gerado por código: forma 2D + tons chapados + composição (撮影) (02/12)
+
+O dono rejeitou o 3D toon ("é anime, não é toon"). A diferença:
+
+- **Toon** é sombra em faixas sobre volume 3D, com contorno: cara de desenho animado.
+- **Anime digital** é a célula de efeito desenhada (forma 2D, de 2 a 4 tons chapados, sem linha) mais o 撮影 (satsuei, a composição): brilho com queda de luz, luz que envolve o personagem, fagulhas, névoa e correção de cor.
+
+## Fonte
+
+Junpei Takatsu, compositor de anime, em "[Anime Compositing] Torch Flame" ([note.com](https://note.com/taka2composite/n/n2021970f01ce?hl=en)). A chama dele é feita assim:
+
+1. Um círculo recebe um borrão direcional e vira uma chama triangular.
+2. O "Rough Edges" (nitidez 10) dá a borda de ilustração.
+3. Duas ondulações deformam a forma: uma senoidal grande e uma de ruído pequena, ligadas entre si (velocidade × 0,8).
+4. O "Posterize Time" baixa a taxa de quadros para dar cara de anime.
+5. A cor vem de duas cópias com preenchimentos diferentes (F6A70E e F6550E).
+
+Por cima entra a composição:
+
+- brilho de emissão com queda de luz (lei do inverso do quadrado);
+- LightWrap no personagem;
+- fagulhas em modo "Lighten", "para não estourar";
+- névoa, correção de cor e vinheta.
+
+## A receita em Python (`bola_fogo.py`: numpy + OpenCV, sem 3D)
+
+1. **Campo de forma:**
+   - A cabeça tem raio irregular, que ferve com o ruído pelo ângulo. É alongada para trás (÷1,9) e achatada na frente (÷0,95).
+   - A cauda são 7 línguas: fitas gaussianas, cada uma na sua curva ondulada. A largura cai até a ponta, e o comprimento respira ±18% por ciclo.
+2. **Ondulação:** um deslocamento de ruído que corre para trás, maior quanto mais atrás.
+3. **Borda de ilustração:** um borrão de 1,6 px no campo e mais um ruído médio (±0,045) antes do limiar, para ter recortes grandes e limpos, sem grão.
+4. **Tons:** 5 limiares do mesmo campo (0,16 / 0,30 / 0,48 / 0,66 / 0,84) dão formas aninhadas, com corte seco: vermelho-escuro, vermelho, laranja, amarelo e branco. O branco fica no núcleo, na frente.
+5. **Composição:**
+   - O brilho tem 3 raios (8, 24 e 64 px) sobre a parte quente, somados ao fundo.
+   - As fagulhas (riscos curtos) ficam para trás, em "lighten".
+6. **Tempo:** 8 desenhos em loop a 12 por segundo (de 2 em 2).
+
+`prev_0.png` a `prev_7.png` são os 8 desenhos sobre o cinza.
+
+## Próximos
+
+O mesmo método faz o resto do poder:
+
+- **Disparo:** estouro com as línguas radiais.
+- **Acerto:** um anel, línguas para todos os lados e clarão.
+- **Fumaça de anime:** as bolas viram formas de tinta com 2 tons.

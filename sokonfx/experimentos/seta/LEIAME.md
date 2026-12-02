@@ -52,3 +52,15 @@ A forma aprovada é a `seta_ajustada.json`. O `anima.cjs` faz dela um loop de vo
 - **Cabeça branca:** escala de 0,96 a 1,04.
 - **Opacidade:** tremula um pouco em todas as peças.
 - `quadros.cjs` tira os quadros com fundo transparente: `node quadros.cjs seta_voo.json 60 pasta`.
+
+## Animação v2 (o dono achou a v1 "muito simples e amador")
+
+A v1 só pulsava as peças paradas. A v2 (`anima2.cjs`) mantém a forma aprovada como base e põe movimento de VFX de jogo por cima:
+
+- **Fluxo das asas:** lâminas laranja nascem na frente das asas e escorrem para trás abrindo, afinando e sumindo. Ficam por baixo da forma, então parecem sair de dentro dela.
+- **Riscos de velocidade:** brancos e laranja correm para trás pelo raio.
+- **Brasas e faíscas:** se soltam, freiam com turbulência e ficam para trás.
+- **Cabeça e farpas brancas:** trocam de desenho a 12 por segundo.
+- **Brilho da cabeça:** pulsa.
+
+`voa.cjs` faz a flecha andar de verdade numa comp em escala de jogo (4000x1467, que reduzida dá 1200 de largura). As partículas nascem no mundo e ficam para trás como rastro. `cena.cjs` renderiza sobre o fundo do cenário.

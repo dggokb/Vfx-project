@@ -76,6 +76,7 @@ O dono pediu "achar uma forma de validar se está profissional ou não". O teste
 | 2 | acerto direcional e assimétrico | 4,8 (o acerto novo tirou 6) | 7–8 |
 | 3 | bola com camada escura atrás, banco limpo | 5,2 | o melhor 7; metade de cima 5,3 |
 | 4 | estouro sem espinhos escuros, línguas irregulares | ~5 | o melhor 7 |
+| 8 | pela medição: mais branco, borda fundida no brilho, forma mais compacta | 5,6 | metade de cima 6,0 (amostra fraca) |
 | 7 | acerto desenhado com curvas de Bézier planejadas (hierarquia de espinhos, assimetria escolhida) | 4,4 | metade de cima 6,6 |
 | 6 | equilíbrio: núcleo branco menor, faixas chapadas nítidas, brilho só por fora | 5,5 (de 4 a 6) | metade de cima 8,0 |
 | 5 | luz dominante: sem a faixa escura, borda laranja clara, núcleo branco maior, brilho forte | 5,75 (todos entre 5 e 6) | 8, 8, 7; metade de cima 7,7 |
@@ -94,3 +95,24 @@ Na rodada 5, mudar a hierarquia para luz dominante subiu a nota para 5,75, mas o
 **Depois de 6 rodadas, o platô se confirma:** a geração procedural fica entre 5 e 6 e o profissional entre 7 e 8, seja qual for o ajuste. O que falta é desenho: formas com intenção, espessura variada, ritmo e assimetria pensados. Ajustar parâmetros num campo de ruído não chega lá.
 
 Rodada 7: o acerto desenhado com curvas planejadas (`acerto_desenhado.py`) tirou **nota menor** (4,4). O avaliador o leu como "estrela de clip-art com contorno grosso", porque a camada vermelha de fora vira contorno, e a cauda da bola continua "borrada". Desenhar a forma por curvas, sozinho, não resolveu.
+
+## Medição objetiva (`validador/medir.py`) e o que as 8 rodadas mostram
+
+A mediana dos quadros profissionais de fogo e energia:
+
+- 23% do efeito é quase branco;
+- a borda é fundida no brilho (dureza 21, contra 54 nos nossos);
+- o brilho em volta fica 34 acima do fundo;
+- a forma é compacta (0,13).
+
+Ressalvas da medição:
+
+- O cenário do nosso jogo, todo em dourado, vermelho e lanternas, conta como "pixel de efeito" e contamina a medida dos nossos.
+- O fogo se camufla nesse fundo quente.
+
+Quanto ao avaliador:
+
+- Ele oscila entre rodadas. Na rodada 4 pediu "tirar o contorno escuro"; na rodada 8 pediu "faixa escura de contorno".
+- A amostra de profissionais de cada rodada varia muito: a metade de cima foi de 6,0 a 8,0.
+
+Resultado: os nossos ficaram entre 5,5 e 5,75 da rodada 5 em diante, contra 6 a 8 dos profissionais.

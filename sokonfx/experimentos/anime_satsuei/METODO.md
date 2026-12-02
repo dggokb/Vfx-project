@@ -232,3 +232,21 @@ E o quadro parado da v13 (rodada 23): **7,33** contra 6,88 da metade de cima, lu
    - o anel vira **lascas** angulares de 3 e 4 pontas, que voam e encolhem.
 
 **Defeito que sobra** (aparece em 4 das 6 grades da m4): o anel e as lascas parecem "geométricos, limpos demais". O próximo passo seria uma quebra mais orgânica, com lascas de tamanhos mais variados e fumaça.
+
+### v14: quebra orgânica (lascas 3-3-3 e fumaça Kanada)
+
+Contra o defeito que sobrou na v13 ("anel e lascas geométricos, limpos demais"):
+1. **Lascas pela regra 3-3-3:** 4 grandes e lentas (vida de 9 quadros), 7 médias (7 quadros), 12 pequenas e rápidas (5 quadros). Cada tamanho tem a sua cor: azul, ciano e ciano claro.
+2. **Fumaça chapada Kanada:** sólida, em 2 tons (azul-escuro com luz em cima), lenta. Sobe um pouco e some **por erosão**, quebrando em pedaços; não desbota. A fumaça **não brilha**: fica fora do brilho da energia.
+3. **Anel rachado mais irregular:** um harmônico a mais na borda enquanto racha.
+
+| Rodada | Nossos | 3 melhores profissionais | Todos | Lugar (de 6) |
+|---|---|---|---|---|
+| m5 (v14) | **7,83** | 6,39 | 5,40 | 1º nas 6 |
+| m6 (v14, outros fundos e profissionais) | **8,17** | 6,39 | 5,20 | 1º nas 6 |
+
+**Leitura:**
+- Nas 4 rodadas de movimento da v13 e da v14 (24 grades), o nosso efeito ficou em 1º lugar em 21.
+- Os defeitos que sobram:
+  - "a viagem é curta": a tira só mostra 1 quadro de voo;
+  - "as lascas ainda são um pouco duras".

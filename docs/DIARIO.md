@@ -675,3 +675,5 @@ embaixo.
   - A v13 passou nos dois testes, cada um repetido:
     - movimento: 7,67 contra 7,22, e 7,67 contra 6,94;
     - quadro parado: 7,33 contra 6,88.
+- **v14:** lascas pela regra 3-3-3, fumaça chapada que some por erosão e anel mais irregular.
+  - Movimento: 7,83 e 8,17, contra 6,39 dos 3 melhores profissionais, em 1º lugar nas 12 grades.

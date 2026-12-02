@@ -41,6 +41,7 @@ As fontes completas estão em `sokonfx/pesquisa_vfx_pro/01..06_*.md` (com links)
   - no contato, 1 quadro em negativo;
   - o acerto não pode repetir a bola: o miolo some em 3 quadros e entra o estouro Kanada (domo chapado, que racha em anel, que vira lascas angulares que voam e encolhem);
   - a bola estica na direção do voo.
+  - **dissipação (v14, 1º lugar em 12 de 12 grades de movimento):** lascas em 3 tamanhos, 3 velocidades e 3 vidas, e fumaça chapada em 2 tons que some por erosão, sem brilho.
 
 ## 1. Anatomia de um efeito anime: o cel e o 撮影
 

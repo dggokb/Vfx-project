@@ -16,11 +16,11 @@ def tira_pro(n):
     ys,xs=np.nonzero(m);cx,cy=int(np.median(xs)),int(np.median(ys));h,w=a.shape[:2];Lh=min(h,int(w*.75));Lw=int(Lh/.75)
     x0=max(0,min(w-Lw,cx-Lw//2));y0=max(0,min(h-Lh,cy-Lh//2))
     return [Image.fromarray(fr[i][y0:y0+Lh,x0:x0+Lw]).resize((200,150),Image.LANCZOS) for i in idx]
-QN=[2,20,38,45,54,60]
+QN=[2,24,45,54,62,72]
 def cx_de(i):
     t=i/60;return 345 if t<.25 else (345+495*(t-.25)/.5 if t<.75 else 840)
 def tira_nossa(bg,g):
-    out=f'{S}/pro2/mov_{nome}_{g}';subprocess.run(['python3','compoe_luz6.py',out,','.join([str(bg)]*6),','.join(map(str,QN))],cwd=S+'/pro2',check=True,capture_output=True,env={**os.environ,'FIXO':'1'})
+    out=f'{S}/pro2/mov_{nome}_{g}';subprocess.run(['python3','compoe_luz.py',out,','.join([str(bg)]*6),','.join(map(str,QN))],cwd=S+'/pro2',check=True,capture_output=True,env={**os.environ,'FIXO':'1'})
     r=[]
     for i in QN:
         a=cv2.cvtColor(cv2.imread(f'{out}/{i:03d}.png'),cv2.COLOR_BGR2RGB);r.append(Image.fromarray(a[:,400:986]).resize((200,150),Image.LANCZOS))

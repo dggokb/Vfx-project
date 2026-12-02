@@ -1,5 +1,5 @@
-# Monta o poder v13: disparo próprio (boca6/), voo com a bola esticada (ki5/), quadro em negativo no contato e acerto em domo que racha e vira lascas (imp6/).
-# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp6 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
+# Monta o poder v14: disparo próprio (boca6/), voo com a bola esticada (ki5/), negativo no contato, domo que racha em lascas 3-3-3 e fumaça chapada (imp7/).
+# Gerar antes: python3 luz.py boca boca6 ; python3 luz.py acerto imp7 ; bola: luz.py bola + ki.py + combina.py -> ki5/.
 # Uso: python3 compoe_luz.py <saída> [<fundos> <quadros>]; FIXO=1 deixa o fundo parado (tiras de movimento).
 import numpy as np,cv2,os,shutil,sys
 S=os.environ.get('SOKON_SCRATCH','.')  # pasta com arc/fundo_largo.png (cenário do jogo, fora do repositório)
@@ -20,7 +20,7 @@ def carrega(p,k,e):
   r=lambda n:cv2.resize(np.load(f'{p}/{n}_{k}.npy'),None,fx=e,fy=e,interpolation=cv2.INTER_AREA)
   return r('cel'),r('glow')
 SEQ=[];[SEQ.extend([d]*n) for d,n in zip([0,1,2,3,4,5],[2,3,2,2,3,2])]   # segurados irregulares a 24 q/s
-IMPQ=[0,1,2,3,4,5,6,7,8,10,12]                                           # 1 em 1 até 8, depois 2 em 2
+IMPQ=[0,1,2,3,4,5,6,7,8,10,12,14,16]                                           # 1 em 1 até 8, depois 2 em 2
 out=sys.argv[1];shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
 FUNDOS=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else None
 IDS=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else None
@@ -50,8 +50,8 @@ for i in (IDS if IDS else range(int(60*1.6))):
   if t>=TH:
     te=t-TH;f=int((te-PAUSA)*24)+2 if te>PAUSA else (0 if te<3/60 else 1)
     if te<PAUSA+.15: sx,sy=rs.integers(-7,8),rs.integers(-3,4)
-    if f<=13:
-      luz(comp,*ALVO,190,.8*max(0,1-f/9));cola(comp,*carrega('imp6',max(q for q in IMPQ if q<=f),1.0),*ALVO)
+    if f<=17:
+      luz(comp,*ALVO,190,.8*max(0,1-f/9));cola(comp,*carrega('imp7',max(q for q in IMPQ if q<=f),1.0),*ALVO)
   if t>=TH and t-TH<3/60:                         # quadro de impacto em negativo (1 quadro a 24 q/s)
     comp=np.clip(comp,0,255); neg=255-comp; lum=neg.mean(-1,keepdims=True)
     comp=lum*np.array([.35,.55,1.0],np.float32)+np.clip(comp-200,0,55)*4.6

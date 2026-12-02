@@ -31,3 +31,11 @@ Estrutura medida:
 - **Raio:** uma haste laranja larga em volta (meia-altura ~10 junto da cabeça) e o miolo branco fino até x=36, com um rabicho fraco no fim.
 
 A diferença média por canal contra a imagem caiu de 12,7 para 9,8.
+
+## Terceira: ajuste automático pela imagem (`ajusta.cjs`)
+
+O dono disse "ainda diferente" em tudo, então parei de ajustar no olho. O `ajusta.cjs` parte da montagem medida e mexe sozinho, em cada camada, na posição, no tamanho, na proporção, no ângulo, na cor, na opacidade e no brilho. Ele só fica com a mudança se a imagem renderizada ficar mais parecida com a referência (erro quadrático por pixel na escala da imagem, sobre o cinza 71).
+
+- Uso: `node ajusta.cjs entrada.json saida.json segundos`. Cada rodada parte da anterior.
+- Foram 4 rodadas, cerca de 30 minutos no total. O erro caiu de 1713 para 198 e a diferença média por canal, de 9,8 para 3,8.
+- O resultado é `seta_ajustada.json`.

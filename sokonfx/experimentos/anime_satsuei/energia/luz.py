@@ -1,0 +1,92 @@
+# Energia na gramática da LUZ (o que os quadros profissionais nota 8-9 têm em comum):
+# núcleo branco pequeno e redondo + aro ciano fino; auréola de espinhos miúdos (mais densa atrás); raios de luz retos e finos
+# atravessando o núcleo (agulha nas duas pontas); relâmpagos grandes com miolo branco e aro ciano; brilho forte (bloom em 3 passadas).
+# modo 'bola' (voo, 6 desenhos) e modo 'acerto' (19 quadros a 24 q/s). Saída: cel RGBA + glow.
+import numpy as np, cv2, os, sys
+modo,out=sys.argv[1],sys.argv[2]; os.makedirs(out,exist_ok=True)
+SS=2
+BR,CL,CI,AZ=(255,255,255),(200,250,255),(80,210,255),(40,120,255)
+def desenha(W,H,CX,CY,R,raios,espinhos,relampagos,anel,lascas,seed,atras_bias):
+    rs=np.random.default_rng(seed)
+    yy,xx=np.mgrid[0:H*SS,0:W*SS].astype(np.float32)/SS
+    dx,dy=xx-CX,yy-CY; r=np.sqrt(dx*dx+dy*dy)+1e-3; a=np.arctan2(dy,dx)
+    img=np.zeros((H*SS,W*SS,4),np.float32)
+    def pinta(m,c): img[m,:3]=c; img[m,3]=255
+    # auréola de espinhos miúdos (cel ciano com ponta clara), sob o núcleo
+    for _ in range(espinhos):
+        an=rs.normal(np.pi,1.1) if rs.random()<atras_bias else rs.uniform(-np.pi,np.pi)
+        L=R*rs.uniform(.5,1.6)*(1.6 if abs(((an-np.pi+np.pi)%(2*np.pi))-np.pi)<.9 else 1.0)
+        w=R*rs.uniform(.10,.2)
+        da=(a-an+np.pi)%(2*np.pi)-np.pi; u=np.clip((r-R*.8)/L,0,1)
+        dist=np.abs(da)*r; m=(r>R*.5)&(r<R*.8+L)&(dist<w*(1-u)**1.2)&(np.abs(da)<1)
+        pinta(m,AZ); pinta(m&(dist<w*.45*(1-u)**1.2),CI)
+    # núcleo: branco redondo com fervura mínima + aro claro + aro ciano finos
+    rr=r/(R*(1+.025*np.sin(a*9+seed)+.02*np.sin(a*4-seed)))
+    pinta(rr<1.22,CI); pinta(rr<1.1,CL); pinta(rr<1.0,BR)
+    # raios de luz retos e finos atravessando o núcleo
+    for an,L,w in raios:
+        ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy; pe=np.abs(-dx*uy+dy*ux)
+        s=np.clip(np.abs(al)/L,0,1); wid=w*(1-s)**1.6
+        fora=rr>=1.0; pinta((np.abs(al)<L)&(pe<wid+.8)&fora,CI); pinta((np.abs(al)<L*.8)&(pe<wid*.55)&fora,BR)
+    # relâmpagos: miolo branco 2 px, aro ciano 5 px, com galho
+    lay=np.zeros((H*SS,W*SS),np.uint8); lay2=np.zeros_like(lay)
+    for k in range(relampagos):
+        an=rs.uniform(-np.pi,np.pi); p=np.array([CX+np.cos(an)*R*.8,CY+np.sin(an)*R*.8]); pts=[p.copy()]; d=an
+        for q in range(7):
+            d+=rs.uniform(-.9,.9); p=p+np.array([np.cos(d),np.sin(d)])*R*rs.uniform(.35,.7); pts.append(p.copy())
+            if q==3:
+                b=p.copy(); bp=[b.copy()]; bd=d+rs.choice([-1,1])*rs.uniform(.6,1.2)
+                for _ in range(3): bd+=rs.uniform(-.8,.8); b=b+np.array([np.cos(bd),np.sin(bd)])*R*rs.uniform(.3,.5); bp.append(b.copy())
+                cv2.polylines(lay2,[(np.array(bp)*SS).astype(np.int32)],False,255,int(3*SS),cv2.LINE_AA); cv2.polylines(lay,[(np.array(bp)*SS).astype(np.int32)],False,255,int(1.2*SS),cv2.LINE_AA)
+        P=(np.array(pts)*SS).astype(np.int32)
+        cv2.polylines(lay2,[P],False,255,int(5*SS),cv2.LINE_AA); cv2.polylines(lay,[P],False,255,int(2*SS),cv2.LINE_AA)
+    pinta((lay2>128)&(img[...,3]==0),CI); pinta(lay>128,BR)
+    if anel:                                                   # anel de choque fino, afinando, quebrado
+        Ra,larg,t=anel
+        wv=larg*(0.3+0.7*(0.5+0.5*np.cos(a-0.4))**2); brk=np.sin(a*4+1.)+np.sin(a*7-.3)>(-1.6+3*t)
+        pinta((np.abs(r-Ra)<wv)&brk,CL)
+    for an,d0,L,w in lascas:                                  # agulhas de luz voando
+        ux,uy=np.cos(an),np.sin(an); al=dx*ux+dy*uy-d0; pe=np.abs(-dx*uy+dy*ux)
+        s=np.clip(-al/L,0,1); m=(al<0)&(al>-L)&(pe<w*(1-s)); pinta(m,CI); pinta(m&(pe<w*.4*(1-s)),BR)
+    img=cv2.resize(img,(W,H),interpolation=cv2.INTER_AREA)
+    quente=(img[...,3]>0)*(img[...,:3].mean(-1)>200).astype(np.float32); corpo=(img[...,3]>0).astype(np.float32)
+    nucleo=np.zeros((H,W),np.float32); cv2.circle(nucleo,(int(CX),int(CY)),int(R*1.1),1.0,-1)
+    glow=np.zeros((H,W,3),np.float32)
+    for src,rad,k,cor in [(quente,3,.9,(220,250,255)),(corpo,10,.8,(70,190,255)),(nucleo,R*1.2,1.4,(90,200,255)),(corpo,45,.45,(60,110,255))]:
+        glow+=cv2.GaussianBlur(src,(0,0),rad)[...,None]*k*np.array(cor,np.float32)
+    return img,glow
+def salva(img,glow,f,tag=''):
+    np.save(f'{out}/cel_{f}.npy',img); np.save(f'{out}/glow_{f}.npy',glow)
+    H,W=img.shape[:2];bg=np.full((H,W,3),55,np.float32); comp=255-(255-bg)*(1-np.clip(glow,0,255)/255); al=img[...,3:]/255; comp=comp*(1-al)+img[...,:3]*al
+    cv2.imwrite(f'{out}/prev_{f:02d}.png',cv2.cvtColor(np.clip(comp,0,255).astype(np.uint8),cv2.COLOR_RGB2BGR))
+if modo=='bola':
+    W,H,CX,CY,R=420,280,290,140,30
+    for f in range(6):
+        rs=np.random.default_rng(70+f); base=rs.uniform(0,np.pi)
+        raios=[(base+i*np.pi/3+rs.normal(0,.12),R*rs.uniform(2.2,3.6),rs.uniform(2.,3.4)) for i in range(3)]
+        img,glow=desenha(W,H,CX,CY,R,raios,30,2,None,[],300+f,.7)
+        # rastro: riscos de luz finos atrás (secundário)
+        for k in range(6):
+            y=CY+rs.normal(0,R*.5); x0=CX-R*rs.uniform(1.6,2.4); L=rs.uniform(40,110)
+            cv2.line(img,(int(x0),int(y)),(int(x0-L),int(y)),(80,190,255,170),1,cv2.LINE_AA)
+        salva(img,glow,f)
+else:
+    W=H=440; C=220; EASE=lambda x:1-2**(-10*x); rs=np.random.default_rng(5)
+    RA=[(0.0,1.0,4.2),(0.5,.8,3.4),(-0.45,.85,3.6),(1.35,.55,2.6),(-1.6,.5,2.4),(2.6,.4,2.)]   # raios: ângulo, compr. relativo, largura
+    LAS=[(rs.normal(0,.6),rs.uniform(10,40),rs.uniform(18,40),rs.uniform(3,5)) for _ in range(16)]
+    for f in range(19):
+        t=f/18
+        R=[34,52,46,40,34,28,22,17,12,8,5,0,0,0,0,0,0,0,0][f]
+        if f<=8:
+            p=EASE(min(1,(f+1)/3))*(1-np.clip((f-4)/5,0,1)*.7)
+            raios=[(an,R*0+190*L*p,w*(1-np.clip((f-3)/6,0,1)*.6)) for an,L,w in RA]
+        else: raios=[]
+        esp=int(40*(1-t)) if f<=10 else 0
+        anel=((40+180*EASE((f-1)/6)),7*(1-(f-1)/6)+1,(f-1)/6) if 1<=f<=7 else None
+        las=[(an,d0+260*EASE(t*1.4),L*(1-t),w*(1-t*.8)) for an,d0,L,w in LAS] if 2<=f<=13 else []
+        img,glow=desenha(W,H,C,C,max(R,1e-3),raios,esp,2 if f<=6 else (1 if f<=9 else 0),anel,las,800+f,.0)
+        if R<=0:
+            img[...]=0 if not las else img
+        glow*=1.4 if f<=2 else max(.3,1.1-f*.06)
+        salva(img,glow,f)
+print('ok')

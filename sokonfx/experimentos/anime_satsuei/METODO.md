@@ -143,3 +143,18 @@ Banco profissional mais rigoroso: só quadros onde o efeito aparece (27). Na rod
 - A cobertura de tela do nosso efeito (28%) já é maior que a dos profissionais (17%), então tamanho não explica a diferença.
 
 **Leitura:** o juiz automático separa "protótipo" de "jogo lançado", mas não mede mais as melhorias de desenho que fiz. Ele serve para pegar defeitos graves (sem foco, adesivo, estrela simétrica), não para dar o selo de "profissional". Dar esse selo é decisão de gosto, e só o dono dá, vendo em vídeo.
+
+### Rodada 16: energia na "gramática da luz" (`energia/luz.py`, `folha_luz.png`)
+
+Comparei lado a lado os quadros profissionais de nota 8 e 9 com os nossos. A energia deles é feita de luz:
+- núcleo branco pequeno e redondo, com aro ciano fino;
+- raios retos e finos atravessando o núcleo;
+- auréola de espinhos miúdos;
+- relâmpagos grandes;
+- brilho forte.
+
+O nosso usava línguas largas de cor chapada, que é a gramática do fogo. Refiz na gramática da luz. Nas grades, o resultado ficou quase igual ao do profissional.
+
+**Nota:** 4,2 contra 7,2. O juiz chamou de "lens flare procedural". Um quadro profissional do mesmo GIF e do mesmo desenho tirou **9** na rodada 14 ("great glowing ki ball") e **5** nesta, onde aparecia ao lado dos nossos, que eram parecidos ("still radial lens-flare spikes").
+
+**Prova de que o juiz depende do contexto da grade:** a nota de um mesmo estilo cai quando ele se repete na grade. Com 12 quadros nossos do mesmo efeito em cada grade, o juiz sempre vai penalizar a repetição. Esse teste não consegue dar o selo de "profissional" a nenhum efeito nosso, por melhor que ele fique.

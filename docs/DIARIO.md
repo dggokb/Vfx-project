@@ -677,3 +677,6 @@ embaixo.
     - quadro parado: 7,33 contra 6,88.
 - **v14:** lascas pela regra 3-3-3, fumaça chapada que some por erosão e anel mais irregular.
   - Movimento: 7,83 e 8,17, contra 6,39 dos 3 melhores profissionais, em 1º lugar nas 12 grades.
+- **Quadro parado da v14 (rodada 24):** 7,00 contra 7,00, passa no limite.
+  - 5 quadros tiraram 8 e ficaram em 1º ou 2º lugar.
+  - O quadro de fim de dissipação tirou 2, porque o banco profissional só tem quadros de pico.

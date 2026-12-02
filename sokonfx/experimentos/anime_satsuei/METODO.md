@@ -250,3 +250,10 @@ Contra o defeito que sobrou na v13 ("anel e lascas geométricos, limpos demais")
 - Os defeitos que sobram:
   - "a viagem é curta": a tira só mostra 1 quadro de voo;
   - "as lascas ainda são um pouco duras".
+
+**Quadro parado da v14 (rodada 24):**
+- Quadros 20, 38, 50, 54, 62 e 70, cobrindo voo, domo, lascas e fumaça.
+- Nossos **7,00** contra 7,00 da metade de cima dos profissionais (todos: 6,00): passa no limite.
+- Notas: 8, 8, 8, 8, 8 e **2**. O 2 foi o quadro 70, o fim da dissipação ("quase sem efeito, só um arco fino"). Sem ele, a média seria 8,0.
+- Nota: o banco profissional usa o quadro de maior efeito de cada GIF. Um quadro de fim de dissipação sempre perde nessa comparação.
+- Os 5 quadros de pico ficaram em 1º ou 2º lugar.

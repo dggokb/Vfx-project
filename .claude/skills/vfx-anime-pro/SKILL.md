@@ -1,0 +1,205 @@
+---
+name: vfx-anime-pro
+description: Ofício profissional de VFX 2D de jogo de luta estilo anime (não toon, não cartoon ocidental), destilado de 6 frentes de pesquisa (sakuga japonês, estúdios de luta, 撮影/composição, geração por código, critério profissional vs amador, poderes icônicos). Use ANTES de criar, gerar por código, animar, julgar ou corrigir qualquer efeito (fogo, fumaça, explosão, raio, feixe, faísca de acerto, poder lançado, super), e para validar se um efeito está profissional. Junto com vfx-luta (regras do dono) quando o efeito for para o jogo.
+---
+
+# VFX de luta 2D estilo anime: como um profissional faz
+
+As fontes completas estão em `sokonfx/pesquisa_vfx_pro/01..06_*.md` (com links). Esta página é a regra de trabalho. **Em cada etapa, confira contra o critério da seção 9 antes de mostrar ao dono.**
+
+## 0. Os três erros que já cometi (não repetir)
+
+1. **Bolota de ruído.** Fazer ruído e depois cortar num limiar dá mancha sem desenho. **A silhueta vem de uma forma desenhada** (SDF, Bézier, máscara ou degradê com forma). O ruído só mexe na borda, com 0,1 a 0,3 da amplitude.
+2. **Animar só com escala, giro e opacidade.** "Parece barato" (Ogawa, Arc System Works). O desenho tem que **trocar de forma** a cada pose.
+3. **Brilho e degradê sujo onde devia haver 2 tons chapados.** Luz e sombra são 2 áreas; o detalhe fica só na fronteira (OLM). Degradê sujo lê como CG.
+
+## 1. Anatomia de um efeito anime: o cel e o 撮影
+
+- **Cel:** a forma chapada.
+  - De 3 a 4 tons mais o branco, todos como **limiares deslocados do mesmo campo**, para formarem formas concêntricas.
+  - Borda dura (cerca de 1 px, `fwidth`).
+  - Luz e sombra em proporção de cerca de **7:3 ou 3:7** (Nagura).
+  - Faixa escura de fora ou contorno escuro opcional: ajuda no fundo claro.
+- **撮影 (composição) por cima:**
+  - **Brilho em 3 passadas** (núcleo, corpo e halo), cada uma com cor e borrão próprios, somadas. Com L = largura do quadro:
+    - núcleo: borrão de 0,3 a 0,5% de L, em Add;
+    - corpo: 1 a 2% de L, em Add ou Screen, peso de 0,3 a 0,5;
+    - halo: 8 a 15% de L, em Screen, peso de 0,1 a 0,2.
+  - O halo tem **outra cor**, mais quente ou mais fria. Nunca um gaussiano uniforme só.
+  - T光 (luz transmitida) no centro quase branco.
+  - パラ (degradê suave por cima do cel) e light wrap em Lighten ou Screen (não Add) nos lutadores.
+- **O efeito tem que ler sem o brilho.** Se só lê com bloom, a forma está fraca.
+
+## 2. Forma
+
+- **A forma (フォルム) é o que mais importa** (Yoshida).
+- **Lê como silhueta chapada:** massa inclinada, com vazios de espaço negativo.
+- **Assimetria e espessura variada.**
+  - Largura nunca constante: `w=wMax*4q(1-q), q=u^1.6`; ponta de agulha `*(1-u^8)`.
+  - Espelhando o quadro, alguma coisa tem que mudar.
+- **Fogo:**
+  - a base quase não mexe;
+  - **curva em S vira C e volta a S**;
+  - incha e estrangula;
+  - pedaços se soltam, sobem, encolhem e somem;
+  - **cada ponta aponta para o lado oposto ao do quadro anterior**;
+  - miolo branco-amarelo e fora laranja-vermelho; o preto (fumaça) é o que sobra no fim;
+  - ruído celular (Voronoi) para as línguas, não FBM.
+- **Fumaça:**
+  - feita de **tufos** (união de círculos, smin);
+  - 2 tons por N·L com degrau;
+  - contorno escuro dilatado atrás;
+  - some **soltando tufos inteiros da borda e encolhendo**, nunca furando a massa.
+- **Explosão:**
+  - começa círculo e vai para todas as direções;
+  - círculos de tamanhos misturados, nunca perfeitos;
+  - **centro claro, fora escuro**;
+  - esfria ao crescer: branco, amarelo, laranja, vermelho, fumaça marrom-escura;
+  - explosões novas nascem dentro das velhas.
+- **Raio e feixe:**
+  - ângulos agudos e retas ligadas;
+  - **linhas nunca se cruzam**;
+  - traço grosso misturado com fino;
+  - o feixe se desenha como raio; violento = mais grosso e serrilhado.
+- **Faísca e estrela de impacto:**
+  - espinhos com comprimentos variados puxados para longos;
+  - afinam até virar agulha;
+  - largura medida em distância real (código na frente 4, seção 3);
+  - as grandes seguem o fluxo e as pequenas espalham ao acaso.
+- **Kanada (agressivo):** retas, ângulos duros, triângulos e V. **Moderno:** manchas de cor simples sem linhas, detritos cúbicos.
+
+## 3. Tempo (o que mais separa o profissional)
+
+- **Base de 24 por segundo em passos.** No jogo a 60 por segundo, isso dá desenho segurado de 2 a 4 quadros.
+  - `tq=floor(t*fps)/fps`, aplicado também à posição e à escala do desenho.
+  - O deslocamento do projétil pela tela pode ser liso.
+- **Modulação irregular:** misturar segurados (2-4-2-3; o desenho 1 em 2 quadros e o 2 em 3).
+  - De 1 em 1 para o estouro e a recompensa; de 2 em 2 para o voo; de 3 ou 4 em 4 para peso e carga.
+  - Elementos secundários num ritmo diferente do núcleo.
+  - Tudo na mesma taxa enfraquece.
+- **Curva:** antecipação curta, **pico nos primeiros 25% da vida**, dissipação com cauda.
+  - Desacelerar até parar (タメ) dá peso; velocidade uniforme mata o peso.
+- **Anime é mais rápido que o real:** fumaça de "3 s" vira cerca de 1,5 s.
+- **Ciclos:**
+  - fogo com 6 a 8 desenhos, ou 16 em loop; a chama básica tem 4 desenhos de 3 em 3;
+  - quebrar a regularidade: trocar a ordem, espelhar, tirar quadros;
+  - nada de "twinning" (desenhos parecidos demais);
+  - o loop nunca cresce além do primeiro desenho.
+- **Explosão do Kanada:** 2 desenhos, de 5 e 7 quadros (a 24 por segundo).
+- **Profundidade:** o longe mais lento (de 2 em 2, alternado) e o perto de 1 em 1.
+
+## 4. Poder lançado: 4 peças (Capcom, SF6)
+
+| Peça | Regra |
+|---|---|
+| Acúmulo | de grande e fraco para pequeno e forte; carga a 120%, depois 0, depois 100%; clarão curto logo antes do disparo |
+| Disparo | estouro de 1 em 1, com 3 a 6 desenhos, pontas na direção do tiro |
+| Voo | cabeça (o foco: valor mais claro colado ao mais escuro, a cor mais saturada, o detalhe mais nítido), corpo em tons médios, rastro secundário mais simples e menos opaco; loop de 4 a 6 desenhos irregulares de 2 em 2 com as pontas mudando a cada quadro |
+| Impacto | detalhado na seção 5 |
+
+- **"Se tudo é importante, nada é importante"** (Riot): um ponto só de atenção máxima.
+- **Tamanho = força** (KOF, Riot): o super é visivelmente maior, mais claro e mais pontudo.
+- **A parte que parece machucar é a que machuca.** O efeito fica **ligeiramente maior que a caixa de acerto**, colado a ela (Rivals 2).
+
+## 5. Acerto: é um evento, não um sprite
+
+- **Sequência em 8 a 12 quadros:**
+  - 1 a 3 quadros de clarão branco, negativo ou impact frame (preto e branco que sustenta o golpe);
+  - anel que expande e se dissolve;
+  - faíscas afiadas;
+  - detritos;
+  - fumaça sólida e lenta;
+  - fim **quebrando em pedaços que encolhem e escurecem**, não desbotando.
+- **Hitstop** (a 60 por segundo):
+
+  | Golpe | Quadros |
+  |---|---|
+  | Leve | 9 |
+  | Médio | 11 |
+  | Forte | 13 |
+  | Projétil | cerca de 8 (projétil tem menos pausa) |
+  | Especial | 15 a 20 |
+  | Muito pesado | cerca de 25 |
+  | Contra-ataque | até 21 ou 31, mais zoom |
+
+  - **O defensor vibra**: de lado no chão, para cima e para baixo no ar, começando grande e diminuindo.
+  - Decidir por efeito se ele congela durante a pausa.
+- **A faísca nasce entre o centro da caixa de acerto e o rival.**
+- **Cor como estado:** branco = defesa perfeita; vermelho = contra-ataque ou perigo; verde = recurso. A cor do personagem é identidade (rampa de cerca de 6 cores).
+- **Super:** congela, dá zoom, retrato ou fundo, depois pausa forçada no defensor.
+- **Fotossensibilidade:** no máximo 3 flashes por segundo que cubram mais de 1/4 da tela, cuidado com vermelho vivo; nada de inverter a tela mais de 3 vezes por segundo.
+
+## 6. Cor e contraste
+
+- **1 tom dominante**; o complementar só como detalhe. O tom muda ao longo da vida; a fumaça vem tingida.
+- **Valor:** o corpo em tons médios. O quase branco só no núcleo e no clarão. Sem 0% nem 100% no corpo.
+- **Fundo:** uma camada escura ou saturada atrás do núcleo claro, para ler no cenário claro e no escuro.
+  - **Medir em fundo neutro e no cenário mais difícil.** O cenário dourado e vermelho do jogo camufla o fogo.
+- **Efeito grande atrás dos lutadores, fino na frente.** Nunca esconder o personagem. Opaco recortado é o padrão; transparência só onde precisa de brilho.
+
+## 7. Receitas de código
+
+O código está nas frentes 3 e 4.
+
+- **Erosão em degrau:**
+  - `erode(m,p,fe)`: as pontas finas somem primeiro;
+  - `mask=floor(mask*4)/4` para a erosão "desenhada".
+- **Chama:**
+  - `sdUnevenCapsule` mais ruído de 2 oitavas esticado no eixo do movimento;
+  - distorção zero na base e máxima na ponta;
+  - faixas em 0,02 / 0,30 / 0,55 do mesmo campo;
+  - círculos subtraídos que sobem para soltar as línguas.
+- **Fumaça (McGuire 2D):** smin de 4 a 7 círculos, altura `sqrt(-sd/R)`, `step(0,N·L)`, contorno dilatado preto atrás, 4 variantes fixas.
+- **Loop:** ruído 4D num círculo de tempo, com sementes fixas. Gerar variantes e **escolher no olho e no medidor**.
+- **Ferramentas:**
+  - Python numpy/OpenCV (`sokonfx/experimentos/anime_satsuei/`);
+  - Blender headless;
+  - Arcadia (Playwright mais SokonFX.html);
+  - EffectCraft (skill `effectcraft`).
+
+## 8. Processo
+
+1. **Rascunho cinza primeiro:** forma e tempo sem cor nem brilho. Se não tem força em cinza, não adianta pintar.
+2. Um passo por vez, na ordem da seção 4. Mostrar **opções numeradas lado a lado** e fazer **exatamente o que o dono disse** (não inventar, não mudar a forma aprovada).
+3. Cor em tons chapados, depois o 撮影.
+4. Validar (seção 9), corrigir o pior item, validar de novo.
+5. Gravar em vídeo dentro do jogo, com 2 lutadores e outro efeito na tela.
+
+## 9. Validar se está profissional (antes de mostrar)
+
+**A. Critério de 15 categorias** (frente 5). Responder cada teste rápido; qualquer "não" se corrige antes:
+
+1. Propósito.
+2. Escala: fraco, forte e super mostram 3 níveis.
+3. Hierarquia: apertando os olhos, sobra 1 ponto.
+4. Valor: lê em tons de cinza.
+5. Forma: espelhar muda alguma coisa.
+6. Detalhe: 2 ou 3 formas grandes.
+7. Tempo: sem ar morto.
+8. Fim: quebra em pedaços.
+9. Movimento: regra 3-3-3.
+10. Cor: 1 tom dominante.
+11. Fundo: lê no claro e no escuro.
+12. Integração.
+13. Contenção: tirar um elemento não melhora.
+14. O cinza sozinho tem força.
+15. Ofício 2D: cada desenho segurado lê como pose.
+
+**B. Medidor** (`validador/medir.py`, num recorte centrado no efeito e em fundo neutro). Faixas da mediana dos profissionais:
+
+| Medida | Profissional | Nosso estava em |
+|---|---|---|
+| Quase branco | cerca de 23% | |
+| Dureza da borda | cerca de 21 | 54, "adesivo" |
+| Luz do halo | cerca de 34 | |
+| Compacidade | cerca de 0,13 | |
+
+**C. Juiz cego:**
+- `validador/banco_pro.py` monta o banco de quadros profissionais (fica só no scratchpad, nunca no commit).
+- `rodada.py` monta grades com 12 nossos e 12 profissionais embaralhados.
+- Um subagente independente dá nota de 1 a 10 mais o defeito; `placar.py` compara.
+- **Passa se a média nossa for maior ou igual à média da metade de cima dos profissionais.**
+- O juiz oscila de uma rodada para outra: usar os defeitos que se repetem, não um palpite isolado.
+- Parei em cerca de 5,5 contra cerca de 7 tentando ajustar paleta. **O que falta é a seção 2 e a 3** (forma desenhada e tempo modulado), não mais cor nem brilho.
+
+**D. Quem decide é o dono, em vídeo.** Gosto não se resolve trocando de modelo. Se ele achar feio mesmo passando no A, no B e no C, pedir um alvo visual dele em vez de girar rodadas.

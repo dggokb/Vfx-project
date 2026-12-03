@@ -40,6 +40,9 @@ for(const venTipo of ['rajada','vortice'])casos.push(c(`Vento ${venTipo}`,{kind:
 // Bola de energia: as 3 fases, e uma variação dos controles.
 for(const boFase of ['voo','lancamento','estouro'])for(const power of ['3','14'])casos.push(c(`Bola ${boFase} força ${power}`,{kind:'Bola de energia',boFase,power,tint:'#408aff'}));
 casos.push(c('Bola variada',{kind:'Bola de energia',boFase:'voo',boAltura:'120',boCauda:'200',boGiro:'',boEscuro:'100',boBrilho:'0',boDois:'',particles:'60',power:'14'}));
+// Anime repintado: as entradas (sem a folha repintada, que vem de fora).
+for(const anForma of ['explosao','fumaca','faisca'])casos.push(c(`Anime ${anForma}`,{kind:'Anime repintado',anForma}));
+casos.push(c('Anime variado',{kind:'Anime repintado',anForma:'explosao',anSemente:'30',anTamanho:'70'}));
 casos.push(c('Feixe variado',{kind:'Feixe de energia',fexComprimento:'420',fexLargura:'140',fexTremido:'100',fexCheio:'2',fexEspiral:'',fexDois:''}));
 casos.push(c('Teletransporte aparece',{kind:'Teletransporte',telModo:'aparece',telAltura:'420',telLargura:'220',telRiscos:'40',telDois:''}));
 casos.push(c('Portal variado',{kind:'Portal',porRaio:'220',porBracos:'10',porRachas:'14',porAberto:'2',porAchata:'80',porDois:''}));

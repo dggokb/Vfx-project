@@ -17,7 +17,7 @@ const ok=(cond,msg)=>{if(!cond){falhas++;console.log('FALHOU',msg)}};
  // O Arcadia abre num quadro à parte: a troca espera ele ficar pronto.
  const troca=k=>p.evaluate(async k=>{el('kind').value=k;el('kind').oninput({});await arcadiaEsperar()},k);
  const novos=await p.evaluate(()=>Object.keys(geradores));
- ok(JSON.stringify(novos)==='["Defesa","Choque","Raio","Linhas de mangá","Aura","Detritos","Explosão","Onda de choque","Faíscas","Gelo","Vento e vórtices","Feixe de energia","Teletransporte","Portal","Gases e vapores","Energia sombria","Decal (marca no chão)","Rastro do golpe","Poeira","Partículas","Brilhos e flashes","Energia espiritual","Afterimage","Hit (à mão)","Estilhaços","Fazedor","Arcadia (partículas)","Bola de energia"]','geradores registrados '+novos);
+ ok(JSON.stringify(novos)==='["Defesa","Choque","Raio","Linhas de mangá","Aura","Detritos","Explosão","Onda de choque","Faíscas","Gelo","Vento e vórtices","Feixe de energia","Teletransporte","Portal","Gases e vapores","Energia sombria","Decal (marca no chão)","Rastro do golpe","Poeira","Partículas","Brilhos e flashes","Energia espiritual","Afterimage","Hit (à mão)","Estilhaços","Fazedor","Arcadia (partículas)","Bola de energia","Anime repintado"]','geradores registrados '+novos);
  for(const antigo of ['Impacto','Fumaça','Pressão de ar','Ponto de luz']){
   await troca(antigo);const antes=await visiveis();
   for(const novo of novos){
@@ -60,6 +60,29 @@ const ok=(cond,msg)=>{if(!cond){falhas++;console.log('FALHOU',msg)}};
  for(const dois of ['1','']){
   const igual=await p.evaluate(d=>{el('boFase').value='voo';el('boDois').value=d;const h=i=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');draw(x,i);return c.toDataURL()};return h(0)===h(16)},dois);
   ok(igual,'bola em voo fecha o laço (dois em dois: '+(dois?'sim':'não')+')');
+ }
+ // Anime repintado: com a folha repintada, a cor vem dela e o alfa da máscara do movimento (fora da
+ // forma nada aparece); na faísca a paleta fica travada em 5 tons.
+ await troca('Anime repintado');
+ for(const forma of ['explosao','faisca']){
+  const r=await p.evaluate(async forma=>{
+   el('anForma').value=forma;el('anFolha').value='';
+   const quadro=i=>{const c=document.createElement('canvas');c.width=c.height=512;draw(c.getContext('2d'),i);return c.getContext('2d').getImageData(0,0,512,512).data};
+   const entrada=quadro(4);
+   // Folha falsa: metade de cima laranja, de baixo azul claro (o modelo "pintando" por cima de tudo).
+   const f=document.createElement('canvas');f.width=f.height=2048;const x=f.getContext('2d');
+   for(let k=0;k<16;k++){x.fillStyle='#ff9040';x.fillRect((k%4)*512,Math.floor(k/4)*512,512,256);x.fillStyle='#90c0ff';x.fillRect((k%4)*512,Math.floor(k/4)*512+256,512,256)}
+   el('anFolha').value=f.toDataURL();await animeEsperar();
+   const rep=quadro(4);let fora=0,dentro=0;const cores=new Set();
+   for(let k=0;k<512*512;k++){if(rep[k*4+3]>0){dentro++;if(rep[k*4+3]===255)cores.add(rep.slice(k*4,k*4+3).join(','));let perto=false;
+     for(let dy=-12;dy<=12&&!perto;dy+=4)for(let dx=-12;dx<=12&&!perto;dx+=4){const j=k+dy*512+dx;if(j>=0&&j<512*512&&entrada[j*4+3]>0)perto=true}
+     if(!perto)fora++}}
+   el('anFolha').value='';
+   return {fora,dentro,cores:cores.size};
+  },forma);
+  ok(r.dentro>500,`anime ${forma}: a folha repintada aparece (${r.dentro} px)`);
+  ok(r.fora===0,`anime ${forma}: nada fora da forma do movimento (${r.fora} px)`);
+  if(forma==='faisca')ok(r.cores<=5,`anime faísca: paleta travada (${r.cores} cores)`);
  }
  ok(erros.length===0,'erros '+erros);
  await b.close();fs.rmSync(tmp,{recursive:true});

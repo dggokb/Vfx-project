@@ -728,3 +728,19 @@ embaixo.
     - `npm test` passa inteiro;
     - vídeo com a sequência inteira (lançamento, voo e estouro).
   - **Falta:** o dono ver o vídeo e testar no jogo.
+- **Anime repintado (03/12):**
+  - **Pesquisa:** a skill de VFX da KanaWorks (MIT) mostrou que o "visual anime" deles vem de um modelo de vídeo
+    pago (Seedance); o código deles só posteriza. Rota grátis, sem conta, testada em 5 rodadas: o movimento sai
+    de código (simulação de fluido ou forma), o Animagine XL 4.0 com Hyper-SD de 4 passos (openrail++) repinta
+    cada quadro por img2img (mesma semente) e a máscara do movimento recorta e desfaz.
+  - **O dono aprovou** a explosão (rodada 4) e a faísca de acerto (força 0,8 + trava de paleta), e mandou manter
+    a borda escura fina dos primeiros quadros de fogo como estava no vídeo.
+  - **Não serve:** encadear quadros (a cor satura e a forma congela); corte de golpe (o modelo ignora o arco
+    fino). Corte e raio: a forma vem de desenhos-chave do Codex (o dono, 03/12), pela forma Imagem do Fazedor.
+  - **Gerador novo** `src/js/09ze-gerador-anime.js` (Explosão, Fumaça, Faísca de acerto): sem a folha
+    repintada desenha a entrada; com ela, cor da folha, alfa da máscara dilatada, corte que sobe com o tempo,
+    chave de luminância e, na faísca, paleta de 5 degraus tirada do 2º desenho. Botão **Baixar a entrada para
+    repintar** (zip com 16 PNGs e `receita.json`). Ferramenta fora do HTML: `ferramentas/repintar/`.
+  - **Conferido:** os 318 casos antigos iguais à referência (só entraram os 4 casos novos); teste dos geradores
+    com folha falsa (nada fora da forma do movimento, paleta travada); repintura de ponta a ponta pelo botão e
+    pelo script.

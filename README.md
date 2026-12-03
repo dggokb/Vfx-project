@@ -5,7 +5,7 @@ parâmetros e semente (impacto, corte, projétil, fogo, água, gosma, fumaça, p
 de ar, defesa, choque, raio, linhas de mangá, aura, detritos, explosão, onda de choque,
 faíscas, gelo, vento e vórtices, feixe de energia, teletransporte, portal, gases e vapores,
 energia sombria, decal, rastro do golpe, poeira, partículas, brilhos e flashes, energia espiritual,
-afterimage). Os kits dos 16 personagens estão em `sokonfx/tipos/personagens.json` (importe em
+afterimage, anime repintado). Os kits dos 16 personagens estão em `sokonfx/tipos/personagens.json` (importe em
 **Importar tipos**), não de desenho quadro a quadro. É um **HTML único que funciona offline**, no PC e no
 celular.
 
@@ -41,6 +41,10 @@ celular.
   chaves e curvas, desfazer, catálogo e modelos prontos. O primeiro modelo é o **hit forte do Sōkon**. Em
   **Usar no Sōkon** o efeito volta para cá, vai junto no tipo salvo e passa pela composição, pela prévia no
   jogo e pelo export como qualquer outro.
+- **Anime repintado:** o movimento nasce aqui (simulação de fluido para explosão e fumaça, forma por código
+  para a faísca de acerto) e um modelo de imagem treinado em anime repinta os quadros fora do HTML
+  ([`ferramentas/repintar/`](ferramentas/repintar/README.md)); a folha repintada volta no campo **Folha
+  repintada** e o Sōkon FX recorta pela máscara do movimento, desfaz com corte duro e trava a paleta.
 - **Para onde vai a ferramenta:** a [bíblia de VFX](docs/biblia/BIBLIA_DE_VFX.md) — 40 famílias de
   geradores, compositor de camadas e preview de gameplay.
 

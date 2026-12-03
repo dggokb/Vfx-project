@@ -37,6 +37,9 @@ casos.push(c('Onda variada',{kind:'Onda de choque',ondTamanho:'240',ondPerspecti
 casos.push(c('Faíscas variadas',{kind:'Faíscas',faiCone:'360',faiVelocidade:'200',faiGravidade:'0',faiRastro:'200',faiTamanho:'250',faiDois:'1',particles:'60'}));
 casos.push(c('Gelo variado',{kind:'Gelo',gelPontas:'24',gelTamanho:'200',gelLeque:'360',gelGrossura:'250',gelQuebra:'4',gelDois:''}));
 for(const venTipo of ['rajada','vortice'])casos.push(c(`Vento ${venTipo}`,{kind:'Vento e vórtices',venTipo,venTracos:'24',venTamanho:'200',venEspessura:'40',venGiro:'300',venDois:''}));
+// Bola de energia: as 3 fases, e uma variação dos controles.
+for(const boFase of ['voo','lancamento','estouro'])for(const power of ['3','14'])casos.push(c(`Bola ${boFase} força ${power}`,{kind:'Bola de energia',boFase,power,tint:'#408aff'}));
+casos.push(c('Bola variada',{kind:'Bola de energia',boFase:'voo',boAltura:'120',boCauda:'200',boGiro:'',boEscuro:'100',boBrilho:'0',boDois:'',particles:'60',power:'14'}));
 casos.push(c('Feixe variado',{kind:'Feixe de energia',fexComprimento:'420',fexLargura:'140',fexTremido:'100',fexCheio:'2',fexEspiral:'',fexDois:''}));
 casos.push(c('Teletransporte aparece',{kind:'Teletransporte',telModo:'aparece',telAltura:'420',telLargura:'220',telRiscos:'40',telDois:''}));
 casos.push(c('Portal variado',{kind:'Portal',porRaio:'220',porBracos:'10',porRachas:'14',porAberto:'2',porAchata:'80',porDois:''}));

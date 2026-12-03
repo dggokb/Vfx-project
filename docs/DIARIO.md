@@ -708,3 +708,23 @@ embaixo.
     - clarear a massa (mais branco e ciano);
     - testar sobre o cenário com o lutador;
     - passar para o Sōkon FX como gerador.
+- **Bola de energia passa a ser gerador do Sōkon FX (03/12):**
+  - **Pedido do dono:** "refaz com tudo que aprendeu". O script solto em Python saiu do repositório; a regra 0 do `AGENTS.md` proíbe fazer efeito fora do Sōkon FX.
+  - **Gerador novo:** `src/js/09zd-gerador-bola.js`, com 3 fases de 16 quadros e animação de dois em dois:
+    - **Lançamento:** casca com furos na mão, depois a bola presa por fios e o pico com sobra. A bola sai, o anel quebra e a mão se desfaz em gotas.
+    - **Voo:** em laço (o quadro 16 é igual ao 0), com o giro de 45° por desenho. O jogo move a bola e espelha.
+    - **Estouro:** achata no contato, estoura cheia, abre oca e racha para cima e para baixo, estilhaça e vira poeira.
+  - **O que ficou da pesquisa:**
+    - uma massa só (silhueta antes das peças);
+    - faixas de cel chapadas, sem contorno preto;
+    - pouco brilho;
+    - quebra em vez de transparência;
+    - borda que ferve a cada desenho;
+    - nada encosta na beira do quadro.
+  - **Controles:** fase, altura, cauda, giro, quanto a trás é escura, brilho e animar de dois em dois.
+  - **Conferido:**
+    - os 311 casos antigos ficaram iguais à referência anterior, e a referência foi trocada só pela entrada do gerador novo (7 casos novos);
+    - o teste do laço do voo passa;
+    - `npm test` passa inteiro;
+    - vídeo com a sequência inteira (lançamento, voo e estouro).
+  - **Falta:** o dono ver o vídeo e testar no jogo.

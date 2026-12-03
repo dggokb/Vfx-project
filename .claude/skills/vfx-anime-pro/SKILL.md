@@ -285,3 +285,24 @@ Pesquisa por trás: `sokonfx/pesquisa_vfx_pro/07_forma.md`, `08_animacao.md`, `0
   - nossos de 5 a 6, profissionais de 6,5 a 7, os 2 melhores por grade de 7,5 a 8,4;
   - mudanças que ganharam na mesma grade: o quadro de impacto em tinta (F6) e a ponta sem corte (F8);
   - nas rodadas j9 e j10, nossos 5,7 a 5,8 contra profissionais 5,9 a 6,2 (os 2 melhores por grade, 6,9 a 7,5).
+
+## 11. Forma fina (corte, raio) no Arcadia: o que o dono decidiu e o que o motor faz (03/12)
+
+- **Regra do dono:** desenho do Codex (ou de qualquer IA) é só **referência para olhar**. Animar o desenho dele direto
+  foi reprovado ("vc animou oq o codex mandou, n usou como referência"). O efeito é montado no Arcadia, dentro do Sōkon FX.
+- **Repintar com modelo de imagem** (Animagine) serve para massa (explosão, fumaça, faísca), não para forma fina:
+  o modelo ignora o arco.
+- **Corte aprovado** (`sokonfx/vendor/arcadia/sokon/corte_anime.json`; o script que gera os números fica fora do repositório):
+  - 3 rastros (`render:'trail'`) no mesmo caminho (`em.path`, `mode:'both'`, `along:'start'`, `aim:'tangent'`,
+    `lock:1`), um por tom (ciano, ciano claro, branco puxado para dentro), com `sizeOT` em crescente e pontas
+    convergindo no mesmo nó;
+  - **pré-rolagem**: o traço nasce antes do 0 (`start` negativo) e anda devagar. O rastro grava 1 ponto a cada
+    1/60 s, então traço rápido sai em ângulos. A espessura (`sizeOL` pela vida) deixa o quadro 0 fino e engrossa no 1 e no 2;
+  - racha em fatias (rastros curtos nascendo ao longo do arco, `aim:'tangent'`) e estilhaços `shard` em 3 tamanhos;
+    brilho (`glowL`) só nos primeiros quadros.
+- **Limites do caminho com `lock`:** perde velocidade em cada quina (use `flow` igual à velocidade para recuperar);
+  quina acima de ~90° inverte a velocidade e o traço empaca; cantos saem levemente arredondados.
+- **Raio:** 2 rodadas no Arcadia não passaram ("não parece raio"). Com caminho por partícula, a quina dura de
+  raio não sai. Se voltar a ele, o próximo passo é um traço de quina dura no Arcadia (desenhar os nós direto, ponta
+  afiada, qualquer ângulo), e só com pedido do dono.
+- O controle **Direção** do Sōkon (padrão −15°) gira o modelo: compare com a referência em 0°.

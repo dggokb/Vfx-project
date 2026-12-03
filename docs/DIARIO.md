@@ -744,3 +744,5 @@ embaixo.
   - **Conferido:** os 318 casos antigos iguais à referência (só entraram os 4 casos novos); teste dos geradores
     com folha falsa (nada fora da forma do movimento, paleta travada); repintura de ponta a ponta pelo botão e
     pelo script.
+  - **Vídeos saídos do Sōkon FX (explosão e faísca, com a folha repintada):** o dono, 03/12: "como teste sim,
+    como definitivo não". Fica como gerador de teste; falta saber dele o que separa o teste do definitivo.

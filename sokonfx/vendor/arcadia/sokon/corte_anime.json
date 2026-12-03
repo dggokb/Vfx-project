@@ -1,0 +1,1158 @@
+{
+ "app": "arcadia-effects",
+ "v": 1,
+ "doc": {
+  "id": "fx_sokon_corte_anime",
+  "name": "Sōkon — Corte anime",
+  "comp": {
+   "w": 512,
+   "h": 512,
+   "dur": 0.8,
+   "fps": 60
+  },
+  "exp": {
+   "cols": 4,
+   "rows": 4,
+   "frames": 16,
+   "cellW": 256,
+   "cellH": 256,
+   "mode": "rgba",
+   "ss": 2
+  },
+  "layers": [
+   {
+    "id": "lr_corte_lasca0",
+    "type": "emitter",
+    "name": "shards 0",
+    "blend": "normal",
+    "start": 0.12,
+    "end": 0.15,
+    "em": {
+     "shape": "point",
+     "dir": "omni",
+     "speed": 140,
+     "speedRnd": 0.4,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 4
+      }
+     ],
+     "seed": 11,
+     "path": {
+      "on": true,
+      "mode": "emit",
+      "closed": false,
+      "smooth": true,
+      "nodes": [
+       {
+        "x": -92,
+        "y": -140
+       },
+       {
+        "x": -167,
+        "y": -102
+       },
+       {
+        "x": -194,
+        "y": -60
+       },
+       {
+        "x": -167,
+        "y": 0
+       },
+       {
+        "x": -48,
+        "y": 64
+       },
+       {
+        "x": 63,
+        "y": 110
+       },
+       {
+        "x": 189,
+        "y": 140
+       }
+      ],
+      "along": "random",
+      "aim": "normal",
+      "jitter": 10
+     }
+    },
+    "pt": {
+     "life": 0.62,
+     "lifeRnd": 0.4,
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 46,
+     "sizeRnd": 0.4,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.5,
+        "v": 0.85
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.9,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       },
+       {
+        "t": 0.25,
+        "c": [
+         150,
+         222,
+         255
+        ]
+       },
+       {
+        "t": 0.6,
+        "c": [
+         25,
+         175,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         20,
+         95,
+         235
+        ]
+       }
+      ]
+     },
+     "alignVel": true,
+     "stretch": 2.2,
+     "drag": 4,
+     "rot": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0
+    }
+   },
+   {
+    "id": "lr_corte_lasca1",
+    "type": "emitter",
+    "name": "shards 1",
+    "blend": "normal",
+    "start": 0.12,
+    "end": 0.15,
+    "em": {
+     "shape": "point",
+     "dir": "omni",
+     "speed": 290,
+     "speedRnd": 0.4,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 8
+      }
+     ],
+     "seed": 12,
+     "path": {
+      "on": true,
+      "mode": "emit",
+      "closed": false,
+      "smooth": true,
+      "nodes": [
+       {
+        "x": -92,
+        "y": -140
+       },
+       {
+        "x": -167,
+        "y": -102
+       },
+       {
+        "x": -194,
+        "y": -60
+       },
+       {
+        "x": -167,
+        "y": 0
+       },
+       {
+        "x": -48,
+        "y": 64
+       },
+       {
+        "x": 63,
+        "y": 110
+       },
+       {
+        "x": 189,
+        "y": 140
+       }
+      ],
+      "along": "random",
+      "aim": "normal",
+      "jitter": 10
+     }
+    },
+    "pt": {
+     "life": 0.52,
+     "lifeRnd": 0.4,
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 26,
+     "sizeRnd": 0.4,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.5,
+        "v": 0.85
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.9,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       },
+       {
+        "t": 0.25,
+        "c": [
+         150,
+         222,
+         255
+        ]
+       },
+       {
+        "t": 0.6,
+        "c": [
+         25,
+         175,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         20,
+         95,
+         235
+        ]
+       }
+      ]
+     },
+     "alignVel": true,
+     "stretch": 2.2,
+     "drag": 4,
+     "rot": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0
+    }
+   },
+   {
+    "id": "lr_corte_lasca2",
+    "type": "emitter",
+    "name": "shards 2",
+    "blend": "normal",
+    "start": 0.12,
+    "end": 0.15,
+    "em": {
+     "shape": "point",
+     "dir": "omni",
+     "speed": 540,
+     "speedRnd": 0.4,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 14
+      }
+     ],
+     "seed": 13,
+     "path": {
+      "on": true,
+      "mode": "emit",
+      "closed": false,
+      "smooth": true,
+      "nodes": [
+       {
+        "x": -92,
+        "y": -140
+       },
+       {
+        "x": -167,
+        "y": -102
+       },
+       {
+        "x": -194,
+        "y": -60
+       },
+       {
+        "x": -167,
+        "y": 0
+       },
+       {
+        "x": -48,
+        "y": 64
+       },
+       {
+        "x": 63,
+        "y": 110
+       },
+       {
+        "x": 189,
+        "y": 140
+       }
+      ],
+      "along": "random",
+      "aim": "normal",
+      "jitter": 10
+     }
+    },
+    "pt": {
+     "life": 0.44,
+     "lifeRnd": 0.4,
+     "sprite": {
+      "kind": "shape",
+      "id": "shard",
+      "p": {}
+     },
+     "size": 12,
+     "sizeRnd": 0.4,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.5,
+        "v": 0.85
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.9,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       },
+       {
+        "t": 0.25,
+        "c": [
+         150,
+         222,
+         255
+        ]
+       },
+       {
+        "t": 0.6,
+        "c": [
+         25,
+         175,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         20,
+         95,
+         235
+        ]
+       }
+      ]
+     },
+     "alignVel": true,
+     "stretch": 2.2,
+     "drag": 4,
+     "rot": 0,
+     "rotRnd": 0,
+     "spin": 0,
+     "spinRnd": 0
+    }
+   },
+   {
+    "id": "lr_corte_branco",
+    "type": "emitter",
+    "name": "edge white",
+    "blend": "normal",
+    "start": -0.62,
+    "end": -0.61,
+    "em": {
+     "shape": "point",
+     "dir": "dir",
+     "speed": 1000,
+     "speedRnd": 0,
+     "spread": 0,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 1
+      }
+     ],
+     "seed": 1,
+     "path": {
+      "on": true,
+      "mode": "both",
+      "closed": false,
+      "smooth": true,
+      "nodes": [
+       {
+        "x": -92,
+        "y": -140
+       },
+       {
+        "x": -159,
+        "y": -92
+       },
+       {
+        "x": -181,
+        "y": -60
+       },
+       {
+        "x": -158,
+        "y": -10
+       },
+       {
+        "x": -42,
+        "y": 52
+       },
+       {
+        "x": 67,
+        "y": 98
+       },
+       {
+        "x": 189,
+        "y": 140
+       }
+      ],
+      "along": "start",
+      "aim": "tangent",
+      "lock": 1,
+      "fast": false
+     }
+    },
+    "pt": {
+     "life": 0.88,
+     "lifeRnd": 0,
+     "render": "trail",
+     "size": 42,
+     "sizeRnd": 0,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.1
+       },
+       {
+        "t": 0.725,
+        "v": 0.1
+       },
+       {
+        "t": 0.735,
+        "v": 0.15
+       },
+       {
+        "t": 0.79,
+        "v": 0.85
+       },
+       {
+        "t": 0.847,
+        "v": 1
+       },
+       {
+        "t": 0.903,
+        "v": 0.85
+       },
+       {
+        "t": 0.96,
+        "v": 0.4
+       },
+       {
+        "t": 1,
+        "v": 0.1
+       }
+      ]
+     },
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.3,
+        "v": 0.55
+       },
+       {
+        "t": 0.6,
+        "v": 0.5
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.97,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       }
+      ]
+     },
+     "drag": 0,
+     "spin": 0,
+     "spinRnd": 0
+    }
+   },
+   {
+    "id": "lr_corte_claro",
+    "type": "emitter",
+    "name": "body light",
+    "blend": "normal",
+    "start": -0.62,
+    "end": -0.61,
+    "em": {
+     "shape": "point",
+     "dir": "dir",
+     "speed": 1000,
+     "speedRnd": 0,
+     "spread": 0,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 1
+      }
+     ],
+     "seed": 1,
+     "path": {
+      "on": true,
+      "mode": "both",
+      "closed": false,
+      "smooth": true,
+      "nodes": [
+       {
+        "x": -92,
+        "y": -140
+       },
+       {
+        "x": -162,
+        "y": -97
+       },
+       {
+        "x": -187,
+        "y": -60
+       },
+       {
+        "x": -162,
+        "y": -5
+       },
+       {
+        "x": -45,
+        "y": 57
+       },
+       {
+        "x": 65,
+        "y": 104
+       },
+       {
+        "x": 189,
+        "y": 140
+       }
+      ],
+      "along": "start",
+      "aim": "tangent",
+      "lock": 1,
+      "fast": false
+     }
+    },
+    "pt": {
+     "life": 0.88,
+     "lifeRnd": 0,
+     "render": "trail",
+     "size": 60,
+     "sizeRnd": 0,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.1
+       },
+       {
+        "t": 0.725,
+        "v": 0.1
+       },
+       {
+        "t": 0.735,
+        "v": 0.15
+       },
+       {
+        "t": 0.79,
+        "v": 0.85
+       },
+       {
+        "t": 0.847,
+        "v": 1
+       },
+       {
+        "t": 0.903,
+        "v": 0.85
+       },
+       {
+        "t": 0.96,
+        "v": 0.4
+       },
+       {
+        "t": 1,
+        "v": 0.1
+       }
+      ]
+     },
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.28,
+        "v": 0.9
+       },
+       {
+        "t": 0.6,
+        "v": 0.7
+       },
+       {
+        "t": 0.94,
+        "v": 0.12
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.97,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         150,
+         222,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         150,
+         222,
+         255
+        ]
+       }
+      ]
+     },
+     "drag": 0,
+     "spin": 0,
+     "spinRnd": 0
+    }
+   },
+   {
+    "id": "lr_corte_ciano",
+    "type": "emitter",
+    "name": "body cyan",
+    "blend": "normal",
+    "start": -0.62,
+    "end": -0.61,
+    "em": {
+     "shape": "point",
+     "dir": "dir",
+     "speed": 1000,
+     "speedRnd": 0,
+     "spread": 0,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 1
+      }
+     ],
+     "seed": 1,
+     "path": {
+      "on": true,
+      "mode": "both",
+      "closed": false,
+      "smooth": true,
+      "nodes": [
+       {
+        "x": -92,
+        "y": -140
+       },
+       {
+        "x": -167,
+        "y": -102
+       },
+       {
+        "x": -194,
+        "y": -60
+       },
+       {
+        "x": -167,
+        "y": 0
+       },
+       {
+        "x": -48,
+        "y": 64
+       },
+       {
+        "x": 63,
+        "y": 110
+       },
+       {
+        "x": 189,
+        "y": 140
+       }
+      ],
+      "along": "start",
+      "aim": "tangent",
+      "lock": 1,
+      "fast": false
+     }
+    },
+    "pt": {
+     "life": 0.88,
+     "lifeRnd": 0,
+     "render": "trail",
+     "size": 72,
+     "sizeRnd": 0,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0.1
+       },
+       {
+        "t": 0.725,
+        "v": 0.1
+       },
+       {
+        "t": 0.735,
+        "v": 0.15
+       },
+       {
+        "t": 0.79,
+        "v": 0.85
+       },
+       {
+        "t": 0.847,
+        "v": 1
+       },
+       {
+        "t": 0.903,
+        "v": 0.85
+       },
+       {
+        "t": 0.96,
+        "v": 0.4
+       },
+       {
+        "t": 1,
+        "v": 0.1
+       }
+      ]
+     },
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.25,
+        "v": 1
+       },
+       {
+        "t": 0.6,
+        "v": 0.8
+       },
+       {
+        "t": 0.94,
+        "v": 0.14
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.97,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         25,
+         175,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         25,
+         175,
+         255
+        ]
+       }
+      ]
+     },
+     "drag": 0,
+     "spin": 0,
+     "spinRnd": 0
+    },
+    "glowL": {
+     "keys": [
+      {
+       "t": 0,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.62,
+       "v": 0.9,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      },
+      {
+       "t": 0.8200000000000001,
+       "v": 0,
+       "i": {
+        "m": "lin"
+       },
+       "o": {
+        "m": "lin"
+       }
+      }
+     ]
+    },
+    "glowLR": 12
+   },
+   {
+    "id": "lr_corte_fatias",
+    "type": "emitter",
+    "name": "slices",
+    "blend": "normal",
+    "start": 0.12,
+    "end": 0.15,
+    "em": {
+     "shape": "point",
+     "dir": "dir",
+     "speed": 650,
+     "speedRnd": 0.5,
+     "spread": 10,
+     "bursts": [
+      {
+       "t": 0,
+       "n": 13
+      }
+     ],
+     "seed": 7,
+     "path": {
+      "on": true,
+      "mode": "emit",
+      "closed": false,
+      "smooth": true,
+      "nodes": [
+       {
+        "x": -92,
+        "y": -140
+       },
+       {
+        "x": -162,
+        "y": -97
+       },
+       {
+        "x": -187,
+        "y": -60
+       },
+       {
+        "x": -162,
+        "y": -5
+       },
+       {
+        "x": -45,
+        "y": 57
+       },
+       {
+        "x": 65,
+        "y": 104
+       },
+       {
+        "x": 189,
+        "y": 140
+       }
+      ],
+      "along": "even",
+      "aim": "tangent",
+      "jitter": 6
+     }
+    },
+    "pt": {
+     "life": 0.34,
+     "lifeRnd": 0.45,
+     "render": "trail",
+     "size": 22,
+     "sizeRnd": 0.5,
+     "sizeOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.6,
+        "v": 0.7
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "sizeOT": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.55,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "opacityOL": {
+      "pts": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.85,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ]
+     },
+     "grad": {
+      "stops": [
+       {
+        "t": 0,
+        "c": [
+         255,
+         255,
+         255
+        ]
+       },
+       {
+        "t": 0.3,
+        "c": [
+         150,
+         222,
+         255
+        ]
+       },
+       {
+        "t": 0.65,
+        "c": [
+         25,
+         175,
+         255
+        ]
+       },
+       {
+        "t": 1,
+        "c": [
+         20,
+         95,
+         235
+        ]
+       }
+      ]
+     },
+     "drag": 2.5,
+     "spin": 0,
+     "spinRnd": 0
+    }
+   }
+  ]
+ },
+ "tex": {},
+ "sokon": {
+  "thumbT": 0.12,
+  "nota": "Corte anime (03/12): crescente em 3 tons chapados (ciano, ciano claro, branco por dentro) feito de 3 rastros no mesmo caminho com perfil de largura; o traço é desenhado antes do quadro 0 (pré-rolagem) e engrossa nos quadros 1 e 2; racha em fatias finas ao longo do arco e em estilhaços de 3 tamanhos (grandes perto e lentos, pequenos longe e rápidos). A referência de forma foi um desenho do Codex, usado só para olhar."
+ }
+}

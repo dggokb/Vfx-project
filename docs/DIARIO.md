@@ -746,3 +746,20 @@ embaixo.
     pelo script.
   - **Vídeos saídos do Sōkon FX (explosão e faísca, com a folha repintada):** o dono, 03/12: "como teste sim,
     como definitivo não". Fica como gerador de teste; falta saber dele o que separa o teste do definitivo.
+- **Corte e raio no Arcadia (03/12):**
+  - **Pedido:** os vídeos que animavam direto os desenhos do Codex não passaram ("vc animou oq o codex mandou, n
+    usou como referência"). O dono: os desenhos do Codex servem de **referência para o Arcadia**.
+  - **Corte** (`vendor/arcadia/sokon/corte_anime.json`, "Sōkon — Corte anime"):
+    - 3 rastros no mesmo arco (ciano, ciano claro, branco puxado para dentro), com perfil de largura de crescente;
+    - o traço é desenhado antes do quadro 0 (pré-rolagem), aparece fino e engrossa nos quadros 1 e 2;
+    - depois racha em fatias finas ao longo do arco e em estilhaços de 3 tamanhos; brilho curto só no começo.
+  - **Achados do motor:**
+    - o rastro grava um ponto a cada 1/60 s, por isso o traço rápido sai em ângulos (daí a pré-rolagem lenta);
+    - com `lock` o caminho perde velocidade em quina aguda, e o `flow` do caminho a recupera;
+    - o controle Direção do Sōkon (padrão −15°) gira o modelo.
+  - **Conferido:**
+    - os 322 casos de pixel ficaram iguais;
+    - o teste do Arcadia confirma que o modelo novo desenha;
+    - vídeo lado a lado com a referência.
+  - **O dono:** o corte passa; o raio (tronco em 3 tons, galhos com miolo branco, estouro de agulhas, fragmentos)
+    não passou e não foi salvo.

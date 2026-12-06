@@ -846,3 +846,26 @@ embaixo.
       - passaram: desenho segurado 0, a forma muda 0,61 entre desenhos, solidez 0,47, quase-branco 25% e nada
         encosta na borda;
       - não passou: a dureza da borda, 96 contra cerca de 21 dos profissionais.
+
+- **Projétil azul (Issen) (06/12)**
+  - **Pedido:** o dono perguntou o que melhoraria no projétil azul do Ryūga (S1) com a nova skill e pediu as 3
+    propostas para ver: acerto e defesa separados, cabeça por cima do voo e clarão do disparo.
+  - **Mudou:** gerador novo **Projétil azul (Issen)** (`09zj`), com 4 peças (parâmetro **Peça**) e a paleta em
+    camadas do jogo (base azul-escura, faixas, ciano, ponto claro). Cada peça tem 16 desenhos a 30 por segundo.
+    - **Disparo:** um anel de carga que se fecha nas mãos (do grande e fraco para o pequeno e forte), clarão
+      serrilhado cheio em 1 desenho só, cone de cunhas e crescentes para a frente. O desenho fica em 240,256 e
+      sai com a origem em 150, que é onde o jogo toca a saída do dono.
+    - **Cabeça:** discos de choque que correm para trás pelo corpo (Nova Beam do threejs-vfx), 2 fios de
+      relâmpago em degrau (Storm Lance) e uma cabeça chapada com o miolo somado.
+    - **Acerto:** clarão de 3 desenhos, domo em camadas que racha em anel, leque de 8 cunhas, estouro de energia
+      com 1 anel, 12 lascas, 20 faíscas e fumaça em 4 tufos chapados de tamanhos diferentes (a primeira versão,
+      com tufos iguais, lia como cacho de uva).
+    - **Defesa:** escudo em crescente de 4 arcos que se partem e deslizam, e faíscas brancas desviadas para
+      cima e para baixo.
+  - **Medidas (`medidas.py`):**
+    - acerto: a forma muda 0,53, solidez 0,5;
+    - defesa: muda 0,56; disparo: muda 0,60;
+    - cabeça: muda 0,81, acima da faixa de 0,50 a 0,76, por causa do relâmpago fino.
+    - A dureza da borda segue alta (64 no acerto).
+  - **No jogo:** 4 folhas `onda_azul_{disparo,cabeca,acerto,defesa}_player_base`, gravadas no PC lado a lado
+    com as de hoje. Esperando o dono aprovar no vídeo antes de ir para a branch do jogo; celular não visto.

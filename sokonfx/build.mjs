@@ -7,7 +7,7 @@
 // ARCADIA_PAGINA() vira a página inteira do editor de partículas Arcadia (vendor/arcadia, MIT),
 // com CSS e scripts embutidos: o gerador Partículas a abre num quadro isolado (iframe srcdoc).
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';
-import {dirname,join,extname} from 'node:path';
+import {dirname,join,extname,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const raiz=dirname(fileURLToPath(import.meta.url));
@@ -39,17 +39,24 @@ export function montarArcadia(){
 // ISSEN_MODULO() vira o código de efeitos do Issen (vendor/issen, MIT) num objeto só: cada arquivo num bloco
 // próprio, os import viram leitura do objeto e o que ele exporta é guardado no objeto.
 export function montarIssen(){
+ // Cada arquivo vira um bloco; os import são resolvidos pelo caminho (dois arquivos do Issen exportam nomes iguais,
+ // como pal e glowDot, com paletas diferentes). ISSEN.x é o primeiro arquivo que exporta x; ISSEN.arquivo['fx/..'] dá os demais.
  const pasta=join(raiz,'vendor','issen');
- const arquivos=['core/math.js','core/draw.js','fx/lightning.js','fx/slash.js','fx/impact.js'];
- let js='(()=>{const M={};\n';
+ const arquivos=['core/math.js','core/draw.js','core/camera.js','fx/lightning.js','fx/slash.js','fx/impact.js','fx/particles.js','fx/crystals.js','fx/shockwave.js'];
+ let js='(()=>{const M={},F={};\n';
  for(const f of arquivos){
   let t=readFileSync(join(pasta,f),'utf8');const nomes=[];
-  t=t.replace(/^import \{([^}]+)\} from '[^']+';$/gm,(_,lista)=>'const {'+lista+'}=M;');
+  t=t.replace(/^import \{([^}]+)\} from '([^']+)';$/gm,(_,lista,de)=>{
+   const alvo=posix.normalize(posix.join(posix.dirname(f),de));
+   if(arquivos.indexOf(alvo)<0||arquivos.indexOf(alvo)>arquivos.indexOf(f))throw Error('vendor/issen/'+f+': import de '+alvo+' fora da ordem');
+   return 'const {'+lista+'}=F['+JSON.stringify(alvo)+'];';
+  });
   t=t.replace(/^export (function|const|class|let) ([A-Za-z0-9_$]+)/gm,(_,tipo,nome)=>{nomes.push(nome);return tipo+' '+nome});
   if(/^(import|export) /m.test(t))throw Error('vendor/issen/'+f+': sobrou import/export que o build não entende');
-  js+='{// vendor/issen/'+f+'\n'+t+'\nObject.assign(M,{'+nomes.join(',')+'});}\n';
+  const chave=JSON.stringify(f);
+  js+='{// vendor/issen/'+f+'\n'+t+'\nF['+chave+']={'+nomes.join(',')+'};for(const k in F['+chave+'])if(!(k in M))M[k]=F['+chave+'][k];}\n';
  }
- return js+'return M})()';
+ return js+'M.arquivo=F;return M})()';
 }
 
 export function montar(){

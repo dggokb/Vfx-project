@@ -777,3 +777,25 @@ embaixo.
     encosta na borda). Vídeo dos três tipos em fundo escuro mandado ao dono.
   - **Falta:** o julgamento do dono, a prévia no jogo e decidir se a borda escura do corte (tom "dark" do Issen)
     conta como contorno escuro, que a regra do jogo proíbe.
+
+- **Erupção de cristais + skill issen-threejs (06/12)**
+  - **Pedido:** comparar os repositórios de VFX por código (vídeo de cada um rodando o próprio código). O dono
+    escolheu o ISSEN e o threejs-vfx e pediu "um MVP com uma skill nossa juntando os dois".
+  - **Mudou:**
+    - Skill nova `.claude/skills/issen-threejs`: como o ISSEN entra no Sōkon (vendor, `ISSEN_MODULO()`, estado
+      falso, câmera, `issenCompor`), os números do threejs-vfx (frente que corre, rampa de tamanhos, subida
+      outQuint + mola, sair do chão em vez de crescer, Storm Lance, feixe, sumo), a receita de junção e as
+      armadilhas.
+    - `vendor/issen` ganhou `core/camera.js`, `fx/particles.js`, `fx/crystals.js` e `fx/shockwave.js` (sem
+      mudança). O `build.mjs` resolve os `import` pelo caminho, porque dois arquivos exportam `pal`; a
+      `ISSEN.pal` continua a do `lightning.js` e o Energia Issen não mudou.
+    - O compositor do Energia Issen virou a função `issenCompor`, para os dois geradores usarem.
+    - Gerador novo **Erupção de cristais** (`09zg`): a lança de gelo do threejs-vfx (frente de fratura correndo
+      pelo chão, cristais saindo do chão quando ela passa, aglomerado de 22% no impacto) desenhada com os
+      cristais facetados, a onda de choque, as faíscas e o compositor do ISSEN. Cores gelo, carmim e ametista;
+      fim "quebra" (estilhaços do ISSEN) ou "afunda" (o do threejs-vfx).
+  - **Conferido:** folhas de 16 quadros em 2x nas 3 cores e nos 2 fins. Duas correções saíram dessa conferência:
+    o flash de nascimento de 0,45 s deixava tudo branco (ficou 0,1 s), e a estrela de quebra em todo cristal
+    lia como "POW" (agora só os grandes estouram). `npm test` inteiro passou. Vídeo mandado ao dono.
+  - **Falta:** o julgamento do dono, a prévia no jogo e o contorno azul-marinho do cristal do ISSEN. Cristal é
+    corpo sólido, não luz, mas o dono decide se aceita.

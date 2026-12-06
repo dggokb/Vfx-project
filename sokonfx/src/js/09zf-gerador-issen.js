@@ -17,6 +17,24 @@ function issenTela(nome,lado){
  const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';x.clearRect(0,0,lado,lado);
  return [c,x];
 }
+// Faz no Canvas2D o que o compositor WebGL do Issen faz: cena por baixo, camada de luz somada com ganho e brilho
+// em 5 níveis de borrão somados. Usado também pelo gerador Erupção de cristais.
+function issenCompor(cena,luz,lado,ganho,brilho){
+ const [comp,xo]=issenTela('comp',lado);
+ xo.drawImage(cena,0,0);
+ xo.globalCompositeOperation='lighter';
+ for(let g=ganho;g>.01;g-=1){xo.globalAlpha=Math.min(1,g);xo.drawImage(luz,0,0)}
+ if(brilho>0){
+  let ant=luz;
+  [.55,.45,.38,.3,.24].forEach((peso,n)=>{
+   const l=Math.max(4,lado>>(n+1)),[c,x]=issenTela('brilho'+n,l);
+   x.filter='blur(1.5px)';x.drawImage(ant,0,0,l,l);x.filter='none';ant=c;
+   xo.globalAlpha=Math.min(1,peso*brilho);xo.drawImage(c,0,0,lado,lado);
+  });
+ }
+ xo.globalAlpha=1;xo.globalCompositeOperation='source-over';
+ return comp;
+}
 registrarGerador({
  nome:'Energia Issen',
  perfil:{tint:'#2a9cff',particles:24},
@@ -50,20 +68,7 @@ registrarGerador({
    ISSEN.drawEnergyBurst(S,{x:256,y:256,t,t0:0,dur:.66,r:205*s,color:cor,seed:semente+22,squash:.9});
   }
   // Composição: cena por baixo, luz somada com ganho, brilho em 5 níveis de borrão somados.
-  const [comp,xo]=issenTela('comp',lado);
-  xo.drawImage(cena,0,0);
-  xo.globalCompositeOperation='lighter';
-  for(let g=p.isLuz/100;g>.01;g-=1){xo.globalAlpha=Math.min(1,g);xo.drawImage(luz,0,0)}
-  const forca=p.isBrilho/100;
-  if(forca>0){
-   let ant=luz;
-   [.55,.45,.38,.3,.24].forEach((peso,n)=>{
-    const l=Math.max(4,lado>>(n+1)),[c,x]=issenTela('brilho'+n,l);
-    x.filter='blur(1.5px)';x.drawImage(ant,0,0,l,l);x.filter='none';ant=c;
-    xo.globalAlpha=Math.min(1,peso*forca);xo.drawImage(c,0,0,lado,lado);
-   });
-  }
-  xo.globalAlpha=1;xo.globalCompositeOperation='source-over';
+  const comp=issenCompor(cena,luz,lado,p.isLuz/100,p.isBrilho/100);
   ctx.save();ctx.drawImage(comp,-256,-256,512,512);ctx.restore();
  }
 });

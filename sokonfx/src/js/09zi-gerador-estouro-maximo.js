@@ -19,6 +19,7 @@ registrarGerador({
   {id:'emLuz',rotulo:'Força da luz',tipo:'range',min:60,max:300,padrao:105,unidade:'%'},
   {id:'emBrilho',rotulo:'Brilho em volta',tipo:'range',min:0,max:200,padrao:70,unidade:'%'},
   {id:'emSemente',rotulo:'Variação',tipo:'range',min:1,max:40,padrao:7},
+  {id:'emCamada',rotulo:'Camada',tipo:'select',padrao:'tudo',opcoes:[['tudo','Tudo junto'],['fundo','Só a massa (vai atrás dos lutadores)'],['frente','Só clarão, leque, lascas e faíscas (na frente)']]},
  ],
  desenhar(ctx,{i,n,p}){
   const I=ISSEN,L=I.arquivo['fx/lightning.js'],Pt=I.arquivo['fx/particles.js'],Im=I.arquivo['fx/impact.js'];
@@ -32,23 +33,33 @@ registrarGerador({
   const cam={x:0,y:0,z:-10,focal:U*10,project:(x,y)=>({x:hx+x*U,y:hy+y*U,s:U,z:10}),toScreen:c=>c.setTransform(1,0,0,1,0,0)};
   const S={t,frame:i,W:lado,H:lado,L:{scene:xc,emit:xl,back:xl,ui:xl},post:{},env:{},cam};
   const tb=L.boilStep(t),R=U;
+  // A6 da vfx-anime-pro: a massa (domo, anel, disco) passa para trás do rival; clarão, leque, lascas e faíscas ficam
+  // na frente. O jogo toca as duas folhas juntas, cada uma na sua camada.
+  const fundo=p.emCamada!=='frente',frente=p.emCamada!=='fundo';
   const tom=f=>f<.25?P.core:f<.5?P.hot:f<.75?P.mid:P.deep; // a cor esfria em degraus (A4)
-  // 1) clarão rápido (o 2º estouro do Meteor, ~0,55 do tamanho): serrilhado cheio nos 2 primeiros desenhos, só a
-  //    borda nos 2 seguintes
-  if(i<4){
+  // 1) clarão rápido (o 2º estouro do Meteor, ~0,55 do tamanho): serrilhado cheio só no 1º desenho, depois só a
+  //    borda (cheio por 2 desenhos virava bolha branca sobre o domo)
+  if(frente&&i<4){
    xl.save();xl.setTransform(1,0,0,1,0,0);xl.globalCompositeOperation='lighter';
-   Pt.burstFlash(xl,hx+R*.25,hy,R*(i<2?1.15+.1*i:.95+.15*i),{color:P,spikes:11,seed:sem+i,tb,aspect:1.45,inner:.24,mode:i<2?'fill':'line',alpha:i===0?1:i===1?.6:.8-.25*(i-2)});
+   Pt.burstFlash(xl,hx+R*.25,hy,R*(i?.95+.15*i:1.15),{color:P,spikes:11,seed:sem+i,tb,aspect:1.45,inner:.24,mode:i?'line':'fill',alpha:i?.85-.2*(i-1):.8});
    xl.restore();
   }
   // 2) domo Kanada (o corpo lento): chapado em 3 tons na cena, cresce em 2 desenhos e racha em anel que se abre
   const td=t/.75;
-  if(td<.9){
+  if(fundo&&td<.9){
    const [dom,xd]=issenTela('domo',lado);
    const Rd=R*lerp(.55,1.3,E.outQuart(clamp(td/.16)))*(1+.3*td)*(1+.06*Math.sin(tb*2.3));
    const blob=(x,raio,amp,sd,cx=hx,cy=hy)=>{x.beginPath();const N=64;for(let j=0;j<=N;j++){const a=j/N*TAU,f=Math.cos(a);
     const r=raio*(1+amp*(hash2(j%N*1.3+sd,tb*.71)-.5))*(1+.22*Math.max(0,f)); // mais massa para a frente
     const X=cx+Math.cos(a)*r*1.08,Y=cy+Math.sin(a)*r*.94;j?x.lineTo(X,Y):x.moveTo(X,Y)}x.closePath()};
-   for(const [cor,rr,amp] of [[P.deep,1,.16],[P.mid,.82,.14],[P.hot,.58,.18]]){xd.fillStyle=rgba(cor);blob(xd,Rd*rr,amp,sem+rr*11);xd.fill()}
+   // As camadas de cor do jogo (vfx-luta, regra 16): base escura dominante, faixas do tom vizinho em meia-lua, o
+   // corpo de cor menor e deslocado para o lado da luz (cima e frente), o ponto claro pequeno e mais deslocado ainda,
+   // e cortes da cor da base passando por cima do corpo.
+   for(const [cor,rr,amp,ox,oy] of [[P.dark,1,.16,0,0],[P.deep,.8,.2,.07,-.05],[P.mid,.56,.18,.16,-.12],[P.hot,.3,.22,.26,-.2],[P.core,.12,.3,.31,-.24]]){
+    xd.fillStyle=rgba(cor);blob(xd,Rd*rr,amp,sem+rr*11,hx+Rd*ox,hy+Rd*oy);xd.fill()}
+   xd.strokeStyle=rgba(P.dark);xd.lineCap='round';
+   for(let j=0;j<3;j++){const a0=-2.3+j*.5+hash2(j,tb)*.3,rr=Rd*(.34+.13*j);
+    xd.lineWidth=Rd*(.05-.012*j);xd.beginPath();xd.arc(hx+Rd*.12,hy-Rd*.06,rr,a0,a0+lerp(.9,1.5,hash2(j*3,tb)));xd.stroke()}
    // o furo cresce mais rápido que o domo: vira anel grosso, depois fino, e some (A5)
    const furo=clamp((td-.12)/.7);
    if(furo>0){xd.globalCompositeOperation='destination-out';xd.fillStyle='#000';blob(xd,Rd*lerp(.25,1.25,E.outCubic(furo)),.3,sem*7+tb,hx+R*.18*furo,hy);xd.fill();
@@ -63,7 +74,7 @@ registrarGerador({
   // 3) leque de cunhas chapadas para a frente (o acerto de anime tem direção): ângulos novos a cada 2 desenhos (A2),
   //    pontas de comprimento cauda-longa (F1); some afinando, não desbotando
   const nl=+p.emLeque;
-  if(nl>0&&i>=1&&i<=7){
+  if(frente&&nl>0&&i>=1&&i<=7){
    const f=(i-1)/6,cres=E.outQuart(clamp(f*3)),fina=Math.pow(1-f,1.3),tb2=Math.floor(i/2);
    for(let j=0;j<nl;j++){
     const h=hash2(j+sem,tb2),atras=j>=nl-2; // as 2 últimas são curtas e para trás
@@ -78,9 +89,9 @@ registrarGerador({
    }
   }
   // 4) estouro de energia do ISSEN: riscos radiais e anéis quebrados (abre rápido e freia)
-  Im.drawEnergyBurst(S,{x:hx+R*.1,y:hy,t,t0:0,dur:.48,r:R*1.9,color:P,squash:.85,ringSquash:.62,ringRot:-.1,rings:2,streaks:.45,sparkles:.6,prism:0,seed:sem*13+5,k:.85});
+  if(frente)Im.drawEnergyBurst(S,{x:hx+R*.1,y:hy,t,t0:0,dur:.48,r:R*1.9,color:P,squash:.85,ringSquash:.62,ringRot:-.1,rings:2,streaks:.45,sparkles:.6,prism:0,seed:sem*13+5,k:.85});
   // 5) disco de choque vertical que corre para a frente (Nova Beam) e se quebra em arcos
-  if(t>.04&&t<.62){
+  if(fundo&&t>.04&&t<.62){
    const f=(t-.04)/.58,x=hx+R*(.5+E.outQuart(f)*1.7),ry=R*lerp(.7,1.6,E.outQuart(f)),a=Math.pow(1-f,1.2);
    xl.save();xl.setTransform(1,0,0,1,0,0);xl.globalCompositeOperation='lighter';xl.lineCap='round';
    const na=4;for(let j=0;j<na;j++){const a0=(j+.12+.1*hash2(j,sem))/na*TAU+tb*.05,a1=a0+TAU/na*(.72-.35*f);
@@ -91,7 +102,7 @@ registrarGerador({
   // 6) lascas angulares (o domo quebrado): 3 tamanhos, as grandes perto e lentas, as pequenas longe e rápidas, 65%
   //    para a frente; saem rápido e freiam, a face clara troca de lado, encolhem só no fim e esfriam em degraus (F4)
   const nls=+p.emLascas;
-  if(nls>0&&t>.12){
+  if(frente&&nls>0&&t>.12){
    xc.save();xc.setTransform(1,0,0,1,0,0);
    for(let j=0;j<nls;j++){
     const h1=hash2(j,sem*3),h2=hash2(j*2.7,sem),tam=j%3,frente=h2<.65;
@@ -111,7 +122,7 @@ registrarGerador({
   }
   // 7) faíscas balísticas do ISSEN, 70% para a frente
   const nf=+p.emFaiscas;
-  if(nf>0){
+  if(frente&&nf>0){
    Pt.drawParticles(S,{kind:'sparks',seed:sem+3,origin:{x:.3,y:0,z:0},t,t0:.02,count:Math.round(nf*.7),color:P,speed:11,dir:{x:1,y:-.08,z:0},cone:.8,gravity:7,drag:2.4,life:.5,size:.035,tail:.05});
    Pt.drawParticles(S,{kind:'sparks',seed:sem+9,origin:{x:0,y:0,z:0},t,t0:.03,count:Math.round(nf*.3),color:P,speed:8,life:.42,size:.028,tail:.04});
   }

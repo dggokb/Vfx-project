@@ -835,3 +835,14 @@ embaixo.
     clarão ficou a 60%) e o corpo sumia cedo (o domo dura até 90% do tempo, rachando em anel).
   - **Exportado:** `super_estouro_player_base` (origem 210,256, tamanho 150%, desenho 2x, luz dourada). O jogo toca
     a explosão quando o projétil do Super sai de cena depois da última batida. Visto no PC; celular não visto.
+  - **Conferência pelas skills (06/12):** o dono perguntou se foi feito com a skill. Não tinha passado pela
+    `vfx-luta` nem pela validação da `vfx-anime-pro`. Depois da conferência:
+    - o domo segue as camadas de cor do jogo: base escura dominante, faixas, corpo deslocado para a luz, ponto
+      claro pequeno e cortes da cor da base;
+    - o clarão é cheio só no 1º desenho;
+    - entrou o parâmetro **Camada** (tudo, só a massa, só a frente): o jogo põe o domo, o anel e o disco atrás
+      dos lutadores e o resto na frente.
+    - Medidas (`medidas.py`):
+      - passaram: desenho segurado 0, a forma muda 0,61 entre desenhos, solidez 0,47, quase-branco 25% e nada
+        encosta na borda;
+      - não passou: a dureza da borda, 96 contra cerca de 21 dos profissionais.

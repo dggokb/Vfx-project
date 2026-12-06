@@ -815,3 +815,23 @@ embaixo.
     com o de hoje mandado ao dono. **Não foi exportado para o jogo**: o dono decide antes.
   - **Falta:** o julgamento do dono, a prévia no jogo e, se aprovado, exportar e trocar o `super_player_base` na
     branch do jogo. O disparo e o acerto do Super ficam para depois.
+  - **Depois (06/12):** o dono pediu "coloca no lugar do nosso". Exportado e trocado o `super_player_base` na
+    `game-luta-sprite-fable` (origem 360,256, tamanho 150%, desenho 2x). Visto no jogo no PC.
+
+- **Estouro Máximo (Issen) (06/12)**
+  - **Pedido:** com a Onda Máxima no jogo, o dono viu que "não teve explosão, ele só sumiu" no fim do Super.
+  - **Mudou:** gerador novo **Estouro Máximo (Issen)** (`09zi`). Não é laço: 16 desenhos que cobrem 0,75 s.
+    - Do threejs-vfx: o estouro duplo do Meteor. Um clarão serrilhado rápido (`burstFlash`, 4 desenhos) por cima
+      de um corpo lento: o domo dourado chapado que racha em anel e vira lascas.
+    - Do ISSEN: o estouro de energia com riscos e anéis quebrados (`drawEnergyBurst`), as faíscas balísticas
+      (`drawParticles`), a paleta e o compositor.
+    - Da skill vfx-anime-pro:
+      - o leque de cunhas para a frente, com ângulos novos a cada 2 desenhos;
+      - o disco de choque que corre para a frente e quebra em arcos;
+      - lascas em 3 tamanhos que esfriam em degraus e só encolhem no fim.
+    - O tempo é fixo no gerador (o seletor de velocidade não tem 20 por segundo). A 24 por segundo, toca em
+      0,67 s.
+  - **Conferido:** folha de 16 quadros em 2x. Duas correções saíram dela: o 2º desenho era uma bolha branca (o
+    clarão ficou a 60%) e o corpo sumia cedo (o domo dura até 90% do tempo, rachando em anel).
+  - **Exportado:** `super_estouro_player_base` (origem 210,256, tamanho 150%, desenho 2x, luz dourada). O jogo toca
+    a explosão quando o projétil do Super sai de cena depois da última batida. Visto no PC; celular não visto.

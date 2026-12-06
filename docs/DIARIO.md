@@ -799,3 +799,19 @@ embaixo.
     lia como "POW" (agora só os grandes estouram). `npm test` inteiro passou. Vídeo mandado ao dono.
   - **Falta:** o julgamento do dono, a prévia no jogo e o contorno azul-marinho do cristal do ISSEN. Cristal é
     corpo sólido, não luz, mas o dono decide se aceita.
+
+- **Onda Máxima (Issen) (06/12)**
+  - **Pedido:** o dono gostou da Erupção, mas "tinha que ser algo que usamos no jogo, gelo ainda não apareceu".
+  - **Mudou:** gerador novo **Onda Máxima (Issen)** (`09zh`), que refaz o projétil do Super do personagem base. No
+    jogo, hoje, ele é `efeitos/super_player_base`: 4 quadros de vídeo borrados, com uma caixa escura em volta.
+    - Do ISSEN: o campo de energia que corre e afunila na cabeça, a cabeça em faixas chapadas com núcleo pequeno,
+      os raios em árvore fervendo a 24 por segundo e o compositor.
+    - Do threejs-vfx: os fios de raio do rabo à cabeça, o pisca em degrau, as faíscas soltas ao longo do corpo, os
+      discos de choque correndo para trás e a cor de destaque nos raios (branco-azulado contra o dourado).
+    - É um laço de 16 desenhos. Dá para escolher a cor do corpo e a dos raios, o número de raios e de discos, a luz,
+      o brilho e a variação.
+  - **Conferido:** folha de 16 quadros em 2x. Duas correções saíram dela: a cabeça virava bolha branca, e agora o
+    núcleo é pequeno com aro dourado; os raios formavam uma gaiola, e agora acompanham o corpo. Vídeo lado a lado
+    com o de hoje mandado ao dono. **Não foi exportado para o jogo**: o dono decide antes.
+  - **Falta:** o julgamento do dono, a prévia no jogo e, se aprovado, exportar e trocar o `super_player_base` na
+    branch do jogo. O disparo e o acerto do Super ficam para depois.

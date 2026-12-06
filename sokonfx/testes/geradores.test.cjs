@@ -17,7 +17,7 @@ const ok=(cond,msg)=>{if(!cond){falhas++;console.log('FALHOU',msg)}};
  // O Arcadia abre num quadro à parte: a troca espera ele ficar pronto.
  const troca=k=>p.evaluate(async k=>{el('kind').value=k;el('kind').oninput({});await arcadiaEsperar()},k);
  const novos=await p.evaluate(()=>Object.keys(geradores));
- ok(JSON.stringify(novos)==='["Defesa","Choque","Raio","Linhas de mangá","Aura","Detritos","Explosão","Onda de choque","Faíscas","Gelo","Vento e vórtices","Feixe de energia","Teletransporte","Portal","Gases e vapores","Energia sombria","Decal (marca no chão)","Rastro do golpe","Poeira","Partículas","Brilhos e flashes","Energia espiritual","Afterimage","Hit (à mão)","Estilhaços","Fazedor","Arcadia (partículas)","Bola de energia","Anime repintado"]','geradores registrados '+novos);
+ ok(JSON.stringify(novos)==='["Defesa","Choque","Raio","Linhas de mangá","Aura","Detritos","Explosão","Onda de choque","Faíscas","Gelo","Vento e vórtices","Feixe de energia","Teletransporte","Portal","Gases e vapores","Energia sombria","Decal (marca no chão)","Rastro do golpe","Poeira","Partículas","Brilhos e flashes","Energia espiritual","Afterimage","Hit (à mão)","Estilhaços","Fazedor","Arcadia (partículas)","Bola de energia","Anime repintado","Energia Issen"]','geradores registrados '+novos);
  for(const antigo of ['Impacto','Fumaça','Pressão de ar','Ponto de luz']){
   await troca(antigo);const antes=await visiveis();
   for(const novo of novos){

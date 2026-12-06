@@ -36,6 +36,22 @@ export function montarArcadia(){
  return html;
 }
 
+// ISSEN_MODULO() vira o código de efeitos do Issen (vendor/issen, MIT) num objeto só: cada arquivo num bloco
+// próprio, os import viram leitura do objeto e o que ele exporta é guardado no objeto.
+export function montarIssen(){
+ const pasta=join(raiz,'vendor','issen');
+ const arquivos=['core/math.js','core/draw.js','fx/lightning.js','fx/slash.js','fx/impact.js'];
+ let js='(()=>{const M={};\n';
+ for(const f of arquivos){
+  let t=readFileSync(join(pasta,f),'utf8');const nomes=[];
+  t=t.replace(/^import \{([^}]+)\} from '[^']+';$/gm,(_,lista)=>'const {'+lista+'}=M;');
+  t=t.replace(/^export (function|const|class|let) ([A-Za-z0-9_$]+)/gm,(_,tipo,nome)=>{nomes.push(nome);return tipo+' '+nome});
+  if(/^(import|export) /m.test(t))throw Error('vendor/issen/'+f+': sobrou import/export que o build não entende');
+  js+='{// vendor/issen/'+f+'\n'+t+'\nObject.assign(M,{'+nomes.join(',')+'});}\n';
+ }
+ return js+'return M})()';
+}
+
 export function montar(){
  const ler=f=>readFileSync(join(src,f),'utf8');
  const js=readdirSync(join(src,'js')).filter(f=>f.endsWith('.js')).sort().map(f=>ler('js/'+f)).join('')
@@ -45,6 +61,7 @@ export function montar(){
    return JSON.stringify(`data:${tipo};base64,`+readFileSync(join(src,'assets',nome)).toString('base64'));
   })
   // Todo "<" vira \u003C: a página do Arcadia não pode fechar o <script> do Sōkon por engano.
+  .replace(/ISSEN_MODULO\(\)/g,()=>montarIssen())
   .replace(/ARCADIA_PAGINA\(\)/g,()=>JSON.stringify(montarArcadia()).replace(/</g,'\\u003C'));
  const pagina=ler('pagina.html');
  for(const marca of ['{{ESTILO}}','{{SCRIPT}}'])

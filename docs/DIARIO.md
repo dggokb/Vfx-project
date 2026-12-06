@@ -763,3 +763,17 @@ embaixo.
     - vídeo lado a lado com a referência.
   - **O dono:** o corte passa; o raio (tronco em 3 tons, galhos com miolo branco, estouro de agulhas, fragmentos)
     não passou e não foi salvo.
+- **Energia Issen, exemplo (06/12):**
+  - **Pedido:** o dono pediu repositórios e técnicas prontas por código que subam o nível dos efeitos (citou o
+    Issen) e depois um exemplo MVP.
+  - **O que entrou:** parte do código do ISSEN 一閃 (Leon Lin, MIT, `vendor/issen`, origem e commit no `ORIGEM.md`):
+    raio em árvore (zigue-zague que perde força a cada nível), corte em lua (faixas de cor com borda irregular que
+    racham) e estouro de energia. O `build.mjs` junta os arquivos num módulo só (`ISSEN_MODULO()`).
+  - **Gerador novo "Energia Issen"** (`src/js/09zf-gerador-issen.js`): tipo, paleta (da cor da energia ou as 5 do
+    Issen), tamanho, força da luz, brilho em volta e variação. Faz em Canvas2D o que o compositor WebGL do Issen
+    fazia: camada de cor por baixo, camada de luz somada com ganho e brilho em 5 níveis de borrão. A forma ferve a
+    24 por segundo.
+  - **Conferido:** `npm test` inteiro passou (322 casos de pixel iguais; o gerador novo exporta 16 quadros e nada
+    encosta na borda). Vídeo dos três tipos em fundo escuro mandado ao dono.
+  - **Falta:** o julgamento do dono, a prévia no jogo e decidir se a borda escura do corte (tom "dark" do Issen)
+    conta como contorno escuro, que a regra do jogo proíbe.

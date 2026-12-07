@@ -869,3 +869,9 @@ embaixo.
     - A dureza da borda segue alta (64 no acerto).
   - **No jogo:** 4 folhas `onda_azul_{disparo,cabeca,acerto,defesa}_player_base`, gravadas no PC lado a lado
     com as de hoje. Esperando o dono aprovar no vídeo antes de ir para a branch do jogo; celular não visto.
+  - **Reprovado (07/12):** no jogo, o dono achou "bem porco". O domo de base escura e a fumaça cinza sujaram, e
+    eram elementos demais para 130 px. O teste seguinte, o Estouro de energia da Issen sem mudança, também foi
+    reprovado ("só pegou um efeito pronto e jogou lá, pow"). Nada disso ficou no jogo.
+  - **Lição:** o que agradou nos testes da Issen (tela cheia, uma ideia só, só luz) não sobrevive igual numa
+    folha pequena por cima do cenário. Efeito pronto colado no lugar também não serve. Próxima tentativa só
+    com um alvo visual do dono.
